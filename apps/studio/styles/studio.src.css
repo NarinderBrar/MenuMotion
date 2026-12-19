@@ -1,0 +1,230 @@
+@import "@menumotion/ui/theme.css";
+
+/* Base layout & typography */
+:root {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: var(--color-canvas);
+  line-height: 1.6;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem max(1.25rem, calc((100% - 70rem) / 2));
+  background: var(--color-panel);
+  border-bottom: 1px solid var(--color-border);
+  flex-wrap: wrap;
+}
+header a {
+  font-size: 1.15rem;
+  font-weight: 750;
+  color: inherit;
+  text-decoration: none;
+}
+header span,
+#name-hint {
+  color: var(--color-ink-muted);
+  font-size: 0.9rem;
+}
+main {
+  width: min(100% - 2.5rem, 40rem);
+  margin: 4rem auto;
+}
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-ink-eyebrow);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 5vw, 2.4rem);
+  line-height: 1.2;
+}
+.intro {
+  margin-bottom: 2rem;
+}
+form {
+  background: var(--color-panel);
+  padding: 1.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+}
+label {
+  display: block;
+  font-weight: 650;
+}
+#name-hint {
+  margin: 0.4rem 0 1rem;
+}
+input {
+  display: block;
+  width: 100%;
+  padding: 0.7rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 0.3rem;
+  font: inherit;
+  background: var(--color-panel);
+  color: var(--color-ink);
+}
+button {
+  margin-top: 1rem;
+  padding: 0.65rem 1.15rem;
+  border: 0;
+  border-radius: 0.3rem;
+  background: var(--color-primary);
+  color: white;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+button:hover {
+  background: var(--color-primary-hover);
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+#status {
+  margin-bottom: 0;
+  min-height: 1.6em;
+  overflow-wrap: anywhere;
+}
+select {
+  width: 100%;
+  padding: 0.7rem;
+  font: inherit;
+  background: var(--color-panel);
+  color: var(--color-ink);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 0.3rem;
+}
+#upload-form > label:not(:first-child) {
+  margin-top: 1.2rem;
+}
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+.check input {
+  width: auto;
+  margin-top: 0.5rem;
+}
+#file-progress {
+  padding: 0;
+  list-style: none;
+}
+#file-progress li {
+  padding: 1rem;
+  margin-top: 1rem;
+  background: var(--color-panel);
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  overflow-wrap: anywhere;
+}
+progress {
+  display: block;
+  width: 100%;
+  margin-top: 0.75rem;
+}
+#files-hint,
+#upload-status {
+  overflow-wrap: anywhere;
+}
+textarea {
+  display: block;
+  width: 100%;
+  padding: 0.7rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 0.3rem;
+  font: inherit;
+  resize: vertical;
+  background: var(--color-panel);
+  color: var(--color-ink);
+}
+fieldset {
+  border: 1px solid var(--color-border-strong);
+  border-radius: 0.3rem;
+  min-width: 0;
+}
+.intake-source {
+  padding-top: 1rem;
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--color-border-strong);
+  overflow-wrap: anywhere;
+}
+.intake-source pre {
+  overflow: auto;
+  max-height: 20rem;
+  background: var(--color-panel);
+  padding: 0.75rem;
+}
+#intake-fields > label,
+.intake-source > label {
+  display: block;
+  margin-top: 1rem;
+}
+.dashboard {
+  width: min(100% - 2.5rem, 70rem);
+}
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+}
+.project-card,
+.activity-panel {
+  padding: 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background: var(--color-panel);
+  overflow-wrap: anywhere;
+}
+.project-card h2 {
+  margin-top: 0;
+  font-size: 1.2rem;
+}
+.project-card button {
+  display: block;
+}
+.activity-panel {
+  margin-top: 2rem;
+}
+#activity {
+  padding-left: 1.25rem;
+}
+#activity li {
+  padding: 0.5rem 0;
+}
+#activity time {
+  display: block;
+  color: var(--color-ink-muted);
+  font-size: 0.85rem;
+}
+.pagination {
+  display: flex;
+  gap: 1rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

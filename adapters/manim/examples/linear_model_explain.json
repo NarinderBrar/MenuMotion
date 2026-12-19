@@ -1,0 +1,31 @@
+{
+  "version": "linear-model-actions-v1",
+  "equation_id": "equation-linear",
+  "slope": 2,
+  "intercept": 1,
+  "x_range": [0, 4],
+  "x_unit": "s",
+  "y_unit": "m",
+  "actions": [
+    {
+      "id": "derive",
+      "kind": "rearrange",
+      "targets": ["equation"],
+      "label": "",
+      "start": 0.1,
+      "end": 0.45,
+      "after": [],
+      "narration_anchor": "Rearrange the model"
+    },
+    {
+      "id": "curve",
+      "kind": "plot",
+      "targets": ["curve"],
+      "label": "",
+      "start": 0.55,
+      "end": 0.9,
+      "after": ["derive"],
+      "narration_anchor": "Draw the computed curve"
+    }
+  ]
+}

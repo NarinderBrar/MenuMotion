@@ -1,0 +1,26 @@
+# Local environments and credentials
+.env
+.env.*
+!.env.example
+.venv/
+node_modules/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+# Build, evaluation and rendering outputs
+dist/
+build/
+coverage/
+htmlcov/
+*.tsbuildinfo
+*.zip
+renders/
+artifacts/
+.cache/
+.DS_Store
+
+# Local reference material; do not publish with the source repository.
+/example/

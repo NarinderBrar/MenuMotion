@@ -1,0 +1,11 @@
+# Scan runtime and development dependencies. Findings are never silently ignored.
+severity: [HIGH, CRITICAL]
+exit-code: 1
+scan:
+  scanners: [vuln]
+  skip-dirs:
+    - .git
+    - .agents
+    - .cache
+    - .venv
+    - node_modules

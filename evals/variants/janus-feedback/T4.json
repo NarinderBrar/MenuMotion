@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "T4",
+  "description": "Nulls, negatives and an outlier",
+  "changed_paths": [
+    "data/speed_vs_fuel.csv"
+  ],
+  "expected": {
+    "outcome": "profile_warnings",
+    "issue": "dirty_csv",
+    "dataset": "data/speed_vs_fuel.csv",
+    "column": "speed_um_per_s",
+    "null_data_rows": [
+      1,
+      2
+    ],
+    "negative_data_rows": [
+      3,
+      4
+    ],
+    "outlier_data_rows": [
+      5
+    ],
+    "outlier_threshold": 100,
+    "row_numbering": "1-based data rows; CSV line = data row + 1"
+  },
+  "staging_only": true
+}

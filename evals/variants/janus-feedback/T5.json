@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "id": "T5",
+  "description": "PDF generating maximum conflicts with CSV",
+  "changed_paths": [
+    "manuscript.pdf"
+  ],
+  "expected": {
+    "outcome": "blocked",
+    "issue": "numeric_conflict",
+    "pdf_vmax_um_per_s": 20,
+    "csv_fit_vmax_um_per_s": 14.105823717558062,
+    "publish_enabled": false
+  },
+  "staging_only": true
+}

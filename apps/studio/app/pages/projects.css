@@ -1,0 +1,368 @@
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 1rem;
+}
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+.project-card h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+.project-card p {
+  margin: 0;
+  color: var(--color-ink-muted);
+}
+.projects-pagination {
+  display: flex;
+  gap: 0.5rem;
+}
+.activity-panel {
+  display: grid;
+  gap: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+}
+.activity-panel h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+.activity-panel ol {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+.activity-panel time {
+  margin-left: 0.5rem;
+  color: var(--color-ink-muted);
+}
+.project-card .delete-project {
+  justify-self: start;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--color-danger);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.project-card .delete-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-danger-border);
+  border-radius: 0.5rem;
+  background: var(--color-danger-bg);
+  color: var(--color-danger-ink);
+}
+.project-card .delete-confirm .danger {
+  border-color: var(--color-danger-border);
+  background: var(--color-danger);
+  color: #fff;
+}
+.technical-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+  color: var(--color-ink-muted);
+  font-size: 0.85rem;
+}
+
+.new-project-card .dropzone {
+  height: 100%;
+  min-height: 10rem;
+  padding: 1.5rem 1rem;
+}
+.new-project-card #file-progress:empty {
+  display: none;
+}
+.project-card {
+  min-height: 10rem;
+}
+.project-card .card-action {
+  margin-top: auto;
+  font-weight: 600;
+}
+.project-card .link-like {
+  justify-self: start;
+  align-self: flex-start;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--color-ink-muted);
+  text-decoration: underline;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.project-card .delete-project,
+.project-card .delete-confirm {
+  align-self: flex-start;
+}
+
+/* Card = one big link to the project's current stage; controls sit above it. */
+.project-card {
+  position: relative;
+  transition:
+    border-color 120ms,
+    box-shadow 120ms;
+}
+.project-card:hover,
+.project-card:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.06);
+}
+.project-card .card-link {
+  color: inherit;
+  text-decoration: none;
+}
+.project-card .card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.project-card .card-link:focus-visible {
+  outline: none;
+}
+.project-card:has(.card-link:focus-visible) {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.project-card .card-over {
+  position: relative;
+  z-index: 1;
+}
+.project-card .delete-project {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0.6rem;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: none;
+  color: var(--color-ink-muted);
+  text-decoration: none;
+}
+.project-card .delete-project:hover {
+  border-color: var(--color-danger-border);
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+.project-card .delete-project svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.project-card .delete-confirm {
+  margin-top: auto;
+}
+
+/* Two rows: a wide, short New project strip, then compact project cards. */
+.projects-page .new-project-card .dropzone {
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  justify-items: start;
+  align-items: center;
+  column-gap: 1rem;
+  row-gap: 0.1rem;
+  min-height: 0;
+  height: auto;
+  padding: 1.1rem 1.5rem;
+  text-align: left;
+}
+.projects-page .new-project-card .dropzone-icon {
+  grid-row: 1 / span 2;
+}
+.projects-subtitle {
+  margin: 0.75rem 0 0;
+  font-size: 1.1rem;
+}
+.projects-page .project-card {
+  min-height: 0;
+  padding: 0.85rem 3rem 0.85rem 1rem;
+}
+.projects-page .project-card .delete-project {
+  top: 50%;
+  bottom: auto;
+  transform: translateY(-50%);
+}
+.projects-page .new-project-card {
+  max-width: none;
+}
+
+/* Match the Check Inputs typography, dark cards, and blue accents. */
+.projects-main {
+  max-width: 1200px;
+}
+.projects-page {
+  gap: 1.5rem;
+  padding: 1.5rem 1rem;
+}
+.projects-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.projects-heading-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.projects-upload-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1.15rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: #0284c7;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.15s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+.projects-upload-btn:hover {
+  background: #0369a1;
+  color: #ffffff;
+}
+.projects-title-badge {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: rgb(37 99 235 / 20%);
+  border: 1px solid rgb(59 130 246 / 40%);
+  color: #60a5fa;
+}
+.projects-heading h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.projects-heading p {
+  margin: 0.25rem 0 0;
+  color: var(--color-ink-muted);
+  font-size: 0.92rem;
+}
+.projects-page > .status:empty {
+  display: none;
+}
+.projects-page .projects-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+}
+.projects-page .project-card {
+  padding: 1.15rem 4rem 1.15rem 1.25rem;
+  background: var(--color-panel);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgb(0 0 0 / 20%);
+  gap: 0.65rem;
+}
+.projects-page .project-card:hover,
+.projects-page .project-card:focus-within {
+  border-color: #3b82f6;
+  background: #141d30;
+  box-shadow: 0 4px 20px rgb(0 0 0 / 30%);
+}
+.projects-page .project-card h2 {
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.projects-page .project-card p {
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+.projects-page .project-card .delete-project {
+  right: 0.75rem;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+.projects-page .new-project-card .dropzone {
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 1px dashed var(--color-border-strong);
+  background: var(--color-panel);
+  transition:
+    border-color 120ms,
+    background 120ms;
+}
+.projects-page .new-project-card .dropzone-icon {
+  color: #60a5fa;
+  stroke: currentColor;
+}
+.projects-page .new-project-card .dropzone strong {
+  font-size: 1.05rem;
+}
+.projects-page .new-project-card .dropzone span {
+  font-size: 0.9rem;
+}
+.projects-page .new-project-card .dropzone:hover,
+.projects-page .new-project-card .dropzone.dragging {
+  border-color: #3b82f6;
+  background: #141d30;
+}
+.projects-page .new-project-card:focus-within .dropzone {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+.projects-page .projects-subtitle {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.projects-page .activity-panel {
+  padding: 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-panel);
+}
+.projects-page .activity-panel li {
+  padding: 0.4rem 0;
+  overflow-wrap: anywhere;
+}
+.projects-page .technical-toggle {
+  font-weight: 400;
+}
+@media (max-width: 600px) {
+  .projects-page {
+    padding: 0.5rem 0;
+    gap: 1.25rem;
+  }
+  .projects-heading {
+    align-items: flex-start;
+  }
+  .projects-heading h1 {
+    font-size: 1.5rem;
+  }
+  .projects-page .new-project-card .dropzone {
+    padding: 1.25rem;
+    gap: 0.35rem 0.75rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .projects-page .project-card,
+  .projects-page .new-project-card .dropzone {
+    transition: none;
+  }
+}

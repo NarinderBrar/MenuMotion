@@ -1,0 +1,62 @@
+{
+  "schema": "phase-d-pipeline/reviewed-assessment-v1",
+  "assessor": "Claude Opus 5.5 (agent); pending human review",
+  "assessed_at": "2026-11-18",
+  "paper_id": "paper-007",
+  "outcome": "covered_by_existing",
+  "claims": [
+    "Encoding bond lengths/angles (geometric graph representations) improves 3D molecular graph convolutions on ESOL and FreeSolv."
+  ],
+  "candidate_visuals": [
+    "Molecular graph topology with labelled atoms and bonds",
+    "Explanation of distance/angle encodings on a single molecule"
+  ],
+  "evidence": [
+    {
+      "kind": "text",
+      "path": "text/AI/2006_01785__Geometric_Graph_Representations_and_Geometric_Graph_Convolutions_for_Deep_Learning_on_Three_Dimensio.txt",
+      "sha256": "d174288bc01f017fb235b7dcfc534929d60489e03f952cedc44dc276c6c3ee61",
+      "locator": "line 113",
+      "description": "Uses Geo-GCN dataset files said to contain 3D node coordinates"
+    },
+    {
+      "kind": "text",
+      "path": "text/AI/2006_01785__Geometric_Graph_Representations_and_Geometric_Graph_Convolutions_for_Deep_Learning_on_Three_Dimensio.txt",
+      "sha256": "d174288bc01f017fb235b7dcfc534929d60489e03f952cedc44dc276c6c3ee61",
+      "locator": "lines 624-639",
+      "description": "ESOL/FreeSolv files from Geo-GCN; dataset sizes"
+    },
+    {
+      "kind": "source",
+      "source_id": "paper-007:geo-gcn-esol-train",
+      "locator": "header smiles,y; 902 rows",
+      "description": "Actual files carry SMILES and target only"
+    }
+  ],
+  "supported_needs": [
+    {
+      "template": "network_graph@1",
+      "use": "explicit atom/bond topology parsed deterministically from a source SMILES",
+      "inputs": [
+        "paper-007:geo-gcn-esol-train"
+      ]
+    },
+    {
+      "template": "equation_explain@1",
+      "use": "distance/angle encoding equations"
+    }
+  ],
+  "gaps": [],
+  "missing_inputs": [],
+  "assumptions": [
+    "Topology from SMILES is explicit; any 3D layout would be computed (e.g. RDKit conformers) and must be labelled model output."
+  ],
+  "blockers": [
+    "The published files contain no 3D coordinates, contradicting the paper's description (line 113)."
+  ],
+  "fallback": "Original figures for 3D geometry illustrations.",
+  "unsupported": [
+    "Supplied 3D node coordinates (not present in the cited files)",
+    "Presenting computed conformers as measured geometry"
+  ]
+}

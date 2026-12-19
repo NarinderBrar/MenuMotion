@@ -1,0 +1,55 @@
+{
+  "schema": "phase-d-pipeline/reviewed-assessment-v1",
+  "assessor": "Claude Opus 5.5 (agent); pending human review",
+  "assessed_at": "2026-11-18",
+  "paper_id": "paper-035",
+  "outcome": "blocked_missing_input",
+  "claims": [
+    "OTFS signalling supports radar sensing with delay-Doppler processing and CA-CFAR detection."
+  ],
+  "candidate_visuals": [
+    "Delay-Doppler matrices (Fig. 2)",
+    "Detection and error curves versus SNR (Figs. 4-9)"
+  ],
+  "evidence": [
+    {
+      "kind": "text",
+      "path": "text/Engineering/2306_11223__Radar_Sensing_via_OTFS_Signaling.txt",
+      "sha256": "6bbfc02c123401bd6de6d36c09db6d4967e8df77fea7fbe0b190b4df5a5abc7d",
+      "locator": "line 272",
+      "description": "Fig. 2 delay-Doppler matrices"
+    },
+    {
+      "kind": "text",
+      "path": "text/Engineering/2306_11223__Radar_Sensing_via_OTFS_Signaling.txt",
+      "sha256": "6bbfc02c123401bd6de6d36c09db6d4967e8df77fea7fbe0b190b4df5a5abc7d",
+      "locator": "lines 674-749",
+      "description": "ROC, detection ratio, RMSE and CRLB curves"
+    },
+    {
+      "kind": "text",
+      "path": "text/Engineering/2306_11223__Radar_Sensing_via_OTFS_Signaling.txt",
+      "sha256": "6bbfc02c123401bd6de6d36c09db6d4967e8df77fea7fbe0b190b4df5a5abc7d",
+      "locator": "whole text",
+      "description": "No data or code availability statement found"
+    }
+  ],
+  "supported_needs": [
+    {
+      "template": "scalar_field_map@1",
+      "use": "delay-Doppler magnitude maps on a regular grid"
+    },
+    {
+      "template": "line_reveal@1",
+      "use": "metric curves versus SNR"
+    }
+  ],
+  "gaps": [],
+  "missing_inputs": [
+    "Simulated delay-Doppler matrices and metric values (not released)"
+  ],
+  "fallback": "Original figures.",
+  "unsupported": [
+    "Curve digitisation"
+  ]
+}

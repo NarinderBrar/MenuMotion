@@ -1,0 +1,38 @@
+{
+  "schema": "phase-d-pipeline/reviewed-assessment-v1",
+  "assessor": "Claude Opus 5.5 (agent); pending human review",
+  "assessed_at": "2026-11-18",
+  "paper_id": "paper-036",
+  "outcome": "covered_by_existing",
+  "claims": [
+    "Automotive FMCW radar faces interference and processing challenges along its signal chain."
+  ],
+  "candidate_visuals": [
+    "FMCW block diagram and mutual interference (Fig. 1)"
+  ],
+  "evidence": [
+    {
+      "kind": "text",
+      "path": "text/Engineering/2501_07649__Signal_Processing_Challenges_in_Automotive_Radar.txt",
+      "sha256": "3548ceb0d61eef57d806c0b15571c7e1a16e5c8d3e44fe312b7fad87cf75e48d",
+      "locator": "line 58",
+      "description": "Fig. 1 FMCW block diagram and interference"
+    }
+  ],
+  "supported_needs": [
+    {
+      "template": "pipeline_trace@1",
+      "use": "radar signal chain, labelled illustrative"
+    },
+    {
+      "template": "figure_callout@1",
+      "use": "original figure"
+    }
+  ],
+  "gaps": [],
+  "missing_inputs": [],
+  "fallback": "Original figure.",
+  "unsupported": [
+    "Simulated radar returns not in the paper"
+  ]
+}

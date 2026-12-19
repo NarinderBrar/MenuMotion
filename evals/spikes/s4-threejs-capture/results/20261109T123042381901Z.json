@@ -1,0 +1,353 @@
+{
+  "timestamp": "20261109T123042381901Z",
+  "status": "passed",
+  "system": {
+    "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.39",
+    "machine": "x86_64"
+  },
+  "cpu_count": 16,
+  "python": "3.12.3",
+  "dependencies": {
+    "playwright": "1.56.0",
+    "pillow": "13.0.0"
+  },
+  "browser_path": "/usr/bin/google-chrome",
+  "flags": [
+    "--use-gl=angle",
+    "--use-angle=swiftshader",
+    "--enable-unsafe-swiftshader",
+    "--disable-dev-shm-usage",
+    "--force-color-profile=srgb"
+  ],
+  "tolerance": {
+    "changed_pixels": 0,
+    "max_channel_delta": 0
+  },
+  "resolution": [
+    640,
+    360
+  ],
+  "thumbnail_resolution": [
+    320,
+    180
+  ],
+  "seed": 42,
+  "times": [
+    0,
+    0.25,
+    0.5,
+    1,
+    1.5,
+    2,
+    3,
+    4
+  ],
+  "runs": [
+    {
+      "browser_version": "157.0.8103.38",
+      "launch_ms": 484.04649500298547,
+      "frames": [
+        {
+          "time": 0,
+          "file": "artifacts/20261109T123042381901Z/run0-frame0.png",
+          "rgba_sha256": "f2a445ef1df41eb8be45b60346e0404a7453df70080c7b565817fc56e5177196",
+          "seek_render_ms": 2.5333409939776175,
+          "seek_capture_ms": 94.15548799734097,
+          "comparison": {
+            "changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "time": 0.25,
+          "file": "artifacts/20261109T123042381901Z/run0-frame1.png",
+          "rgba_sha256": "b09cd91705ed3e427c848b10c1504a873207c26c51221794c483c035e1dfcd8a",
+          "seek_render_ms": 3.0507929986924864,
+          "seek_capture_ms": 78.31182299560169,
+          "comparison": {
+            "changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "time": 0.5,
+          "file": "artifacts/20261109T123042381901Z/run0-frame2.png",
+          "rgba_sha256": "fadb13e81342dedd4e0c86a14a2d931f159a820c27531f5241efacbe25901629",
+          "seek_render_ms": 2.743712000665255,
+          "seek_capture_ms": 49.52476399921579,
+          "comparison": {
+            "changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "time": 1,
+          "file": "artifacts/20261109T123042381901Z/run0-frame3.png",
+          "rgba_sha256": "6cf587e3a061c9507805133ad6b4acc85cc53cc0d7a89a568f713e082ab60946",
+          "seek_render_ms": 3.0073560046730563,
+          "seek_capture_ms": 64.67058400448877,
+          "comparison": {
+            "changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "time": 1.5,
+          "file": "artifacts/20261109T123042381901Z/run0-frame4.png",
+          "rgba_sha256": "e1cf64c4eeb6a372672f87651b4f7643ecb2d07652ed5d7de1863bd1053a337d",
+          "seek_render_ms": 2.802818999043666,
+          "seek_capture_ms": 63.9409750001505,
+          "comparison": {
+            "changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "time": 2,
+          "file": "artifacts/20261109T123042381901Z/run0-frame5.png",
+          "rgba_sha256": "51cabdb84c363c85e0b2f753af5fe7afd79f4a445b928e9b4745abe3970b235d",
+          "seek_render_ms": 2.6623669982654974,
+          "seek_capture_ms": 65.40802899689879,
+          "comparison": {
+            "changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "time": 3,
+          "file": "artifacts/20261109T123042381901Z/run0-frame6.png",
+          "rgba_sha256": "9b8b4500b6bea00a28aa363931738dd97e4f123a0c1a6837a4ebd7818208ebc1",
+          "seek_render_ms": 2.5125440006377175,
+          "seek_capture_ms": 65.08696200035047,
+          "comparison": {
+            "changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "time": 4,
+          "file": "artifacts/20261109T123042381901Z/run0-frame7.png",
+          "rgba_sha256": "e9d1009eb43e3d70340a3c794ec04950234e25c9ad79bbc67920b4ee691ffcd3",
+          "seek_render_ms": 2.7207770035602152,
+          "seek_capture_ms": 62.73129500186769,
+          "comparison": {
+            "changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        }
+      ],
+      "thumbnails": [
+        {
+          "time": 0,
+          "file": "artifacts/20261109T123042381901Z/run0-initial.png",
+          "rgba_sha256": "86c6b6f9ec19c0486b862e40891ac23596dc4df55ccb394cee2bce45c7e68b63",
+          "seek_render_ms": 2.650602000358049,
+          "seek_capture_ms": 71.56305100215832,
+          "page_ready_and_capture_ms": 167.44762999587692,
+          "chapter": "initial",
+          "comparison": {
+            "changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "time": 1.5,
+          "file": "artifacts/20261109T123042381901Z/run0-orbit.png",
+          "rgba_sha256": "2014f031676317138996c4afa1d28f633130fbdd38932407661326a9c3949423",
+          "seek_render_ms": 2.345790999243036,
+          "seek_capture_ms": 83.06232799805002,
+          "page_ready_and_capture_ms": 172.1163800029899,
+          "chapter": "orbit",
+          "comparison": {
+            "changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "time": 4,
+          "file": "artifacts/20261109T123042381901Z/run0-later.png",
+          "rgba_sha256": "b9a134c18c0ef44f08ebffa54cea939a7141d156db197bf86c044872250612f0",
+          "seek_render_ms": 1.940434995049145,
+          "seek_capture_ms": 85.71311899868306,
+          "page_ready_and_capture_ms": 175.4677559947595,
+          "chapter": "later",
+          "comparison": {
+            "changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        }
+      ],
+      "page_ready_ms": 271.06717199785635,
+      "webgl": {
+        "seed": 42,
+        "width": 640,
+        "height": 360,
+        "three": "180",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "vendor": "Google Inc. (Google)"
+      },
+      "out_of_order_seek_passed": true,
+      "seed_control": {
+        "changed_pixels": 6254,
+        "max_channel_delta": 239
+      },
+      "time_control": {
+        "changed_pixels": 6403,
+        "max_channel_delta": 239
+      }
+    },
+    {
+      "browser_version": "157.0.8103.38",
+      "launch_ms": 75.11057100055041,
+      "frames": [
+        {
+          "time": 0,
+          "file": "artifacts/20261109T123042381901Z/run1-frame0.png",
+          "rgba_sha256": "f2a445ef1df41eb8be45b60346e0404a7453df70080c7b565817fc56e5177196",
+          "seek_render_ms": 2.4068259954219684,
+          "seek_capture_ms": 97.2632880002493,
+          "comparison": {
+            "changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "time": 0.25,
+          "file": "artifacts/20261109T123042381901Z/run1-frame1.png",
+          "rgba_sha256": "b09cd91705ed3e427c848b10c1504a873207c26c51221794c483c035e1dfcd8a",
+          "seek_render_ms": 3.469659000984393,
+          "seek_capture_ms": 61.72182499722112,
+          "comparison": {
+            "changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "time": 0.5,
+          "file": "artifacts/20261109T123042381901Z/run1-frame2.png",
+          "rgba_sha256": "fadb13e81342dedd4e0c86a14a2d931f159a820c27531f5241efacbe25901629",
+          "seek_render_ms": 2.8578830024343915,
+          "seek_capture_ms": 48.938180996628944,
+          "comparison": {
+            "changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "time": 1,
+          "file": "artifacts/20261109T123042381901Z/run1-frame3.png",
+          "rgba_sha256": "6cf587e3a061c9507805133ad6b4acc85cc53cc0d7a89a568f713e082ab60946",
+          "seek_render_ms": 3.051060004509054,
+          "seek_capture_ms": 51.095975999487564,
+          "comparison": {
+            "changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "time": 1.5,
+          "file": "artifacts/20261109T123042381901Z/run1-frame4.png",
+          "rgba_sha256": "e1cf64c4eeb6a372672f87651b4f7643ecb2d07652ed5d7de1863bd1053a337d",
+          "seek_render_ms": 2.3584769951412454,
+          "seek_capture_ms": 48.48417700122809,
+          "comparison": {
+            "changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "time": 2,
+          "file": "artifacts/20261109T123042381901Z/run1-frame5.png",
+          "rgba_sha256": "51cabdb84c363c85e0b2f753af5fe7afd79f4a445b928e9b4745abe3970b235d",
+          "seek_render_ms": 2.5028379968716763,
+          "seek_capture_ms": 65.0961709980038,
+          "comparison": {
+            "changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "time": 3,
+          "file": "artifacts/20261109T123042381901Z/run1-frame6.png",
+          "rgba_sha256": "9b8b4500b6bea00a28aa363931738dd97e4f123a0c1a6837a4ebd7818208ebc1",
+          "seek_render_ms": 2.3736840012134053,
+          "seek_capture_ms": 50.26071100292029,
+          "comparison": {
+            "changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "time": 4,
+          "file": "artifacts/20261109T123042381901Z/run1-frame7.png",
+          "rgba_sha256": "e9d1009eb43e3d70340a3c794ec04950234e25c9ad79bbc67920b4ee691ffcd3",
+          "seek_render_ms": 3.1604010000592098,
+          "seek_capture_ms": 67.3820380034158,
+          "comparison": {
+            "changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        }
+      ],
+      "thumbnails": [
+        {
+          "time": 0,
+          "file": "artifacts/20261109T123042381901Z/run1-initial.png",
+          "rgba_sha256": "86c6b6f9ec19c0486b862e40891ac23596dc4df55ccb394cee2bce45c7e68b63",
+          "seek_render_ms": 2.051274001132697,
+          "seek_capture_ms": 83.14159400470089,
+          "page_ready_and_capture_ms": 202.2181769934832,
+          "chapter": "initial",
+          "comparison": {
+            "changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "time": 1.5,
+          "file": "artifacts/20261109T123042381901Z/run1-orbit.png",
+          "rgba_sha256": "2014f031676317138996c4afa1d28f633130fbdd38932407661326a9c3949423",
+          "seek_render_ms": 1.9436639995547011,
+          "seek_capture_ms": 83.54555600089952,
+          "page_ready_and_capture_ms": 176.62116800056538,
+          "chapter": "orbit",
+          "comparison": {
+            "changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "time": 4,
+          "file": "artifacts/20261109T123042381901Z/run1-later.png",
+          "rgba_sha256": "b9a134c18c0ef44f08ebffa54cea939a7141d156db197bf86c044872250612f0",
+          "seek_render_ms": 2.3008309944998473,
+          "seek_capture_ms": 83.41827299591387,
+          "page_ready_and_capture_ms": 177.28005200478947,
+          "chapter": "later",
+          "comparison": {
+            "changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        }
+      ],
+      "page_ready_ms": 303.63954399945214,
+      "webgl": {
+        "seed": 42,
+        "width": 640,
+        "height": 360,
+        "three": "180",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "vendor": "Google Inc. (Google)"
+      },
+      "out_of_order_seek_passed": true,
+      "seed_control": {
+        "changed_pixels": 6254,
+        "max_channel_delta": 239
+      },
+      "time_control": {
+        "changed_pixels": 6403,
+        "max_channel_delta": 239
+      }
+    }
+  ]
+}

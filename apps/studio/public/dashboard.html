@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Projects · MenuMotion</title>
+    <link rel="stylesheet" href="/studio.css" />
+    <script type="module" src="/dashboard.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="/dashboard.html">MenuMotion</a><a href="/">Reviewer profile</a>
+    </header>
+    <main class="dashboard">
+      <p class="eyebrow">Your local workspace</p>
+      <h1>Projects</h1>
+      <p>
+        Resume a synthetic project or check its latest activity. Manuscript
+        retention is still undecided.
+      </p>
+      <p>
+        <a class="action-link" href="/upload.html">New synthetic project</a>
+      </p>
+      <p id="dashboard-status" role="status" aria-live="polite">
+        Loading projects…
+      </p>
+      <div
+        id="project-cards"
+        class="project-grid"
+        aria-label="Your projects"
+      ></div>
+      <nav class="pagination" aria-label="Project pages">
+        <button id="previous-page" type="button" disabled>Previous</button>
+        <button id="next-page" type="button" disabled>Next</button>
+      </nav>
+      <section class="activity-panel" aria-labelledby="activity-title">
+        <h2 id="activity-title">Project activity</h2>
+        <p id="activity-status" role="status" aria-live="polite">
+          Select a project to view activity.
+        </p>
+        <button id="retry-live" type="button" hidden>Retry live updates</button>
+        <ol id="activity" aria-label="Project activity"></ol>
+      </section>
+      <noscript
+        ><p>Enable JavaScript to view projects and live activity.</p></noscript
+      >
+    </main>
+  </body>
+</html>

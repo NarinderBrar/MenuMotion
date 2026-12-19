@@ -1,0 +1,761 @@
+{
+  "schema_version": 1,
+  "fixture": "janus-feedback",
+  "input_sha256": {
+    "data/feedback_delay.csv": "add01f069bd6d07179e0d88a4751fac3e6470569916854e7d134ca37d0076028",
+    "data/feedback_trials.csv": "4e9e50082cfa24de332b288a985af6c2763daeafc8e199c079814a0acbaa5ced",
+    "data/msd.csv": "4fdc58f84d6373a422e67c3b9888266c57c2e1dfb24e3a4635d898f5e2cae829",
+    "data/orientation_correlation.csv": "e0d732d78f11a9f7807e8137371f43e8d41513390792fb2538b7f4c2241cf46e",
+    "data/speed_vs_fuel.csv": "9984e6811ed2b1c8e616ef72afd56d8a28e9bbe580a1450d0fb1c010fc4fcc72",
+    "data/survival.csv": "6328830feb1d615cc459c6017c9894c3812ac1cb5d0023302f55db58b4823a5f",
+    "data/trajectories.csv": "b1ddd2466eaf7a655dd0faf2733b4aa329098958110be952edc8d9ccffd66aed",
+    "figures/fig10_control_loop.png": "6ec579eda4ecd5b1e8a91e821dba541edee738df82aab20b7f0aacbf257ab397",
+    "figures/fig1_design.png": "fa768206be05a25dc746325e49e639dacf80b9bb5eaa15b8218938db8fd0c58c",
+    "figures/fig2_distributions.png": "c7b412f759471e61139061ba5c1f5f5bd1468e4e4856307fe6617e24c19c4f86",
+    "figures/fig3_trajectories.png": "04ad317a15478827ea7d1028d517a5df51c171cd584c9e981004c334c11a066e",
+    "figures/fig4_speed.png": "ca64dbe2fc9415e50b08ac624b1b7a7b39afeee862ad2f5ffe03a85a41855c6a",
+    "figures/fig5_msd.png": "287de0f142baac58792fecdd7f5d9844b04a7a0a1e1abd82185d21ccb979a8fd",
+    "figures/fig6_correlation.png": "ae265f6b535cbc697302c1f390533bae792d14a03841377138008644c8561e8f",
+    "figures/fig7_feedback.png": "c0e94330ef479608c7b31af693fe54c9139050848dd6617e385511a43b7ea672",
+    "figures/fig8_survival.png": "fcb5e2f240dabac0df71f939b316289d81d729ef057765906802ff854f5d3db5",
+    "figures/fig9_motor_schematic.png": "1c668ac8ba9d669449e0e31eccdbd9e2a41b910c2ce325aa23834fbe2eb5fc4d",
+    "instructions.md": "e7db8e9d02bad202def08c36c72f8705370a023391186408919d955739fd18d8",
+    "manuscript.pdf": "7ec0963cac7e93d692ba857ffd383b49f9e861d0bed4436d1b4125d5021e0137",
+    "references.md": "f77e182d7e3b932a14d65d1ab20bc2d0fe5c46f186e61279b774ea326dd75983"
+  },
+  "files": {
+    "data/feedback_delay.csv": {
+      "role": "dataset"
+    },
+    "data/feedback_trials.csv": {
+      "role": "dataset"
+    },
+    "data/msd.csv": {
+      "role": "dataset"
+    },
+    "data/orientation_correlation.csv": {
+      "role": "dataset"
+    },
+    "data/speed_vs_fuel.csv": {
+      "role": "dataset"
+    },
+    "data/survival.csv": {
+      "role": "dataset"
+    },
+    "data/trajectories.csv": {
+      "role": "dataset"
+    },
+    "figures/fig10_control_loop.png": {
+      "role": "figure",
+      "evidence_label": "illustration"
+    },
+    "figures/fig1_design.png": {
+      "role": "figure",
+      "evidence_label": "model_output"
+    },
+    "figures/fig2_distributions.png": {
+      "role": "figure",
+      "evidence_label": "model_output"
+    },
+    "figures/fig3_trajectories.png": {
+      "role": "figure",
+      "evidence_label": "model_output"
+    },
+    "figures/fig4_speed.png": {
+      "role": "figure",
+      "evidence_label": "model_output"
+    },
+    "figures/fig5_msd.png": {
+      "role": "figure",
+      "evidence_label": "model_output"
+    },
+    "figures/fig6_correlation.png": {
+      "role": "figure",
+      "evidence_label": "model_output"
+    },
+    "figures/fig7_feedback.png": {
+      "role": "figure",
+      "evidence_label": "model_output"
+    },
+    "figures/fig8_survival.png": {
+      "role": "figure",
+      "evidence_label": "model_output"
+    },
+    "figures/fig9_motor_schematic.png": {
+      "role": "figure",
+      "evidence_label": "illustration"
+    },
+    "instructions.md": {
+      "role": "instructions"
+    },
+    "manuscript.pdf": {
+      "role": "manuscript"
+    },
+    "references.md": {
+      "role": "background_references"
+    }
+  },
+  "manuscript_pages": 12,
+  "audio": null,
+  "lab_mode": "data_explorer",
+  "video": {
+    "target_duration_s": 125,
+    "target_scenes": 6,
+    "language": "en",
+    "aspect_ratio": "16:9"
+  },
+  "required_instruction_sections": [
+    "Video",
+    "Lab"
+  ],
+  "datasets": {
+    "data/feedback_delay.csv": {
+      "rows": 27,
+      "columns": {
+        "condition": {
+          "unit": "1",
+          "null_count": 0,
+          "type": "category",
+          "values": [
+            "both_age",
+            "heading_age",
+            "position_age"
+          ]
+        },
+        "delay_tau_R": {
+          "unit": "1",
+          "null_count": 0,
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 3.0,
+          "values": [
+            0.0,
+            0.125,
+            0.25,
+            0.5,
+            0.75,
+            1.0,
+            1.5,
+            2.0,
+            3.0
+          ]
+        },
+        "G": {
+          "unit": "1",
+          "null_count": 0,
+          "type": "number",
+          "minimum": -0.028576408888350002,
+          "maximum": 0.9356877166442815
+        },
+        "ci_low": {
+          "unit": "1",
+          "null_count": 0,
+          "type": "number",
+          "minimum": -0.07115191658943898,
+          "maximum": 0.9336284544440531
+        },
+        "ci_high": {
+          "unit": "1",
+          "null_count": 0,
+          "type": "number",
+          "minimum": 0.010733934766872982,
+          "maximum": 0.9377815788303455
+        },
+        "n_trials": {
+          "unit": "count",
+          "null_count": 0,
+          "type": "number",
+          "minimum": 512.0,
+          "maximum": 512.0,
+          "values": [
+            512.0
+          ]
+        },
+        "seed": {
+          "unit": "1",
+          "null_count": 0,
+          "type": "number",
+          "minimum": 51000.0,
+          "maximum": 51208.0
+        },
+        "effective_delay_s": {
+          "unit": "s",
+          "null_count": 0,
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 7.74,
+          "values": [
+            0.0,
+            0.32,
+            0.64,
+            1.28,
+            1.94,
+            2.58,
+            3.88,
+            5.16,
+            7.74
+          ]
+        },
+        "R_feedback_s": {
+          "unit": "s",
+          "null_count": 0,
+          "type": "number",
+          "minimum": 3.3910937500000005,
+          "maximum": 53.1289453125
+        },
+        "R_yoked_s": {
+          "unit": "s",
+          "null_count": 0,
+          "type": "number",
+          "minimum": 48.789648437500006,
+          "maximum": 52.943984375
+        },
+        "capture_feedback": {
+          "unit": "1",
+          "null_count": 0,
+          "type": "number",
+          "minimum": 0.14453125,
+          "maximum": 1.0
+        },
+        "capture_yoked": {
+          "unit": "1",
+          "null_count": 0,
+          "type": "number",
+          "minimum": 0.177734375,
+          "maximum": 0.25390625
+        }
+      },
+      "evidence_label": "model_output",
+      "synthetic": true
+    },
+    "data/feedback_trials.csv": {
+      "rows": 13824,
+      "columns": {
+        "condition": {
+          "unit": "1",
+          "null_count": 0,
+          "type": "category",
+          "values": [
+            "both_age",
+            "heading_age",
+            "position_age"
+          ]
+        },
+        "delay_tau_R": {
+          "unit": "1",
+          "null_count": 0,
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 3.0,
+          "values": [
+            0.0,
+            0.125,
+            0.25,
+            0.5,
+            0.75,
+            1.0,
+            1.5,
+            2.0,
+            3.0
+          ]
+        },
+        "pair_id": {
+          "unit": "1",
+          "null_count": 0,
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 512.0
+        },
+        "feedback_time_s": {
+          "unit": "s",
+          "null_count": 0,
+          "type": "number",
+          "minimum": 2.22,
+          "maximum": 60.0
+        },
+        "feedback_captured": {
+          "unit": "1",
+          "null_count": 0,
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "values": [
+            0.0,
+            1.0
+          ]
+        },
+        "yoked_time_s": {
+          "unit": "s",
+          "null_count": 0,
+          "type": "number",
+          "minimum": 2.36,
+          "maximum": 60.0
+        },
+        "yoked_captured": {
+          "unit": "1",
+          "null_count": 0,
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "values": [
+            0.0,
+            1.0
+          ]
+        },
+        "seed": {
+          "unit": "1",
+          "null_count": 0,
+          "type": "number",
+          "minimum": 51000.0,
+          "maximum": 51208.0
+        }
+      },
+      "evidence_label": "model_output",
+      "synthetic": true
+    },
+    "data/msd.csv": {
+      "rows": 101,
+      "columns": {
+        "time_s": {
+          "unit": "s",
+          "null_count": 0,
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 10.0
+        },
+        "msd_um2": {
+          "unit": "μm²",
+          "null_count": 0,
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 3886.6991708268984
+        },
+        "standard_error_um2": {
+          "unit": "μm²",
+          "null_count": 0,
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 29.573776882441386
+        },
+        "theory_um2": {
+          "unit": "μm²",
+          "null_count": 0,
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 3867.9230747959136
+        },
+        "n_trajectories": {
+          "unit": "count",
+          "null_count": 0,
+          "type": "number",
+          "minimum": 6000.0,
+          "maximum": 6000.0,
+          "values": [
+            6000.0
+          ]
+        }
+      },
+      "evidence_label": "model_output",
+      "synthetic": true
+    },
+    "data/orientation_correlation.csv": {
+      "rows": 101,
+      "columns": {
+        "time_s": {
+          "unit": "s",
+          "null_count": 0,
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 10.0
+        },
+        "correlation": {
+          "unit": "1",
+          "null_count": 0,
+          "type": "number",
+          "minimum": 0.01539629404948335,
+          "maximum": 1.0
+        },
+        "standard_error": {
+          "unit": "1",
+          "null_count": 0,
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 0.009192900541663098
+        },
+        "theory": {
+          "unit": "1",
+          "null_count": 0,
+          "type": "number",
+          "minimum": 0.0207342368216411,
+          "maximum": 1.0
+        }
+      },
+      "evidence_label": "model_output",
+      "synthetic": true
+    },
+    "data/speed_vs_fuel.csv": {
+      "rows": 180,
+      "columns": {
+        "particle_id": {
+          "unit": "1",
+          "null_count": 0,
+          "type": "category",
+          "values": [
+            "c0.5_p01",
+            "c0.5_p02",
+            "c0.5_p03",
+            "c0.5_p04",
+            "c0.5_p05",
+            "c0.5_p06",
+            "c0.5_p07",
+            "c0.5_p08",
+            "c0.5_p09",
+            "c0.5_p10",
+            "c0.5_p11",
+            "c0.5_p12",
+            "c0.5_p13",
+            "c0.5_p14",
+            "c0.5_p15",
+            "c0.5_p16",
+            "c0.5_p17",
+            "c0.5_p18",
+            "c0.5_p19",
+            "c0.5_p20",
+            "c0.5_p21",
+            "c0.5_p22",
+            "c0.5_p23",
+            "c0.5_p24",
+            "c0.5_p25",
+            "c0.5_p26",
+            "c0.5_p27",
+            "c0.5_p28",
+            "c0.5_p29",
+            "c0.5_p30",
+            "c0_p01",
+            "c0_p02",
+            "c0_p03",
+            "c0_p04",
+            "c0_p05",
+            "c0_p06",
+            "c0_p07",
+            "c0_p08",
+            "c0_p09",
+            "c0_p10",
+            "c0_p11",
+            "c0_p12",
+            "c0_p13",
+            "c0_p14",
+            "c0_p15",
+            "c0_p16",
+            "c0_p17",
+            "c0_p18",
+            "c0_p19",
+            "c0_p20",
+            "c0_p21",
+            "c0_p22",
+            "c0_p23",
+            "c0_p24",
+            "c0_p25",
+            "c0_p26",
+            "c0_p27",
+            "c0_p28",
+            "c0_p29",
+            "c0_p30",
+            "c10_p01",
+            "c10_p02",
+            "c10_p03",
+            "c10_p04",
+            "c10_p05",
+            "c10_p06",
+            "c10_p07",
+            "c10_p08",
+            "c10_p09",
+            "c10_p10",
+            "c10_p11",
+            "c10_p12",
+            "c10_p13",
+            "c10_p14",
+            "c10_p15",
+            "c10_p16",
+            "c10_p17",
+            "c10_p18",
+            "c10_p19",
+            "c10_p20",
+            "c10_p21",
+            "c10_p22",
+            "c10_p23",
+            "c10_p24",
+            "c10_p25",
+            "c10_p26",
+            "c10_p27",
+            "c10_p28",
+            "c10_p29",
+            "c10_p30",
+            "c1_p01",
+            "c1_p02",
+            "c1_p03",
+            "c1_p04",
+            "c1_p05",
+            "c1_p06",
+            "c1_p07",
+            "c1_p08",
+            "c1_p09",
+            "c1_p10",
+            "c1_p11",
+            "c1_p12",
+            "c1_p13",
+            "c1_p14",
+            "c1_p15",
+            "c1_p16",
+            "c1_p17",
+            "c1_p18",
+            "c1_p19",
+            "c1_p20",
+            "c1_p21",
+            "c1_p22",
+            "c1_p23",
+            "c1_p24",
+            "c1_p25",
+            "c1_p26",
+            "c1_p27",
+            "c1_p28",
+            "c1_p29",
+            "c1_p30",
+            "c2_p01",
+            "c2_p02",
+            "c2_p03",
+            "c2_p04",
+            "c2_p05",
+            "c2_p06",
+            "c2_p07",
+            "c2_p08",
+            "c2_p09",
+            "c2_p10",
+            "c2_p11",
+            "c2_p12",
+            "c2_p13",
+            "c2_p14",
+            "c2_p15",
+            "c2_p16",
+            "c2_p17",
+            "c2_p18",
+            "c2_p19",
+            "c2_p20",
+            "c2_p21",
+            "c2_p22",
+            "c2_p23",
+            "c2_p24",
+            "c2_p25",
+            "c2_p26",
+            "c2_p27",
+            "c2_p28",
+            "c2_p29",
+            "c2_p30",
+            "c5_p01",
+            "c5_p02",
+            "c5_p03",
+            "c5_p04",
+            "c5_p05",
+            "c5_p06",
+            "c5_p07",
+            "c5_p08",
+            "c5_p09",
+            "c5_p10",
+            "c5_p11",
+            "c5_p12",
+            "c5_p13",
+            "c5_p14",
+            "c5_p15",
+            "c5_p16",
+            "c5_p17",
+            "c5_p18",
+            "c5_p19",
+            "c5_p20",
+            "c5_p21",
+            "c5_p22",
+            "c5_p23",
+            "c5_p24",
+            "c5_p25",
+            "c5_p26",
+            "c5_p27",
+            "c5_p28",
+            "c5_p29",
+            "c5_p30"
+          ]
+        },
+        "h2o2_wt_pct": {
+          "unit": "wt%",
+          "null_count": 0,
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 10.0,
+          "values": [
+            0.0,
+            0.5,
+            1.0,
+            2.0,
+            5.0,
+            10.0
+          ]
+        },
+        "speed_um_per_s": {
+          "unit": "μm/s",
+          "null_count": 0,
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 13.35637135183692
+        },
+        "n_frames": {
+          "unit": "count",
+          "null_count": 0,
+          "type": "number",
+          "minimum": 1200.0,
+          "maximum": 1200.0,
+          "values": [
+            1200.0
+          ]
+        },
+        "temperature_C": {
+          "unit": "°C",
+          "null_count": 0,
+          "type": "number",
+          "minimum": 25.0,
+          "maximum": 25.0,
+          "values": [
+            25.0
+          ]
+        }
+      },
+      "evidence_label": "model_output",
+      "synthetic": true
+    },
+    "data/survival.csv": {
+      "rows": 1204,
+      "columns": {
+        "condition": {
+          "unit": "1",
+          "null_count": 0,
+          "type": "category",
+          "values": [
+            "heading_age"
+          ]
+        },
+        "delay_tau_R": {
+          "unit": "1",
+          "null_count": 0,
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 3.0,
+          "values": [
+            0.0,
+            0.5,
+            1.0,
+            3.0
+          ]
+        },
+        "time_s": {
+          "unit": "s",
+          "null_count": 0,
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 60.0
+        },
+        "S_feedback": {
+          "unit": "1",
+          "null_count": 0,
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "S_yoked": {
+          "unit": "1",
+          "null_count": 0,
+          "type": "number",
+          "minimum": 0.751953125,
+          "maximum": 1.0
+        }
+      },
+      "evidence_label": "model_output",
+      "synthetic": true
+    },
+    "data/trajectories.csv": {
+      "rows": 606,
+      "columns": {
+        "particle_id": {
+          "unit": "1",
+          "null_count": 0,
+          "type": "category",
+          "values": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
+        },
+        "time_s": {
+          "unit": "s",
+          "null_count": 0,
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 10.0
+        },
+        "x_um": {
+          "unit": "μm",
+          "null_count": 0,
+          "type": "number",
+          "minimum": -72.5191705919847,
+          "maximum": 82.1356139880887
+        },
+        "y_um": {
+          "unit": "μm",
+          "null_count": 0,
+          "type": "number",
+          "minimum": -36.61495411760994,
+          "maximum": 78.18700519769584
+        },
+        "theta_rad": {
+          "unit": "rad",
+          "null_count": 0,
+          "type": "number",
+          "minimum": -2.4127721514497287,
+          "maximum": 3.7771920339539067
+        }
+      },
+      "evidence_label": "model_output",
+      "synthetic": true
+    }
+  },
+  "blocking_issues": [],
+  "warnings": [
+    {
+      "code": "synthetic_only",
+      "message": "All observations are generated; no experimental records or peer review."
+    },
+    {
+      "code": "assumed_parameters",
+      "message": "Planar phenomenological model; diffusion constants independently assigned, not calibrated."
+    },
+    {
+      "code": "censored_trials",
+      "message": "Retain 60 s non-captures and pair bootstrap samples together."
+    },
+    {
+      "code": "negative_gain",
+      "message": "Retain negative G and supplied uncertainty intervals."
+    },
+    {
+      "code": "no_audio",
+      "message": "Narration and scene durations must be drafted; no recording supplied."
+    },
+    {
+      "code": "no_reviewed_simulator",
+      "message": "Only data exploration is supported by these inputs; no invented simulator."
+    },
+    {
+      "code": "correlated_times",
+      "message": "Adjacent ensemble time points are correlated; frame counts are not replicates."
+    }
+  ]
+}

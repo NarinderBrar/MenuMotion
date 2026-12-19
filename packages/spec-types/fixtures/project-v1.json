@@ -1,0 +1,219 @@
+{
+  "schema_version": "1.0.0",
+  "content_hash": "sha256:9ee58f56afcee25009d5a4af74bfab59bb77df0ad398d658cb6c4a295403004d",
+  "project_id": "janus-contract-fixture",
+  "revision": 1,
+  "parent_hash": null,
+  "brief": {
+    "schema_version": "1.0.0",
+    "content_hash": "sha256:88804f71d88e25f8b421f28b518acf1e03644737c9a22c593f21122ece47deee",
+    "problem": "How does assigned speed vary with fuel?",
+    "method": "Synthetic model and generated CSV.",
+    "findings": [
+      {
+        "text": "The assigned speed at 5 wt% fuel is 10 μm/s.",
+        "evidence_ids": ["c01"]
+      }
+    ],
+    "limitations": ["Synthetic example; not experimental evidence."],
+    "unresolved_questions": []
+  },
+  "evidence": {
+    "schema_version": "1.0.0",
+    "content_hash": "sha256:e22cad49e5aa3b37077223e9f46de3c2b589eb4567990e9b1a15aa54db6aa794",
+    "items": [
+      {
+        "kind": "claim",
+        "id": "c01",
+        "statement": "The assigned speed at 5 wt% fuel is 10 μm/s.",
+        "evidence_label": "model_output",
+        "source": {
+          "kind": "page",
+          "artifact_hash": "sha256:7ec0963cac7e93d692ba857ffd383b49f9e861d0bed4436d1b4125d5021e0137",
+          "page": 3,
+          "quote": "v(5 wt%) = 10 μm/s."
+        },
+        "quote_verified": false
+      },
+      {
+        "kind": "dataset",
+        "id": "d01",
+        "description": "Synthetic particle speed observations.",
+        "evidence_label": "model_output",
+        "source": {
+          "kind": "dataset",
+          "dataset_hash": "sha256:9984e6811ed2b1c8e616ef72afd56d8a28e9bbe580a1450d0fb1c010fc4fcc72",
+          "columns": [
+            "particle_id",
+            "h2o2_wt_pct",
+            "speed_um_per_s",
+            "n_frames",
+            "temperature_C"
+          ]
+        },
+        "units": {
+          "particle_id": "1",
+          "h2o2_wt_pct": "wt%",
+          "speed_um_per_s": "μm/s",
+          "n_frames": "1",
+          "temperature_C": "°C"
+        }
+      }
+    ],
+    "unresolved": []
+  },
+  "storyboard": {
+    "schema_version": "1.0.0",
+    "content_hash": "sha256:35be4d98536d4ac1cc17f43594aa8702649e8b822655b09f7af1b9862446cd6e",
+    "scenes": [
+      {
+        "schema_version": "1.0.0",
+        "content_hash": "sha256:7a1de0b8d7e58af8c8850e8b789b66456196ef347c760ec2d7fcf33c193ee8bf",
+        "id": "s01",
+        "title": "Assigned fuel response",
+        "evidence_label": "model_output",
+        "narration": {
+          "source": "script",
+          "start": 0.0,
+          "end": 20.0,
+          "text": "This synthetic model assigns a speed of ten micrometres per second at five weight percent fuel."
+        },
+        "sources": [
+          {
+            "evidence_id": "c01",
+            "anchor": {
+              "kind": "page",
+              "artifact_hash": "sha256:7ec0963cac7e93d692ba857ffd383b49f9e861d0bed4436d1b4125d5021e0137",
+              "page": 3,
+              "quote": "v(5 wt%) = 10 μm/s."
+            }
+          },
+          {
+            "evidence_id": "d01",
+            "anchor": {
+              "kind": "dataset",
+              "dataset_hash": "sha256:9984e6811ed2b1c8e616ef72afd56d8a28e9bbe580a1450d0fb1c010fc4fcc72",
+              "columns": [
+                "particle_id",
+                "h2o2_wt_pct",
+                "speed_um_per_s",
+                "n_frames",
+                "temperature_C"
+              ]
+            }
+          }
+        ],
+        "visual": {
+          "adapter": "matplotlib",
+          "template": "line_reveal@1",
+          "params": {
+            "x": "h2o2_wt_pct",
+            "y": "speed_um_per_s"
+          },
+          "results_ref": null
+        },
+        "overlays": [],
+        "unresolved": []
+      }
+    ]
+  },
+  "lab": {
+    "schema_version": "1.0.0",
+    "content_hash": "sha256:763bf587bafa63442a08f7522d08ea4062dd9fffd0bb110bbd190ab1db40ce56",
+    "mode": "data_explorer",
+    "template": "csv_explorer@1",
+    "model_version": null,
+    "evidence_label": "model_output",
+    "params": [
+      {
+        "id": "fuel",
+        "label": "Fuel concentration",
+        "unit": "wt%",
+        "min": 0.0,
+        "max": 5.0,
+        "default": 5.0,
+        "source": "c01",
+        "assumed": false
+      }
+    ],
+    "constants": {},
+    "seed": 42,
+    "chapters": [
+      {
+        "schema_version": "1.0.0",
+        "content_hash": "sha256:6627330c4936be98a2c5b7176aabf3061d16897f0ef3664383b14fa345ceb3e0",
+        "id": "l01",
+        "title": "Explore the synthetic observations",
+        "viewer_goal": "Compare generated speeds at different fuel concentrations.",
+        "preset": {
+          "fuel": 5.0
+        },
+        "visible_controls": ["fuel"],
+        "chart": "speed_vs_fuel",
+        "takeaway": "These observations are generated, not laboratory measurements.",
+        "evidence_label": "model_output",
+        "sources": [
+          {
+            "evidence_id": "c01",
+            "anchor": {
+              "kind": "page",
+              "artifact_hash": "sha256:7ec0963cac7e93d692ba857ffd383b49f9e861d0bed4436d1b4125d5021e0137",
+              "page": 3,
+              "quote": "v(5 wt%) = 10 μm/s."
+            }
+          },
+          {
+            "evidence_id": "d01",
+            "anchor": {
+              "kind": "dataset",
+              "dataset_hash": "sha256:9984e6811ed2b1c8e616ef72afd56d8a28e9bbe580a1450d0fb1c010fc4fcc72",
+              "columns": [
+                "particle_id",
+                "h2o2_wt_pct",
+                "speed_um_per_s",
+                "n_frames",
+                "temperature_C"
+              ]
+            }
+          }
+        ],
+        "unresolved": []
+      }
+    ],
+    "charts": [
+      {
+        "id": "speed_vs_fuel",
+        "title": "Speed against fuel",
+        "dataset_id": "d01",
+        "x": "h2o2_wt_pct",
+        "y": ["speed_um_per_s"]
+      }
+    ],
+    "assumptions": ["All observations are synthetic/model output."],
+    "reference_cases": []
+  },
+  "page": {
+    "schema_version": "1.0.0",
+    "content_hash": "sha256:6c4fbd87da6b43091d5f7042dd99c8497933d97bdc5b8be9679ddde031592a51",
+    "title": "Synthetic Janus speed example",
+    "authors": [
+      {
+        "name": "Fictional fixture author",
+        "affiliation": null
+      }
+    ],
+    "status": "synthetic_fixture",
+    "sections": [
+      {
+        "kind": "abstract",
+        "title": "Synthetic example",
+        "text": "An assigned model response, provided for private evaluation.",
+        "evidence_ids": ["c01", "d01"],
+        "artifact": null
+      }
+    ],
+    "citations": [],
+    "licenses": [],
+    "public_files": []
+  }
+}

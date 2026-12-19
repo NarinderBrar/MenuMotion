@@ -1,0 +1,22 @@
+{
+  "version": "image-compare-v1",
+  "figure_id": "figure-a",
+  "comparison_id": "figure-b",
+  "left_label": "Reference",
+  "right_label": "Moving source",
+  "registration": {
+    "version": "registered-overlay-v1",
+    "source_ids": ["calibration-evidence"],
+    "reference_pixel_size": 1,
+    "moving_pixel_size": 0.5,
+    "unit": "um",
+    "translation": [40, 20],
+    "landmarks": [
+      { "reference": [50, 30], "moving": [20, 20] },
+      { "reference": [90, 70], "moving": [100, 100] }
+    ],
+    "start": 0.15,
+    "end": 0.8,
+    "narration_anchor": "Reveal the registered overlay"
+  }
+}

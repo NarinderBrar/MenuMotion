@@ -1,0 +1,224 @@
+/* Research coverage, paper tables and data checks under the storyboard. Same
+   collapsible look as the scene sections (scene-inspector.css). */
+
+.source-review {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 100%;
+  margin-top: 0.75rem;
+}
+
+.review-block {
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-panel);
+}
+.review-block > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.7rem 1rem;
+  cursor: pointer;
+  list-style: none;
+}
+.review-block > summary::-webkit-details-marker {
+  display: none;
+}
+.review-block > summary:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+  border-radius: 10px;
+}
+.review-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.92rem;
+  font-weight: 650;
+  color: var(--color-ink);
+}
+.review-title::before {
+  content: "›";
+  display: inline-block;
+  color: var(--color-ink-muted);
+  transition: transform 0.15s ease;
+}
+.review-block[open] .review-title::before {
+  transform: rotate(90deg);
+}
+.review-counts {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+.review-count,
+.source-review .status {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.08rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border-strong);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  color: var(--color-ink-muted);
+}
+.review-count.good,
+.source-review .status.covered {
+  border-color: rgba(52, 211, 153, 0.45);
+  color: #6ee7b7;
+}
+.review-count.warn,
+.source-review .status.unverified {
+  border-color: rgba(245, 158, 11, 0.45);
+  color: #fbbf24;
+}
+.source-review .status.chart {
+  border-color: rgba(56, 189, 248, 0.45);
+  color: #7dd3fc;
+}
+.review-body {
+  padding: 0 1rem 0.9rem;
+}
+
+/* Coverage: one line per research element. */
+.coverage-list,
+.paper-table-list {
+  margin: 0;
+  padding: 0 0.5rem 0.5rem;
+  list-style: none;
+}
+.coverage-list li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: start;
+  padding: 0.6rem 0.5rem;
+  border-top: 1px solid var(--color-border);
+}
+.coverage-list li.attention {
+  box-shadow: inset 3px 0 0 #f59e0b;
+}
+.coverage-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-top: 0.4rem;
+  border-radius: 50%;
+  background: var(--color-border-strong);
+}
+.coverage-dot.covered {
+  background: #34d399;
+}
+.coverage-dot.missing_in_source {
+  background: #64748b;
+}
+.coverage-main {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+.coverage-label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.coverage-note {
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--color-ink-muted);
+}
+.coverage-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.3rem;
+}
+.coverage-scenes {
+  display: flex;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.scene-ref {
+  min-width: 1.6rem;
+  padding: 0 0.3rem;
+  border-radius: 4px;
+  background: var(--color-canvas-subtle-hover);
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--color-ink-muted);
+}
+
+/* Tables: one row each, problems behind a small toggle. */
+.paper-table-list li {
+  padding: 0.55rem 0.5rem;
+  border-top: 1px solid var(--color-border);
+}
+.paper-table-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 0.75rem;
+  align-items: center;
+}
+.paper-table-name {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.paper-table-meta {
+  font-size: 0.78rem;
+  color: var(--color-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+.paper-table-chips {
+  display: flex;
+  gap: 0.3rem;
+}
+.paper-table-issues {
+  margin-top: 0.35rem;
+  font-size: 0.78rem;
+  color: var(--color-ink-muted);
+}
+.paper-table-issues > summary {
+  cursor: pointer;
+  color: #fbbf24;
+}
+.paper-table-issues ul {
+  margin: 0.35rem 0 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.25rem;
+}
+
+@media (max-width: 640px) {
+  .coverage-list li {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .coverage-side {
+    grid-column: 2;
+    flex-direction: row;
+    align-items: center;
+  }
+  .paper-table-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .paper-table-chips {
+    grid-column: 1 / -1;
+  }
+}
+
+.source-review .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

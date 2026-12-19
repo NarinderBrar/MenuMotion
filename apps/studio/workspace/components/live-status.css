@@ -1,0 +1,30 @@
+.live-status {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.live-status-dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.live-status-dot.blinking {
+  color: #38bdf8;
+  animation: live-status-blink 1.4s ease-in-out infinite;
+}
+@keyframes live-status-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .live-status-dot.blinking {
+    animation: none;
+  }
+}

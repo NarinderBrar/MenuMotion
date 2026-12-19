@@ -1,0 +1,33 @@
+{
+  "version": "phase-d-checks-v1",
+  "description": "Allowlisted controller checks, run inside the attempt's isolated checkout against its exact patch. Task requests can name a check but cannot supply arbitrary commands. List tokens ({changed_tests}, {changed_python}) expand to files the patch changed; if_empty decides the result when there are none.",
+  "checks": {
+    "planner_catalog": {
+      "argv": ["python", "-m", "pytest", "-q", "tests/test_planner_catalog.py"],
+      "required": true,
+      "description": "Catalog digest stability and closed parameter schemas, with the patch applied."
+    },
+    "changed_tests": {
+      "argv": ["python", "-m", "pytest", "-q", "{changed_tests}"],
+      "required": true,
+      "if_empty": "fail",
+      "description": "The tests the patch adds or changes. A capability patch without tests fails."
+    },
+    "lint_changed": {
+      "argv": ["python", "-m", "ruff", "check", "{changed_python}"],
+      "required": true,
+      "if_empty": "pass",
+      "description": "Lint only the Python files the patch changed."
+    },
+    "pipeline_contracts": {
+      "argv": ["python", "-m", "pytest", "-q", "tests/test_phase_d_pipeline_state.py", "tests/test_phase_d_pipeline_inventory.py", "tests/test_phase_d_pipeline_assessment.py", "tests/test_phase_d_pipeline_runner.py", "tests/test_phase_d_pipeline_reports.py", "tests/test_phase_d_pipeline_cli.py"],
+      "required": false,
+      "description": "Offline pipeline regressions; informational, since tasks cannot edit the pipeline."
+    },
+    "phase_d_microscopy": {
+      "argv": ["python", "-m", "scripts.check_phase_d_microscopy", "--benchmark", "docs/benchmarks/Phase_D_Microscopy_Input_v1.json", "--source", "{microscopy_source}"],
+      "required": false,
+      "description": "Optional real-source microscopy integration; skipped when the TIFF is unavailable."
+    }
+  }
+}

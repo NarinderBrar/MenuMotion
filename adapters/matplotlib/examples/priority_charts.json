@@ -1,0 +1,521 @@
+{
+  "bar_compare@1": {
+    "params": {
+      "version": "chart-actions-v1",
+      "dataset_id": "fixture",
+      "x": "category",
+      "y": "value",
+      "actions": [
+        {
+          "id": "show",
+          "kind": "reveal",
+          "start": 0.1,
+          "end": 0.6,
+          "after": [],
+          "targets": [],
+          "narration_anchor": "The source values appear"
+        },
+        {
+          "id": "compare",
+          "kind": "emphasize",
+          "start": 0.7,
+          "end": 0.85,
+          "after": ["show"],
+          "targets": ["A"],
+          "narration_anchor": "Compare the selected category"
+        }
+      ],
+      "uncertainty": {
+        "low": "low",
+        "high": "high",
+        "definition": "Reported 95% CI",
+        "n": "n",
+        "replicate_unit": "independent sample"
+      }
+    },
+    "rows": [
+      {
+        "category": "A",
+        "value": "-2",
+        "low": "-3",
+        "high": "-1",
+        "n": "5"
+      },
+      {
+        "category": "B",
+        "value": "4",
+        "low": "3",
+        "high": "6",
+        "n": "8"
+      }
+    ],
+    "units": {
+      "category": "1",
+      "value": "score",
+      "low": "score",
+      "high": "score",
+      "n": "1"
+    }
+  },
+  "benchmark_compare@1": {
+    "params": {
+      "version": "chart-actions-v1",
+      "dataset_id": "fixture",
+      "x": "category",
+      "y": "value",
+      "group_by": "condition",
+      "actions": [
+        {
+          "id": "show",
+          "kind": "reveal",
+          "start": 0.1,
+          "end": 0.6,
+          "after": [],
+          "targets": [],
+          "narration_anchor": "The source values appear"
+        },
+        {
+          "id": "compare",
+          "kind": "emphasize",
+          "start": 0.7,
+          "end": 0.85,
+          "after": ["show"],
+          "targets": ["A"],
+          "narration_anchor": "Compare the selected category"
+        }
+      ],
+      "uncertainty": {
+        "low": "low",
+        "high": "high",
+        "definition": "Reported 95% CI",
+        "n": "n",
+        "replicate_unit": "independent sample"
+      }
+    },
+    "rows": [
+      {
+        "category": "A",
+        "condition": "Control",
+        "value": "2",
+        "low": "1",
+        "high": "3",
+        "n": "5"
+      },
+      {
+        "category": "A",
+        "condition": "New",
+        "value": "3",
+        "low": "2",
+        "high": "4",
+        "n": "5"
+      },
+      {
+        "category": "B",
+        "condition": "Control",
+        "value": "4",
+        "low": "3",
+        "high": "6",
+        "n": "8"
+      }
+    ],
+    "units": {
+      "category": "1",
+      "condition": "1",
+      "value": "score",
+      "low": "score",
+      "high": "score",
+      "n": "1"
+    }
+  },
+  "heatmap_reveal@1": {
+    "params": {
+      "version": "chart-actions-v1",
+      "dataset_id": "fixture",
+      "x": "category",
+      "y": "condition",
+      "value": "value",
+      "actions": [
+        {
+          "id": "show",
+          "kind": "reveal",
+          "start": 0.1,
+          "end": 0.6,
+          "after": [],
+          "targets": [],
+          "narration_anchor": "The source values appear"
+        },
+        {
+          "id": "compare",
+          "kind": "emphasize",
+          "start": 0.7,
+          "end": 0.85,
+          "after": ["show"],
+          "targets": ["A"],
+          "narration_anchor": "Compare the selected category"
+        }
+      ]
+    },
+    "rows": [
+      {
+        "category": "A",
+        "condition": "Control",
+        "value": "0"
+      },
+      {
+        "category": "A",
+        "condition": "New",
+        "value": "3"
+      },
+      {
+        "category": "B",
+        "condition": "Control",
+        "value": "4"
+      }
+    ],
+    "units": {
+      "category": "1",
+      "condition": "1",
+      "value": "score"
+    }
+  },
+  "histogram_reveal@1": {
+    "params": {
+      "version": "chart-actions-v1",
+      "dataset_id": "fixture",
+      "x": "speed",
+      "bins": {
+        "start": 0,
+        "width": 1,
+        "count": 10
+      },
+      "actions": [
+        {
+          "id": "show",
+          "kind": "reveal",
+          "start": 0.1,
+          "end": 0.6,
+          "after": [],
+          "targets": [],
+          "narration_anchor": "The source values appear"
+        },
+        {
+          "id": "compare",
+          "kind": "emphasize",
+          "start": 0.7,
+          "end": 0.85,
+          "after": ["show"],
+          "targets": ["5"],
+          "narration_anchor": "Compare the selected category"
+        }
+      ]
+    },
+    "rows": [
+      {
+        "speed": "6.83"
+      },
+      {
+        "speed": "7.38"
+      },
+      {
+        "speed": "3.76"
+      },
+      {
+        "speed": "3.22"
+      },
+      {
+        "speed": "6.63"
+      },
+      {
+        "speed": "6.17"
+      },
+      {
+        "speed": "2.00"
+      },
+      {
+        "speed": "4.52"
+      },
+      {
+        "speed": "6.28"
+      },
+      {
+        "speed": "3.09"
+      },
+      {
+        "speed": "3.88"
+      },
+      {
+        "speed": "7.79"
+      },
+      {
+        "speed": "3.21"
+      },
+      {
+        "speed": "5.00"
+      },
+      {
+        "speed": "6.13"
+      },
+      {
+        "speed": "5.38"
+      },
+      {
+        "speed": "3.80"
+      },
+      {
+        "speed": "4.64"
+      },
+      {
+        "speed": "4.40"
+      },
+      {
+        "speed": "4.71"
+      },
+      {
+        "speed": "4.28"
+      },
+      {
+        "speed": "7.79"
+      },
+      {
+        "speed": "3.92"
+      },
+      {
+        "speed": "4.81"
+      },
+      {
+        "speed": "6.10"
+      },
+      {
+        "speed": "5.78"
+      },
+      {
+        "speed": "5.04"
+      },
+      {
+        "speed": "1.53"
+      },
+      {
+        "speed": "7.17"
+      },
+      {
+        "speed": "7.28"
+      },
+      {
+        "speed": "4.31"
+      },
+      {
+        "speed": "6.36"
+      },
+      {
+        "speed": "3.29"
+      },
+      {
+        "speed": "4.09"
+      },
+      {
+        "speed": "6.16"
+      },
+      {
+        "speed": "5.83"
+      },
+      {
+        "speed": "4.44"
+      },
+      {
+        "speed": "5.75"
+      },
+      {
+        "speed": "5.25"
+      },
+      {
+        "speed": "6.02"
+      }
+    ],
+    "units": {
+      "speed": "um/s"
+    }
+  },
+  "distribution_compare@1": {
+    "params": {
+      "version": "chart-actions-v1",
+      "dataset_id": "fixture",
+      "x": "condition",
+      "y": "speed",
+      "summary": "box_tukey",
+      "actions": [
+        {
+          "id": "show",
+          "kind": "reveal",
+          "start": 0.1,
+          "end": 0.6,
+          "after": [],
+          "targets": [],
+          "narration_anchor": "The source values appear"
+        },
+        {
+          "id": "compare",
+          "kind": "emphasize",
+          "start": 0.7,
+          "end": 0.85,
+          "after": ["show"],
+          "targets": ["Coated"],
+          "narration_anchor": "Compare the selected category"
+        }
+      ]
+    },
+    "rows": [
+      {
+        "condition": "Control",
+        "speed": "3.25"
+      },
+      {
+        "condition": "Control",
+        "speed": "2.49"
+      },
+      {
+        "condition": "Control",
+        "speed": "4.25"
+      },
+      {
+        "condition": "Control",
+        "speed": "3.24"
+      },
+      {
+        "condition": "Control",
+        "speed": "4.41"
+      },
+      {
+        "condition": "Control",
+        "speed": "4.23"
+      },
+      {
+        "condition": "Control",
+        "speed": "4.44"
+      },
+      {
+        "condition": "Control",
+        "speed": "4.31"
+      },
+      {
+        "condition": "Control",
+        "speed": "3.22"
+      },
+      {
+        "condition": "Control",
+        "speed": "3.74"
+      },
+      {
+        "condition": "Control",
+        "speed": "3.35"
+      },
+      {
+        "condition": "Control",
+        "speed": "3.06"
+      },
+      {
+        "condition": "Coated",
+        "speed": "6.48"
+      },
+      {
+        "condition": "Coated",
+        "speed": "4.62"
+      },
+      {
+        "condition": "Coated",
+        "speed": "5.78"
+      },
+      {
+        "condition": "Coated",
+        "speed": "7.19"
+      },
+      {
+        "condition": "Coated",
+        "speed": "4.83"
+      },
+      {
+        "condition": "Coated",
+        "speed": "5.61"
+      },
+      {
+        "condition": "Coated",
+        "speed": "4.29"
+      },
+      {
+        "condition": "Coated",
+        "speed": "6.16"
+      },
+      {
+        "condition": "Coated",
+        "speed": "5.27"
+      },
+      {
+        "condition": "Coated",
+        "speed": "3.17"
+      },
+      {
+        "condition": "Coated",
+        "speed": "5.12"
+      },
+      {
+        "condition": "Coated",
+        "speed": "4.33"
+      },
+      {
+        "condition": "Magnetic",
+        "speed": "8.01"
+      },
+      {
+        "condition": "Magnetic",
+        "speed": "7.55"
+      },
+      {
+        "condition": "Magnetic",
+        "speed": "6.86"
+      },
+      {
+        "condition": "Magnetic",
+        "speed": "7.73"
+      },
+      {
+        "condition": "Magnetic",
+        "speed": "6.43"
+      },
+      {
+        "condition": "Magnetic",
+        "speed": "6.78"
+      },
+      {
+        "condition": "Magnetic",
+        "speed": "8.70"
+      },
+      {
+        "condition": "Magnetic",
+        "speed": "6.35"
+      },
+      {
+        "condition": "Magnetic",
+        "speed": "6.29"
+      },
+      {
+        "condition": "Magnetic",
+        "speed": "6.93"
+      },
+      {
+        "condition": "Magnetic",
+        "speed": "6.50"
+      },
+      {
+        "condition": "Magnetic",
+        "speed": "6.25"
+      },
+      {
+        "condition": "Coated",
+        "speed": "11.50"
+      }
+    ],
+    "units": {
+      "condition": "1",
+      "speed": "um/s"
+    }
+  }
+}

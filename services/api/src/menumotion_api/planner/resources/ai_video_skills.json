@@ -1,0 +1,16 @@
+{
+  "version": "scientific-shot-skills-v1",
+  "sources": [],
+  "guidance": [
+    "Open with a source-supported phenomenon or clear scientific question. Use a close-to-wide reveal to establish both detail and context.",
+    "For each shot specify scene composition, camera motion, lighting, material detail, timed subject actions, and sound/narration priority.",
+    "Use layered geometry, readable spatial relationships, intentional foreground/background separation, and motivated key/fill/rim lighting for 3D shots.",
+    "For comparisons describe both scientific states equally, preserve source conditions, and anchor transitions to the specified action and narration beat.",
+    "For narrated explanations show a meaningful state change at each beat. An intentional hold can preserve reading time; avoid unrelated perpetual motion.",
+    "Preserve the paper evidence and approved narration. Do not adopt fictional physics, marketing claims, minimalist object limits, or invented data from generic promotional examples.",
+    "Translate camera and action language into supported renderer parameters. A detailed description alone does not create Blender geometry or animated plots.",
+    "Blender: hero_object_closeup@1 with tube_motor or janus_sphere, camera orbit/dolly_in/static, action propulsion/cargo_transport/pickup_release/field_steering/orbit, bubbles 0..1 and cargo_count 0..24.",
+    "Manim: use a supported production template for 2D diagrams/equations; concept_sketch@1 is preview-only and cannot represent final 3D output.",
+    "Data: use the source dataset chart template with exact columns and uncertainty. Keep quantitative axes and observations separate from illustrative motion."
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "phase-d-pipeline/reviewed-assessment-v1",
+  "assessor": "Claude Opus 5.5 (agent); pending human review",
+  "assessed_at": "2026-11-18",
+  "paper_id": "paper-038",
+  "outcome": "blocked_missing_input",
+  "claims": [
+    "A conditional diffusion model with an FD-UNet improves optoacoustic tomography reconstructions."
+  ],
+  "candidate_visuals": [
+    "Reconstruction versus ground truth (Fig. 4)",
+    "Metric tables (Tables 1-3)"
+  ],
+  "evidence": [
+    {
+      "kind": "text",
+      "path": "text/Engineering/2404_10239__Diffusion_assisted_image_reconstruction_in_optoacoustic_tomography.txt",
+      "sha256": "8bbf2066f8e4c844058e56eed20f9fa954ad2017a7e4f6e6fb544816bde022cf",
+      "locator": "lines 993-994",
+      "description": "Data available from the corresponding author on request"
+    },
+    {
+      "kind": "text",
+      "path": "text/Engineering/2404_10239__Diffusion_assisted_image_reconstruction_in_optoacoustic_tomography.txt",
+      "sha256": "8bbf2066f8e4c844058e56eed20f9fa954ad2017a7e4f6e6fb544816bde022cf",
+      "locator": "line 786",
+      "description": "Fig. 4 qualitative examples"
+    }
+  ],
+  "supported_needs": [
+    {
+      "template": "masked_field_compare@1",
+      "use": "reconstruction versus reference without a mask (extension 2026-11-18)"
+    },
+    {
+      "template": "bar_compare@1",
+      "use": "metric tables after transcription review"
+    }
+  ],
+  "gaps": [],
+  "missing_inputs": [
+    "Reconstructions and references (on request only)"
+  ],
+  "fallback": "Original Fig. 4 and tables.",
+  "unsupported": [
+    "Images recovered from figure pixels"
+  ]
+}

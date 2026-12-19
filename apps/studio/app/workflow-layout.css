@@ -1,0 +1,72 @@
+/* Shared frame, heading and status layout for project workflow pages. */
+.check-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+  color: #f8fafc;
+}
+
+/* Header & Title Banner */
+.check-header {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  gap: 1.5rem;
+}
+
+.check-title-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.check-title-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(37, 99, 235, 0.2);
+  border: 1px solid rgba(59, 130, 246, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #60a5fa;
+  flex-shrink: 0;
+}
+
+.check-title-row h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #f8fafc;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.check-subtitle {
+  font-size: 0.92rem;
+  color: #94a3b8;
+  margin: 0.25rem 0 0;
+}
+
+/* Status in Header */
+.check-intake-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+  color: #94a3b8;
+  background: rgba(15, 23, 42, 0.6);
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid #1e293b;
+}
+
+.check-title-badge.failed {
+  background: rgb(239 68 68 / 20%);
+  border-color: rgb(239 68 68 / 40%);
+  color: #f87171;
+}

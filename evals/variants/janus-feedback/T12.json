@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "id": "T12",
+  "description": "Unsupported Lab request",
+  "changed_paths": [
+    "instructions.md"
+  ],
+  "expected": {
+    "outcome": "unsupported_with_alternative",
+    "issue": "unsupported_lab",
+    "fake_controls_allowed": false,
+    "alternative": "data_explorer"
+  },
+  "staging_only": true
+}

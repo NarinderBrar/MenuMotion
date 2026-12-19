@@ -1,0 +1,66 @@
+{
+  "schema": "phase-d-pipeline/reviewed-assessment-v1",
+  "assessor": "Claude Opus 5.5 (agent); pending human review",
+  "assessed_at": "2026-11-18",
+  "paper_id": "paper-032",
+  "outcome": "blocked_missing_input",
+  "claims": [
+    "Pre-training visual representations on robot data (DROID) with dynamics labels improves manipulation centricity and downstream success."
+  ],
+  "candidate_visuals": [
+    "Manipulation-centricity correlation (Fig. 2)",
+    "Robot trajectories with end-effector frames"
+  ],
+  "evidence": [
+    {
+      "kind": "text",
+      "path": "text/Engineering/2410_22325__Robots_Pre_train_Robots_Manipulation_Centric_Robotic_Representation_from_Large_Scale_Robot_Datasets.txt",
+      "sha256": "46c6de5bf8025a36b9be0d454babdc3b5ca0729c134d03944cda4ab05f2c7207",
+      "locator": "line 71",
+      "description": "Uses the DROID robot dataset"
+    },
+    {
+      "kind": "text",
+      "path": "text/Engineering/2410_22325__Robots_Pre_train_Robots_Manipulation_Centric_Robotic_Representation_from_Large_Scale_Robot_Datasets.txt",
+      "sha256": "46c6de5bf8025a36b9be0d454babdc3b5ca0729c134d03944cda4ab05f2c7207",
+      "locator": "line 78",
+      "description": "Project website robots-pretrain-robots.github.io"
+    },
+    {
+      "kind": "text",
+      "path": "text/Engineering/2410_22325__Robots_Pre_train_Robots_Manipulation_Centric_Robotic_Representation_from_Large_Scale_Robot_Datasets.txt",
+      "sha256": "46c6de5bf8025a36b9be0d454babdc3b5ca0729c134d03944cda4ab05f2c7207",
+      "locator": "line 108",
+      "description": "Fig. 2 caption"
+    }
+  ],
+  "supported_needs": [
+    {
+      "template": "figure_callout@1",
+      "use": "original figures"
+    },
+    {
+      "template": "scatter_fit@1",
+      "use": "Fig. 2 correlation only if the underlying values are supplied (not digitised)"
+    }
+  ],
+  "gaps": [
+    {
+      "gap_key": "robot_frame_trajectory",
+      "reason": "no trajectory sample has been retrieved",
+      "smallest_reusable_capability": "end-effector trajectory playback with declared coordinate frames",
+      "supported": "supplied trajectories with frames and timestamps",
+      "unsupported": "frames inferred from video",
+      "missing_inputs": [
+        "a DROID episode sample (public, but even the sample is several GB; download needs approval)"
+      ]
+    }
+  ],
+  "missing_inputs": [
+    "DROID sample not downloaded"
+  ],
+  "fallback": "Original figures via figure_callout@1.",
+  "unsupported": [
+    "Inferring coordinate frames from camera frames"
+  ]
+}

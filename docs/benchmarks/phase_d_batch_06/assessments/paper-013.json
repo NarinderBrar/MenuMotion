@@ -1,0 +1,52 @@
+{
+  "schema": "phase-d-pipeline/reviewed-assessment-v1",
+  "assessor": "Claude Opus 5.5 (agent); pending human review",
+  "assessed_at": "2026-11-18",
+  "paper_id": "paper-013",
+  "outcome": "blocked_missing_input",
+  "claims": [
+    "Cluster states and collective oscillations in networks of bistable units arise through symmetry-constrained bifurcations."
+  ],
+  "candidate_visuals": [
+    "Phase portraits (Fig. 3)",
+    "Two-parameter bifurcation diagrams (Fig. 6)"
+  ],
+  "evidence": [
+    {
+      "kind": "text",
+      "path": "text/Mathematics/2110_15004__Bifurcations_of_Clusters_and_Collective_Oscillations_in_Networks_of_Bistable_Units.txt",
+      "sha256": "457be732a639bac15d49b4a045be57192eff623df4a080086ca86fde7f8baf41",
+      "locator": "lines 106-116",
+      "description": "Model (1a)-(1b) with fixed constants a = 0.05, b = 0.01"
+    },
+    {
+      "kind": "text",
+      "path": "text/Mathematics/2110_15004__Bifurcations_of_Clusters_and_Collective_Oscillations_in_Networks_of_Bistable_Units.txt",
+      "sha256": "457be732a639bac15d49b4a045be57192eff623df4a080086ca86fde7f8baf41",
+      "locator": "line 566",
+      "description": "Data available from the corresponding author on request"
+    }
+  ],
+  "supported_needs": [
+    {
+      "template": "equation_explain@1",
+      "use": "model terms"
+    },
+    {
+      "template": "figure_callout@1",
+      "use": "original phase portraits"
+    }
+  ],
+  "gaps": [],
+  "missing_inputs": [
+    "Continuation results (on request)"
+  ],
+  "assumptions": [
+    "Generalisation check (validation split, unseen during template building): partial fit. ode_trace accepts polynomial right-hand sides only; this model has a rational term, so phase portraits cannot be computed. Future gap: rational terms in ode_trace."
+  ],
+  "fallback": "Original figures.",
+  "unsupported": [
+    "Rational right-hand sides",
+    "Numerical continuation of bifurcations"
+  ]
+}

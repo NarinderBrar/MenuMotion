@@ -1,0 +1,235 @@
+/* Shared Studio top bar and project bar: storyboard workspace, check inputs, render and upload. */
+
+/* Modern Top Navigation Bar */
+.modern-top-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #080d19;
+  border-bottom: 1px solid #1e293b;
+  padding: 0.65rem 1.5rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.nav-left-brand {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.brand-logo-link {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: #f8fafc;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+
+.brand-logo-img {
+  display: block;
+  width: 67.2px;
+  height: 24px;
+  object-fit: cover;
+}
+
+.nav-right-user {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.nav-icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #111827;
+  border: 1px solid #1f2937;
+  color: #94a3b8;
+  font-size: 0.82rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0;
+  padding: 0;
+  transition: all 0.15s ease;
+}
+
+.nav-icon-btn:hover {
+  background: #1f2937;
+  color: #f8fafc;
+}
+
+.nav-avatar-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #0284c7;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+/* Subheader Action Bar */
+.workspace-action-subbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #060a14;
+  border-bottom: 1px solid #1e293b;
+  padding: 0.75rem 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.subbar-left {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.subbar-back-arrow {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: #111827;
+  border: 1px solid #1f2937;
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+
+.subbar-back-arrow:hover {
+  background: #1f2937;
+  color: #ffffff;
+}
+
+.subbar-headings {
+  min-width: 0;
+}
+
+.subbar-headings h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #f8fafc;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 55vw;
+}
+
+.subbar-meta {
+  font-size: 0.8rem;
+  color: #64748b;
+  margin-top: 0.15rem;
+  display: block;
+}
+
+.subbar-right {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.project-stage-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.nav-links-pills {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.nav-links-pills .nav-item-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.9rem;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: #94a3b8;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: all 0.15s ease;
+  cursor: pointer;
+  background: transparent;
+}
+
+.nav-links-pills .nav-item-link:hover {
+  color: #f1f5f9;
+  background: rgba(30, 41, 59, 0.6);
+}
+
+.nav-links-pills .nav-item-link.active {
+  background: #0284c7;
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.nav-links-pills .nav-icon {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.88em;
+  opacity: 0.95;
+}
+
+.subbar-right-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 760px) {
+  .modern-top-navbar {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 0.65rem 1rem;
+  }
+  .subbar-headings h1 {
+    max-width: 100%;
+    white-space: normal;
+  }
+  .workspace-action-subbar {
+    padding: 0.75rem 1rem;
+  }
+  .subbar-right {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .project-stage-nav {
+    width: 100%;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 1100px) {
+  .subbar-left {
+    flex-basis: 100%;
+  }
+}

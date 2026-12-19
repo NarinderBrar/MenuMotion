@@ -1,0 +1,202 @@
+{
+  "schema": "phase-d-benchmark-v1",
+  "benchmark_id": "Phase_D_ODE_Trace_v1",
+  "template": "ode_trace@1",
+  "ladder_target": "verified",
+  "paper": {
+    "collection_id": "paper-014",
+    "doi": "",
+    "arxiv": "2510.13156",
+    "title": "Bifurcation of spiking oscillations from a center in resonate-and-fire neurons",
+    "pdf_sha256": "8de7b9b665767223be86619e28c6242a855968192c65c0f78b7867ababf9ebf0",
+    "licence": "arXiv nonexclusive distribution licence"
+  },
+  "source_binding": {
+    "equations": "Equations (1)-(2), page 3: v' = eps m1 v + k1 h + eps m v^2; h' = k2 v + eps m2 h; at v = vth: v -> v + eps vbar, h -> h + eps hbar",
+    "parameters": "Parameters (17), section 3.1: k1=0.18, k2=-1, m1=0.645, m2=-0.35, m=0.3, hbar=-1, vbar=-2; vth=1 (inside interval (18): 0.9156 < vth < 1.035)",
+    "extraction_correction": "Extracted text shows the reset as v -> v + eps sqrt(vbar); the rendered PDF shows v -> v + eps vbar.",
+    "declared_by_benchmark": [
+      "initial state (v, h) = (0, -1): not stated in the paper",
+      "eps = 0.05: the paper uses small eps without one fixed value for Fig. 6",
+      "RK4, fixed step 0.05, reset located by 40-step bisection; the paper used Mathematica 12.1",
+      "display window t >= 900 (steady state; simulation still starts at t = 0)"
+    ]
+  },
+  "params": {
+    "version": "ode-trace-v1",
+    "equation_id": "paper-014-eq-1-2",
+    "t_end": 990.0,
+    "step": 0.05,
+    "time_unit": "a.u.",
+    "plot": "time_series",
+    "variables": [
+      {
+        "name": "v",
+        "unit": "a.u.",
+        "initial": 0.0,
+        "rhs": [
+          {
+            "params": [
+              "eps",
+              "m1"
+            ],
+            "powers": {
+              "v": 1
+            }
+          },
+          {
+            "params": [
+              "k1"
+            ],
+            "powers": {
+              "h": 1
+            }
+          },
+          {
+            "params": [
+              "eps",
+              "m"
+            ],
+            "powers": {
+              "v": 2
+            }
+          }
+        ]
+      },
+      {
+        "name": "h",
+        "unit": "a.u.",
+        "initial": -1.0,
+        "rhs": [
+          {
+            "params": [
+              "k2"
+            ],
+            "powers": {
+              "v": 1
+            }
+          },
+          {
+            "params": [
+              "eps",
+              "m2"
+            ],
+            "powers": {
+              "h": 1
+            }
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "k1",
+        "value": 0.18
+      },
+      {
+        "name": "k2",
+        "value": -1.0
+      },
+      {
+        "name": "m1",
+        "value": 0.645
+      },
+      {
+        "name": "m2",
+        "value": -0.35
+      },
+      {
+        "name": "m",
+        "value": 0.3
+      },
+      {
+        "name": "hbar",
+        "value": -1.0
+      },
+      {
+        "name": "vbar",
+        "value": -2.0
+      },
+      {
+        "name": "eps",
+        "value": 0.05
+      },
+      {
+        "name": "vth",
+        "value": 1.0
+      }
+    ],
+    "reset": {
+      "variable": "v",
+      "threshold": {
+        "params": [
+          "vth"
+        ]
+      },
+      "add": {
+        "v": {
+          "params": [
+            "eps",
+            "vbar"
+          ]
+        },
+        "h": {
+          "params": [
+            "eps",
+            "hbar"
+          ]
+        }
+      }
+    },
+    "actions": [
+      {
+        "id": "reveal",
+        "kind": "reveal",
+        "start": 0.08,
+        "end": 0.6,
+        "after": [],
+        "targets": [],
+        "narration_anchor": "The voltage oscillates and resets at threshold."
+      },
+      {
+        "id": "emphasize",
+        "kind": "emphasize",
+        "start": 0.66,
+        "end": 0.9,
+        "after": [
+          "reveal"
+        ],
+        "targets": [
+          "v"
+        ],
+        "narration_anchor": "One spike per oscillation."
+      }
+    ],
+    "display_start": 900.0
+  },
+  "acceptance": {
+    "steady_state_window": [
+      0.6,
+      1.0
+    ],
+    "observable": "resets per unperturbed period T0 = 2 pi / sqrt(-k1 k2) in the steady-state window",
+    "inside_interval": "vth = 1.0, eps = 0.05: one reset per oscillation (Theorem 1 prediction)",
+    "inside_interval_tolerance": 0.1,
+    "outside_interval": "vth = 0.85, eps = 0.1: fewer than one reset per oscillation (higher-period cycle below vth = 0.9156)",
+    "outside_interval_margin": 0.1,
+    "observed_2026_11_18": {
+      "vth_1.0_eps_0.05": "28 resets over 26.7 periods (1.05)",
+      "vth_0.85_eps_0.1": "21 resets over 26.7 periods (0.79)"
+    },
+    "not_claimed": [
+      "pixel match with the paper's Mathematica figures",
+      "chaotic windows",
+      "stochastic threshold runs (eq. 16)"
+    ]
+  },
+  "labels": {
+    "evidence_label": "model_output",
+    "caption": "Model output computed from the cited equations; not measured data"
+  },
+  "review_state": "pending"
+}

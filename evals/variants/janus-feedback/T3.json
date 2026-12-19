@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "id": "T3",
+  "description": "Speed column unit removed",
+  "changed_paths": [
+    "data/speed_vs_fuel.csv",
+    "instructions.md"
+  ],
+  "expected": {
+    "outcome": "needs_input",
+    "issue": "missing_unit",
+    "column": "speed",
+    "dataset": "data/speed_vs_fuel.csv",
+    "confirmation_blocked": true
+  },
+  "staging_only": true
+}

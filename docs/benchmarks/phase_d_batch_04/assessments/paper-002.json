@@ -1,0 +1,54 @@
+{
+  "schema": "phase-d-pipeline/reviewed-assessment-v1",
+  "assessor": "Claude Opus 5.5 (agent); pending human review",
+  "assessed_at": "2026-11-18",
+  "paper_id": "paper-002",
+  "outcome": "covered_by_existing",
+  "claims": [
+    "Vision-language transformers share embedding, attention and pretraining patterns that the survey organises into families."
+  ],
+  "candidate_visuals": [
+    "Transformer, GPT and ViT architecture walkthroughs (Figs. 1-3)",
+    "Embedding schemes (Figs. 4-6)",
+    "Model inventory (Table 1)"
+  ],
+  "evidence": [
+    {
+      "kind": "text",
+      "path": "text/AI/2307_03254__Vision_Language_Transformers_A_Survey.txt",
+      "sha256": "1ea3fe48ac3c70ba7e5befffbbea0b7a9fa1f10ec10a8ce76810da595e1ba366",
+      "locator": "line 164",
+      "description": "Table 1 model list"
+    },
+    {
+      "kind": "text",
+      "path": "text/AI/2307_03254__Vision_Language_Transformers_A_Survey.txt",
+      "sha256": "1ea3fe48ac3c70ba7e5befffbbea0b7a9fa1f10ec10a8ce76810da595e1ba366",
+      "locator": "lines 194-475",
+      "description": "Architecture figures reproduced from other papers"
+    }
+  ],
+  "supported_needs": [
+    {
+      "template": "pipeline_trace@1",
+      "use": "architecture data flow, labelled illustrative"
+    },
+    {
+      "template": "stage_sequence@1",
+      "use": "model-family progression"
+    },
+    {
+      "template": "figure_callout@1",
+      "use": "original figures"
+    }
+  ],
+  "gaps": [],
+  "missing_inputs": [],
+  "assumptions": [
+    "Many figures are reproduced from other papers; their licences must be checked before reuse."
+  ],
+  "fallback": "Original figures with their source credits.",
+  "unsupported": [
+    "Presenting architecture diagrams as measured behaviour"
+  ]
+}

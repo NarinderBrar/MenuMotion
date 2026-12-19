@@ -1,0 +1,48 @@
+{
+  "schema": "phase-d-pipeline/reviewed-assessment-v1",
+  "assessor": "Claude Opus 5.5 (agent); pending human review",
+  "assessed_at": "2026-11-18",
+  "paper_id": "paper-021",
+  "outcome": "blocked_missing_input",
+  "claims": [
+    "Galaxy groups and backsplash galaxies make up a measurable fraction of filament galaxies feeding clusters (The ThreeHundred simulations)."
+  ],
+  "candidate_visuals": [
+    "Galaxy positions around a cluster with filament membership",
+    "Fractions versus distance (Figs. 2-6)"
+  ],
+  "evidence": [
+    {
+      "kind": "text",
+      "path": "text/Physics/2111_11467__An_inventory_of_galaxies_in_cosmic_filaments_feeding_galaxy_clusters_galaxy_groups_backsplash_galaxi.txt",
+      "sha256": "95c1a283d1f8da199735511ad95a89b14f837ea4b53bf10f1e6a47e1417a6ed2",
+      "locator": "lines 853-855",
+      "description": "Data available on request to The ThreeHundred collaboration"
+    },
+    {
+      "kind": "text",
+      "path": "text/Physics/2111_11467__An_inventory_of_galaxies_in_cosmic_filaments_feeding_galaxy_clusters_galaxy_groups_backsplash_galaxi.txt",
+      "sha256": "95c1a283d1f8da199735511ad95a89b14f837ea4b53bf10f1e6a47e1417a6ed2",
+      "locator": "line 172",
+      "description": "Fig. 1 example cluster 0066"
+    }
+  ],
+  "supported_needs": [
+    {
+      "template": "scatter_fit@1",
+      "use": "galaxy positions or fractions versus distance if values are supplied"
+    },
+    {
+      "template": "figure_callout@1",
+      "use": "original figures"
+    }
+  ],
+  "gaps": [],
+  "missing_inputs": [
+    "Simulation galaxy catalogues (on request only)"
+  ],
+  "fallback": "Original figures.",
+  "unsupported": [
+    "Positions read from figures"
+  ]
+}

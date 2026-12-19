@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Upload · MenuMotion</title>
+    <link rel="stylesheet" href="/studio.css" />
+    <script type="module" src="/upload.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="/dashboard.html">MenuMotion</a><a href="/">Reviewer profile</a>
+    </header>
+    <main>
+      <p class="eyebrow">New project · local preview</p>
+      <h1>Upload research files</h1>
+      <p class="intro">
+        Use synthetic data while confidentiality and retention decisions are
+        pending. Files stay in your local private store. After upload, choose
+        Check inputs to validate and parse a ZIP. Storyboard generation is
+        pending.
+      </p>
+      <form id="upload-form">
+        <label for="project-title">Project title</label>
+        <input
+          id="project-title"
+          required
+          maxlength="200"
+          value="Synthetic research demo"
+        />
+        <label for="audience">Audience</label>
+        <select id="audience">
+          <option value="general">General audience</option>
+          <option value="specialist">Specialist audience</option>
+        </select>
+        <label for="duration">Target video length</label>
+        <select id="duration">
+          <option value="60">60 seconds</option>
+          <option value="120" selected>120 seconds</option>
+          <option value="180">180 seconds</option>
+        </select>
+        <label class="check"
+          ><input id="include-lab" type="checkbox" checked />Include an
+          interactive lab when supported</label
+        >
+        <label for="files">ZIP package or individual file</label>
+        <input
+          id="files"
+          type="file"
+          multiple
+          accept=".zip,.pdf,.md,.txt,.csv,.png,.jpg,.jpeg,.wav,.py"
+          aria-describedby="files-hint"
+          required
+        />
+        <p id="files-hint">
+          For one intake, put the manuscript, instructions and related files in
+          a single ZIP. Up to 200 files. Each file: 250 MiB maximum; CSV: 50
+          MiB. Supported: ZIP, PDF, Markdown, text, CSV, PNG, JPEG, WAV and
+          stored Python source. Archives and code are never executed here.
+        </p>
+        <label class="check"
+          ><input id="synthetic" type="checkbox" required />These files contain
+          only synthetic data.</label
+        >
+        <button id="upload" type="submit">Upload files</button>
+        <p id="upload-status" role="status" aria-live="polite">
+          Choose files to begin.
+        </p>
+      </form>
+      <ul id="file-progress" aria-label="File upload progress"></ul>
+      <button id="new-project" type="button" hidden>
+        Start another project
+      </button>
+      <noscript><p>Enable JavaScript to upload files.</p></noscript>
+    </main>
+  </body>
+</html>

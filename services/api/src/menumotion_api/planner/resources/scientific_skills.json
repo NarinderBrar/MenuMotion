@@ -1,0 +1,68 @@
+{
+  "version": "scientific-planning-skills-v1",
+  "attribution": "Kassis, T., Agarwal, V., He, Y., Patel, D., & Brueckner, A. M. (2026). Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. https://doi.org/10.48550/arXiv.2609.00065",
+  "skills": [
+    {
+      "name": "scientific-critical-thinking",
+      "sources": [
+        {
+          "path": ".agents/skills/scientific-critical-thinking/SKILL.md",
+          "sha256": "563af70571b7dcd6a96bf2e303bedfdcba623b4e9f082d58f04aacbc961fdae4"
+        }
+      ],
+      "guidance": "Keep claims tied to supplied evidence. Preserve limits; distinguish association from causation, observations from interpretation, and missing reporting from work not performed."
+    },
+    {
+      "name": "scientific-visualization",
+      "sources": [
+        {
+          "path": ".agents/skills/scientific-visualization/SKILL.md",
+          "sha256": "8cbde7cdc10d959cf72cfd08335cc8ce996247eee6ebdb900eb64a4cb0ff34a3"
+        },
+        {
+          "path": ".agents/skills/scientific-visualization/references/publication_guidelines.md",
+          "sha256": "5f70c6b22dbb5e0fae18b0f1197b8794896bf7afc059874bcf7afbd5aa86bbe5"
+        }
+      ],
+      "guidance": "Preserve data, scales, scale bars, missing values and comparison conditions. Use redundant colour cues. Static images do not establish dynamics or hidden 3D geometry; report missing inputs."
+    },
+    {
+      "name": "statistical-analysis",
+      "sources": [
+        {
+          "path": ".agents/skills/statistical-analysis/SKILL.md",
+          "sha256": "e112848726b3713267cac65e4e2c15491a0a26ee1ed628db01195f7e43f97997"
+        }
+      ],
+      "guidance": "Preserve sample/replicate units, effect estimates and uncertainty definitions. Never infer significance, equivalence or practical importance from an unsupported comparison; do not invent statistics."
+    },
+    {
+      "name": "uncertainty-and-units",
+      "sources": [
+        {
+          "path": ".agents/skills/uncertainty-and-units/SKILL.md",
+          "sha256": "caaafa079a4eaac6012717bcf705dec0417b5434f5dbd1af934a3a36ad375722"
+        },
+        {
+          "path": ".agents/skills/uncertainty-and-units/references/reporting-rules.md",
+          "sha256": "8d302b26e0792b866d3249955250e9132c09337639abb8cf36ac3f5cdaf4648e"
+        }
+      ],
+      "guidance": "Keep units and uncertainty attached to values. Do not guess conversions, interval types or coverage factors; report unknowns. Computation requires supported application code, never claimed mental execution."
+    },
+    {
+      "name": "scientific-writing",
+      "sources": [
+        {
+          "path": ".agents/skills/scientific-writing/SKILL.md",
+          "sha256": "511a2096bebecd8cf0f8212b9d262d37154ae1ba566eb385d93ac968682edbd1"
+        },
+        {
+          "path": ".agents/skills/scientific-writing/references/writing_principles.md",
+          "sha256": "58d4b32f63446c0b082f163314fdcf0d41a50568ad392d34ba992e24fadae764"
+        }
+      ],
+      "guidance": "Narration and summaries use only cited evidence; retain qualifications, negative findings and uncertainty. Do not invent methods, numbers or references, or present generated prose as scientific approval."
+    }
+  ]
+}

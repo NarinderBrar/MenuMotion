@@ -1,0 +1,15 @@
+{
+  "version": "image-compare-v1",
+  "figure_id": "figure-a",
+  "comparison_id": "figure-b",
+  "left_label": "Condition A",
+  "right_label": "Condition B",
+  "focus": {
+    "region": [0.05, 0.05, 0.5, 0.5],
+    "start": 0.1,
+    "end": 0.3,
+    "return_start": 0.65,
+    "return_end": 0.85,
+    "narration_anchor": "Compare the highlighted regions"
+  }
+}

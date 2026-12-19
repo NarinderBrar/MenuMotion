@@ -1,0 +1,48 @@
+{
+  "schema": "phase-d-pipeline/reviewed-assessment-v1",
+  "assessor": "Claude Opus 5.5 (agent); pending human review",
+  "assessed_at": "2026-11-18",
+  "paper_id": "paper-039",
+  "outcome": "blocked_missing_input",
+  "claims": [
+    "An algorithm places batteries in a power grid with lower loss and runtime than a general solver."
+  ],
+  "candidate_visuals": [
+    "Loss and runtime comparison (Fig. 2)",
+    "Grid topology with chosen battery sites"
+  ],
+  "evidence": [
+    {
+      "kind": "text",
+      "path": "text/Engineering/2507_10123__Optimal_Battery_Placement_in_Power_Grid.txt",
+      "sha256": "589cb51e2caf1bf8193f887af9f07425977d8724846acf0c1328564b05d84e74",
+      "locator": "line 821",
+      "description": "Fig. 2 loss and running time comparison"
+    },
+    {
+      "kind": "text",
+      "path": "text/Engineering/2507_10123__Optimal_Battery_Placement_in_Power_Grid.txt",
+      "sha256": "589cb51e2caf1bf8193f887af9f07425977d8724846acf0c1328564b05d84e74",
+      "locator": "whole text",
+      "description": "No data or code availability statement found"
+    }
+  ],
+  "supported_needs": [
+    {
+      "template": "bar_compare@1",
+      "use": "loss/runtime values if supplied"
+    },
+    {
+      "template": "network_graph@1",
+      "use": "grid topology if the bus data are supplied"
+    }
+  ],
+  "gaps": [],
+  "missing_inputs": [
+    "Case-study grid data and result values (not released)"
+  ],
+  "fallback": "Original Fig. 2.",
+  "unsupported": [
+    "Values read from figures"
+  ]
+}

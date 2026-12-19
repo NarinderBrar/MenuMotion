@@ -1,0 +1,80 @@
+{
+  "schema": "phase-d-pipeline/reviewed-assessment-v1",
+  "assessor": "Claude Opus 5.5 (agent); pending human review",
+  "assessed_at": "2026-11-18",
+  "paper_id": "paper-047",
+  "outcome": "gap_proposed",
+  "claims": [
+    "A C-terminal helix (CThelix) in the Hts aldolase domain regulates Mud binding; deleting it confers binding to a bacterial aldolase (3OCR)."
+  ],
+  "candidate_visuals": [
+    "3OCR tetramer structure with the C-terminal helix highlighted",
+    "Binding measurements per construct and mutant (Figs. 2-11)"
+  ],
+  "evidence": [
+    {
+      "kind": "text",
+      "path": "text/Biomedical_Life_Sciences/PMC12599920__Molecular_and_evolutionary_determinants_for_protein_interaction_within_a_class_II_aldolase_Adducin_d.txt",
+      "sha256": "59a445b608e315d7b67b8db3a9f14007fba77864e385d28ac4373821f90c168b",
+      "locator": "line 68",
+      "description": "Data availability: all data in manuscript and supporting files"
+    },
+    {
+      "kind": "text",
+      "path": "text/Biomedical_Life_Sciences/PMC12599920__Molecular_and_evolutionary_determinants_for_protein_interaction_within_a_class_II_aldolase_Adducin_d.txt",
+      "sha256": "59a445b608e315d7b67b8db3a9f14007fba77864e385d28ac4373821f90c168b",
+      "locator": "lines 186-194",
+      "description": "Hts homology model built on template PDB 3OCR"
+    },
+    {
+      "kind": "text",
+      "path": "text/Biomedical_Life_Sciences/PMC12599920__Molecular_and_evolutionary_determinants_for_protein_interaction_within_a_class_II_aldolase_Adducin_d.txt",
+      "sha256": "59a445b608e315d7b67b8db3a9f14007fba77864e385d28ac4373821f90c168b",
+      "locator": "lines 227-229",
+      "description": "3OCR shares high homology; AF3 used for Hts"
+    },
+    {
+      "kind": "source",
+      "source_id": "paper-047:pone.0316787.s005",
+      "locator": "sheets FIGURE 2-11",
+      "description": "Per-figure binding values with construct labels"
+    },
+    {
+      "kind": "source",
+      "source_id": "paper-047:pdb-3OCR",
+      "locator": "entry 3OCR",
+      "description": "Deposited bacterial aldolase structure"
+    }
+  ],
+  "supported_needs": [
+    {
+      "template": "bar_compare@1",
+      "use": "binding values per construct from S5, bound to sheet and figure",
+      "inputs": [
+        "paper-047:pone.0316787.s005"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap_key": "deposited_structure_view",
+      "reason": "no template renders a deposited macromolecular structure",
+      "smallest_reusable_capability": "deposited structure view from an mmCIF file bound by PDB ID and hash, with residue-range highlights and chain labels",
+      "supported": "deposited coordinates (PDB/mmCIF) with explicit residue ranges and chain IDs",
+      "unsupported": "undeposited predicted models presented as experimental; inferred binding interfaces; molecular dynamics",
+      "required_sources": [
+        "paper-047:pdb-3OCR"
+      ],
+      "missing_inputs": []
+    }
+  ],
+  "missing_inputs": [],
+  "assumptions": [
+    "The paper's Hts models (AF3/Robetta/SWISS-MODEL) are not deposited; only template structures with PDB IDs (3OCR, 2IRP, 2FUA) can be shown as experimental."
+  ],
+  "fallback": "Original structure figures via figure_callout@1.",
+  "unsupported": [
+    "Showing AF3 predictions as experimental structures",
+    "Residue numbering not checked against the mmCIF"
+  ]
+}

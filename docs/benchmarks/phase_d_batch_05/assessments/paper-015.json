@@ -1,0 +1,65 @@
+{
+  "schema": "phase-d-pipeline/reviewed-assessment-v1",
+  "assessor": "Claude Opus 5.5 (agent); pending human review",
+  "assessed_at": "2026-11-18",
+  "paper_id": "paper-015",
+  "outcome": "gap_proposed",
+  "claims": [
+    "Brownian motion and Itô diffusions link stochastic paths to diffusion (heat) equations; GBM models asset prices."
+  ],
+  "candidate_visuals": [
+    "Simulated Brownian and GBM paths (Figs. 1, 2, 4)",
+    "Particle density versus heat-equation solution (Figs. 3, 5)"
+  ],
+  "evidence": [
+    {
+      "kind": "text",
+      "path": "text/Mathematics/2506_13913__Stochastic_Processes_and_Diffusion_Equations.txt",
+      "sha256": "b327b569c22834f733937d84ffecaeb7ef45396f51baa352da2e384bd780526d",
+      "locator": "line 564",
+      "description": "Equation (10): dS = mu S dt + sigma S dW, S0 = s"
+    },
+    {
+      "kind": "text",
+      "path": "text/Mathematics/2506_13913__Stochastic_Processes_and_Diffusion_Equations.txt",
+      "sha256": "b327b569c22834f733937d84ffecaeb7ef45396f51baa352da2e384bd780526d",
+      "locator": "line 574",
+      "description": "Fig. 4 caption 'mu = 0.5, mu = 0.2 and s = 1' (typo: second value presumed sigma)"
+    },
+    {
+      "kind": "text",
+      "path": "text/Mathematics/2506_13913__Stochastic_Processes_and_Diffusion_Equations.txt",
+      "sha256": "b327b569c22834f733937d84ffecaeb7ef45396f51baa352da2e384bd780526d",
+      "locator": "lines 121-275",
+      "description": "Brownian motion simulations and density comparison"
+    }
+  ],
+  "supported_needs": [
+    {
+      "template": "equation_build@1",
+      "use": "SDE and heat equation"
+    }
+  ],
+  "gaps": [
+    {
+      "gap_key": "stochastic_path_simulation",
+      "reason": "stochastic paths need a seeded simulation of the cited SDE",
+      "smallest_reusable_capability": "ode_trace@1 method 'euler_maruyama' (extension 2026-11-18): seeded paths of a cited polynomial SDE",
+      "supported": "declared drift and diffusion terms, seed, paths and step; labelled one seeded realisation",
+      "unsupported": "reproducing the paper's own random paths (seed not stated); jump processes",
+      "required_sources": [],
+      "missing_inputs": []
+    }
+  ],
+  "missing_inputs": [],
+  "extraction_corrections": [
+    "Fig. 4 caption repeats 'mu'; sigma = 0.2 is an interpretation pending author confirmation."
+  ],
+  "assumptions": [
+    "Benchmark docs/benchmarks/Phase_D_GBM_015_v1.json checks the integrator against the exact GBM mean."
+  ],
+  "fallback": "Original figures.",
+  "unsupported": [
+    "Heat-equation density fields (would need supplied grids for scalar_field_map)"
+  ]
+}

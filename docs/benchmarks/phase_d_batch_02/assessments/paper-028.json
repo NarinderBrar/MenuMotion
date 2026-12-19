@@ -1,0 +1,63 @@
+{
+  "schema": "phase-d-pipeline/reviewed-assessment-v1",
+  "assessor": "Claude Opus 5.5 (agent); pending human review",
+  "assessed_at": "2026-11-18",
+  "paper_id": "paper-028",
+  "outcome": "blocked_missing_input",
+  "claims": [
+    "Polymer scission statistics in turbulence follow from coil-stretch dynamics; DNS agrees with a Gaussian random-flow model."
+  ],
+  "candidate_visuals": [
+    "Fraction of unbroken polymers over time (Fig. 1)",
+    "End-to-end separation distributions (Figs. 2-3)",
+    "Polymer trajectories in the turbulent field"
+  ],
+  "evidence": [
+    {
+      "kind": "text",
+      "path": "text/Physics/2004_14092__Polymer_scission_in_turbulent_flows.txt",
+      "sha256": "96bcf313e688dbe7156db82bc62d8b8b14f35310f7243ba332776ee905c6ef5e",
+      "locator": "lines 91-97",
+      "description": "Results come from DNS of the Rouse model"
+    },
+    {
+      "kind": "text",
+      "path": "text/Physics/2004_14092__Polymer_scission_in_turbulent_flows.txt",
+      "sha256": "96bcf313e688dbe7156db82bc62d8b8b14f35310f7243ba332776ee905c6ef5e",
+      "locator": "line 363",
+      "description": "Fig. 1 caption"
+    },
+    {
+      "kind": "text",
+      "path": "text/Physics/2004_14092__Polymer_scission_in_turbulent_flows.txt",
+      "sha256": "96bcf313e688dbe7156db82bc62d8b8b14f35310f7243ba332776ee905c6ef5e",
+      "locator": "whole text",
+      "description": "No data or code availability statement found by full-text search"
+    }
+  ],
+  "supported_needs": [
+    {
+      "template": "figure_callout@1",
+      "use": "original statistics figures"
+    }
+  ],
+  "gaps": [
+    {
+      "gap_key": "source_trajectory_spatial_fields",
+      "reason": "DNS trajectories and fields are not released",
+      "smallest_reusable_capability": "supplied trajectory/field playback with declared temporal sampling",
+      "supported": "supplied trajectories with sampling interval and units",
+      "unsupported": "conceptual polymer motion presented as DNS output",
+      "missing_inputs": [
+        "DNS trajectories, spatial fields and sampling interval (not released)"
+      ]
+    }
+  ],
+  "missing_inputs": [
+    "No released DNS data"
+  ],
+  "fallback": "Original figures via figure_callout@1.",
+  "unsupported": [
+    "Digitising p.d.f. curves from figures (separate capability, not authorised)"
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "ordering": "unconstrained",
+  "scope": "Topic coverage and permitted sources/templates; no required narration wording, fixed order or exact scene boundaries. Template names are planned catalog constraints, not a claim that render adapters are implemented.",
+  "video_target": {
+    "scenes": 6,
+    "duration_s": 125
+  },
+  "lab_mode": "data_explorer",
+  "video_topics": [
+    {
+      "id": "question",
+      "claim_ids": [
+        "c04",
+        "c05",
+        "c09"
+      ],
+      "sources": [
+        "manuscript.pdf",
+        "figures/fig9_motor_schematic.png"
+      ],
+      "allowed_templates": [
+        "title_card@1",
+        "flow_chain@1"
+      ],
+      "allowed_labels": [
+        "illustration"
+      ]
+    },
+    {
+      "id": "assigned_fuel_model",
+      "claim_ids": [
+        "c01",
+        "c07",
+        "c08",
+        "c14"
+      ],
+      "sources": [
+        "manuscript.pdf",
+        "data/speed_vs_fuel.csv"
+      ],
+      "allowed_templates": [
+        "line_reveal@1"
+      ],
+      "allowed_labels": [
+        "model_output"
+      ]
+    },
+    {
+      "id": "synthetic_speed_fit",
+      "claim_ids": [
+        "c10",
+        "c11",
+        "c12"
+      ],
+      "sources": [
+        "manuscript.pdf",
+        "data/speed_vs_fuel.csv",
+        "figures/fig4_speed.png"
+      ],
+      "allowed_templates": [
+        "scatter_fit@1"
+      ],
+      "allowed_labels": [
+        "model_output"
+      ]
+    },
+    {
+      "id": "free_motion_memory",
+      "claim_ids": [
+        "c02",
+        "c13",
+        "c15",
+        "c21",
+        "c22"
+      ],
+      "sources": [
+        "manuscript.pdf",
+        "data/msd.csv",
+        "data/orientation_correlation.csv",
+        "data/trajectories.csv"
+      ],
+      "allowed_templates": [
+        "line_reveal@1"
+      ],
+      "allowed_labels": [
+        "model_output"
+      ]
+    },
+    {
+      "id": "delayed_feedback",
+      "claim_ids": [
+        "c03",
+        "c16",
+        "c17",
+        "c18",
+        "c19",
+        "c20",
+        "c23",
+        "c24"
+      ],
+      "sources": [
+        "manuscript.pdf",
+        "data/feedback_delay.csv",
+        "data/feedback_trials.csv",
+        "data/survival.csv"
+      ],
+      "allowed_templates": [
+        "line_reveal@1"
+      ],
+      "allowed_labels": [
+        "model_output"
+      ]
+    },
+    {
+      "id": "limits",
+      "claim_ids": [
+        "c04",
+        "c06",
+        "c25"
+      ],
+      "sources": [
+        "manuscript.pdf",
+        "figures/fig10_control_loop.png"
+      ],
+      "allowed_templates": [
+        "title_card@1",
+        "flow_chain@1"
+      ],
+      "allowed_labels": [
+        "illustration"
+      ]
+    }
+  ],
+  "lab_chapters": [
+    {
+      "id": "fuel",
+      "claim_ids": [
+        "c01",
+        "c08",
+        "c10",
+        "c11",
+        "c12",
+        "c14"
+      ],
+      "sources": [
+        "manuscript.pdf",
+        "data/speed_vs_fuel.csv"
+      ],
+      "allowed_templates": [
+        "csv_explorer@1"
+      ],
+      "allowed_labels": [
+        "model_output"
+      ]
+    },
+    {
+      "id": "free_motion",
+      "claim_ids": [
+        "c02",
+        "c07",
+        "c09",
+        "c13",
+        "c15",
+        "c21",
+        "c22"
+      ],
+      "sources": [
+        "manuscript.pdf",
+        "data/msd.csv",
+        "data/orientation_correlation.csv",
+        "data/trajectories.csv"
+      ],
+      "allowed_templates": [
+        "csv_explorer@1"
+      ],
+      "allowed_labels": [
+        "model_output"
+      ]
+    },
+    {
+      "id": "feedback",
+      "claim_ids": [
+        "c03",
+        "c16",
+        "c17",
+        "c18",
+        "c19",
+        "c20",
+        "c23",
+        "c24",
+        "c25"
+      ],
+      "sources": [
+        "manuscript.pdf",
+        "data/feedback_delay.csv",
+        "data/feedback_trials.csv",
+        "data/survival.csv"
+      ],
+      "allowed_templates": [
+        "csv_explorer@1"
+      ],
+      "allowed_labels": [
+        "model_output"
+      ]
+    }
+  ],
+  "controls": "Filters/selectors over observed rows only. Column units, ranges and categories come from expected_intake.json. No extrapolation or newly simulated trajectories.",
+  "required_qualifiers": [
+    "Synthetic data visible throughout",
+    "Assigned values distinguished from fitted estimates",
+    "Planar uncalibrated model",
+    "Negative G and confidence intervals retained",
+    "60 s non-captures retained",
+    "No experimental validation or thermodynamic work claim"
+  ],
+  "unsupported_modes": [
+    "reviewed_simulation"
+  ]
+}

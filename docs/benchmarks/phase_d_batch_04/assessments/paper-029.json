@@ -1,0 +1,48 @@
+{
+  "schema": "phase-d-pipeline/reviewed-assessment-v1",
+  "assessor": "Claude Opus 5.5 (agent); pending human review",
+  "assessed_at": "2026-11-18",
+  "paper_id": "paper-029",
+  "outcome": "blocked_missing_input",
+  "claims": [
+    "Helicon wave fields and power absorption in a magnetic shuttle depend on frequency and plasma density."
+  ],
+  "candidate_visuals": [
+    "Wave field structure in the (r, z) domain (Fig. 2)",
+    "Axial profiles versus frequency and density (Figs. 3, 5)"
+  ],
+  "evidence": [
+    {
+      "kind": "text",
+      "path": "text/Physics/2006_05818__Helicon_plasma_in_a_magnetic_shuttle.txt",
+      "sha256": "05ba83ef98dfde39bcb32cf5f356ca982c72ee924bcc5e9715f81cbd448a7091",
+      "locator": "lines 517-519",
+      "description": "Data available from the corresponding author"
+    },
+    {
+      "kind": "text",
+      "path": "text/Physics/2006_05818__Helicon_plasma_in_a_magnetic_shuttle.txt",
+      "sha256": "05ba83ef98dfde39bcb32cf5f356ca982c72ee924bcc5e9715f81cbd448a7091",
+      "locator": "line 251",
+      "description": "Fig. 2 perpendicular wave field"
+    }
+  ],
+  "supported_needs": [
+    {
+      "template": "scalar_field_map@1",
+      "use": "wave field on a regular (r, z) grid"
+    },
+    {
+      "template": "line_reveal@1",
+      "use": "axial profiles"
+    }
+  ],
+  "gaps": [],
+  "missing_inputs": [
+    "Simulated fields and profiles (on request)"
+  ],
+  "fallback": "Original figures.",
+  "unsupported": [
+    "Fields from figure colours"
+  ]
+}

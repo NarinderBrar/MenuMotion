@@ -1,0 +1,36 @@
+title = "MenuMotion secret scanning"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Public localhost-only development credentials, never provider credentials"
+regexTarget = "secret"
+regexes = ['^local-development-only$', '^menumotion-local$']
+
+[[allowlists]]
+description = "Reviewed public window namespace constants in the saved reference article"
+regexTarget = "secret"
+regexes = [
+  '^__menumotionEmergingScholarsV1$',
+  '^__menumotionStudentSubmissionV1$',
+  '^__menumotionLabsPremiumV1$',
+  '^__menumotionCollectionsPremiumV1$',
+]
+
+[[allowlists]]
+description = "Owner-approved 2026-11-11: SHA-256 digests in fixture/runtime manifests; file names such as tokenizer.json trip generic-api-key"
+condition = "AND"
+targetRules = ["generic-api-key"]
+regexTarget = "secret"
+regexes = ['^[0-9a-f]{64}$']
+paths = [
+  '''^infra/parsing/runtime\.json$''',
+  '''^evals/evidence/local-inference/results/20261110-accepted\.json$''',
+  '''^evals/fixtures/janus-feedback/truth/review\.json$''',
+]
+
+[[allowlists]]
+description = "Owner-approved 2026-11-11: anonymous Wix page-instance token (demoId, gridAppId, htmlSiteId, signDate; no user or permissions) in the saved reference article"
+targetRules = ["jwt"]
+paths = ['''^example/Active Matter as Information Engines _ MenuMotion\.html$''']

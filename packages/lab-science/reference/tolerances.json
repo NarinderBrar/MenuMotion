@@ -1,0 +1,46 @@
+{
+  "status": "provisional — awaiting domain reviewer",
+  "reviewer": null,
+  "rules": {
+    "roundedMsd": {
+      "absolute": 0.05,
+      "seMultiplier": 0,
+      "rationale": "Half of the last published decimal (µm²)."
+    },
+    "numerical": {
+      "absolute": 1e-9,
+      "seMultiplier": 0,
+      "rationale": "Binary64 evaluation allowance in each metric's units."
+    },
+    "shortLimit": {
+      "absolute": 0.000001,
+      "seMultiplier": 0,
+      "rationale": "At t/τ=1e-6 the leading relative truncation error is t/(3τ)."
+    },
+    "longLimit": {
+      "absolute": 0.000001,
+      "seMultiplier": 0,
+      "rationale": "At t/τ=1e6 the relative intercept correction is below 1e-6."
+    },
+    "freeMsd": {
+      "absolute": 0.1,
+      "seMultiplier": 4,
+      "rationale": "Four sample SE plus 0.1 µm² for the h=0.0025 s integration error; no parameter uncertainty included."
+    },
+    "heading": {
+      "absolute": 0.000001,
+      "seMultiplier": 4,
+      "rationale": "Four sample SE; rotational Brownian increments are exact at tick endpoints without torque."
+    },
+    "gain": {
+      "absolute": 0.01,
+      "seMultiplier": 4,
+      "rationale": "Published approximate summary allowance plus four paired delta-method SE; source uncertainty unspecified."
+    },
+    "halfDecay": {
+      "absolute": 0.1,
+      "seMultiplier": 4,
+      "rationale": "0.1 τR allowance for sparse log-delay interpolation and tick quantization plus four propagated SE; source uncertainty unspecified."
+    }
+  }
+}

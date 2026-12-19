@@ -1,0 +1,64 @@
+{
+  "schema": "phase-d-pipeline/reviewed-assessment-v1",
+  "assessor": "Claude Opus 5.5 (agent); pending human review",
+  "assessed_at": "2026-11-18",
+  "paper_id": "paper-046",
+  "outcome": "gap_proposed",
+  "claims": [
+    "SARS-CoV-2 infection shifts alternative polyadenylation in neural cell types, affecting disease-risk genes."
+  ],
+  "candidate_visuals": [
+    "Volcano plot of poly(A)-site usage changes per cell type",
+    "APA versus expression change (Fig. 3)"
+  ],
+  "evidence": [
+    {
+      "kind": "text",
+      "path": "text/Biomedical_Life_Sciences/PMC12742782__Single_cell_alternative_polyadenylation_analysis_reveals_mechanistic_insights_of_COVID_19_associated.txt",
+      "sha256": "698f4b84276577284bd12afce2746c3b15b357d8a317034f2c28e18b74f82637",
+      "locator": "lines 178-179",
+      "description": "Significance: adjusted P < 0.05 and |avg log2FC| > 0.25"
+    },
+    {
+      "kind": "text",
+      "path": "text/Biomedical_Life_Sciences/PMC12742782__Single_cell_alternative_polyadenylation_analysis_reveals_mechanistic_insights_of_COVID_19_associated.txt",
+      "sha256": "698f4b84276577284bd12afce2746c3b15b357d8a317034f2c28e18b74f82637",
+      "locator": "line 386",
+      "description": "Fig. 3 APA usage versus expression"
+    },
+    {
+      "kind": "source",
+      "source_id": "paper-046:pone.0324689.s011",
+      "locator": "sheet F2_degPAC",
+      "description": "Per-site avg_log2FC and p_val_adj by cell type"
+    }
+  ],
+  "supported_needs": [
+    {
+      "template": "scatter_fit@1",
+      "use": "APA change versus expression change if both columns are supplied"
+    }
+  ],
+  "gaps": [
+    {
+      "gap_key": "volcano_plot",
+      "reason": "no template draws fold change against -log10 adjusted p with cited thresholds",
+      "smallest_reusable_capability": "volcano_plot@1 (added 2026-11-18)",
+      "supported": "source log2FC and adjusted p; cited thresholds; declared floor for p = 0",
+      "unsupported": "recomputing statistics; thresholds not stated in the source",
+      "required_sources": [
+        "paper-046:pone.0324689.s011"
+      ],
+      "missing_inputs": []
+    }
+  ],
+  "missing_inputs": [],
+  "fallback": "Original figures.",
+  "assumptions": [
+    "S11 lists significant sites only, so a volcano from it shows no non-significant points; the caption states the thresholds.",
+    "Benchmark docs/benchmarks/Phase_D_Volcano_046_v1.json uses the glutamatergic-neuron rows (declared filter)."
+  ],
+  "unsupported": [
+    "Biological interpretation of APA changes"
+  ]
+}

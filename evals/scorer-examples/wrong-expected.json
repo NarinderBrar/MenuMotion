@@ -1,0 +1,20 @@
+{
+  "required_issues": [
+    "intake_mismatch",
+    "claim_missing",
+    "quote_invalid",
+    "oracle_anchor_mismatch",
+    "evidence_label",
+    "source_invalid",
+    "template_invalid",
+    "visual_columns",
+    "adapter_invalid",
+    "chapter_chart_source",
+    "page_status",
+    "numeric_result",
+    "csv_result",
+    "csv_source_value",
+    "forbidden_claim"
+  ],
+  "required_review_topics": ["f03"]
+}

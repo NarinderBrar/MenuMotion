@@ -1,0 +1,20 @@
+[project]
+name = "menumotion-parser-runtime"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["docling==2.149.0", "duckdb==2.0.0", "faster-whisper==1.2.1", "av==16.0.1", "torch", "torchvision"]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = []
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

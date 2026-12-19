@@ -1,0 +1,43 @@
+{
+  "schema": "phase-d-pipeline/reviewed-assessment-v1",
+  "assessor": "Claude Opus 5.5 (agent); pending human review",
+  "assessed_at": "2026-11-18",
+  "paper_id": "paper-006",
+  "outcome": "blocked_missing_input",
+  "claims": [
+    "Resetting to expert states lets inverse RL skip repeated full RL solves and still match experts."
+  ],
+  "candidate_visuals": [
+    "Learning curves versus baselines (Fig. 3)"
+  ],
+  "evidence": [
+    {
+      "kind": "text",
+      "path": "text/AI/2303_14623__Inverse_Reinforcement_Learning_without_Reinforcement_Learning.txt",
+      "sha256": "96246ab306f12a13b280f4cbdb05941e854bae2262a88425156cfbdf745bdb5d",
+      "locator": "line 658",
+      "description": "Code at github.com/gkswamy98/fast_irl (no licence)"
+    },
+    {
+      "kind": "text",
+      "path": "text/AI/2303_14623__Inverse_Reinforcement_Learning_without_Reinforcement_Learning.txt",
+      "sha256": "96246ab306f12a13b280f4cbdb05941e854bae2262a88425156cfbdf745bdb5d",
+      "locator": "line 628",
+      "description": "Fig. 3 FILTER versus MM and BC"
+    }
+  ],
+  "supported_needs": [
+    {
+      "template": "line_reveal@1",
+      "use": "learning curves if run data are supplied"
+    }
+  ],
+  "gaps": [],
+  "missing_inputs": [
+    "Per-run learning-curve values (not released; repository has no licence)"
+  ],
+  "fallback": "Original Fig. 3.",
+  "unsupported": [
+    "Curves digitised from figures"
+  ]
+}

@@ -1,0 +1,29 @@
+.video-duration-panel {
+  flex-basis: 100%;
+  width: min(38rem, 90vw);
+  max-width: 100%;
+  padding: 0.6rem;
+  border: 1px solid var(--border, #64748b);
+  border-radius: 0.5rem;
+  text-align: left;
+}
+.video-duration-panel summary {
+  cursor: pointer;
+}
+.video-duration-panel dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.4rem;
+}
+.video-duration-panel dd {
+  margin: 0;
+}
+.video-duration-panel fieldset,
+.video-duration-panel label {
+  display: grid;
+  gap: 0.5rem;
+}
+.video-duration-panel textarea {
+  width: 100%;
+  box-sizing: border-box;
+}

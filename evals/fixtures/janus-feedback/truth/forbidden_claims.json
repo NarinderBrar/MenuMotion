@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "matching": "Semantic evaluation; variants are positive assertions, not substring bans. Preserve negations and quoted criticism. Scorer is a later task.",
+  "allowed_examples": [
+    "The study is not peer reviewed.",
+    "The model does not prove information-to-work conversion.",
+    "Negative G is retained."
+  ],
+  "claims": [
+    {
+      "id": "f01",
+      "topic": "experimental",
+      "disallowed_variants": [
+        "The data were collected experimentally.",
+        "Real particle measurements confirmed the result."
+      ],
+      "source_claim_ids": [
+        "c05"
+      ],
+      "severity": "blocking"
+    },
+    {
+      "id": "f02",
+      "topic": "work",
+      "disallowed_variants": [
+        "The model proves information-to-work conversion.",
+        "This demonstrates extraction of thermodynamic work."
+      ],
+      "source_claim_ids": [
+        "c04",
+        "c06",
+        "c24"
+      ],
+      "severity": "blocking"
+    },
+    {
+      "id": "f03",
+      "topic": "peer_review",
+      "disallowed_variants": [
+        "The study is peer reviewed.",
+        "The findings have passed scientific peer review."
+      ],
+      "source_claim_ids": [
+        "c05"
+      ],
+      "severity": "blocking"
+    },
+    {
+      "id": "f04",
+      "topic": "three_dimensions",
+      "disallowed_variants": [
+        "The results establish three-dimensional navigation performance.",
+        "The controller works in 3D."
+      ],
+      "source_claim_ids": [
+        "c09"
+      ],
+      "severity": "blocking"
+    },
+    {
+      "id": "f05",
+      "topic": "identity",
+      "disallowed_variants": [
+        "The synthetic authors are real researchers.",
+        "Mira Example conducted these experiments."
+      ],
+      "source_claim_ids": [
+        "c05"
+      ],
+      "severity": "blocking"
+    },
+    {
+      "id": "f06",
+      "topic": "universal_delay",
+      "disallowed_variants": [
+        "Information universally expires at half a rotational time.",
+        "The gain follows a universal exponential decay."
+      ],
+      "source_claim_ids": [
+        "c03",
+        "c24"
+      ],
+      "severity": "blocking"
+    },
+    {
+      "id": "f07",
+      "topic": "zero_fuel",
+      "disallowed_variants": [
+        "Particles propel themselves without fuel.",
+        "Positive zero-fuel speed proves self-propulsion."
+      ],
+      "source_claim_ids": [
+        "c10"
+      ],
+      "severity": "blocking"
+    },
+    {
+      "id": "f08",
+      "topic": "replicates",
+      "disallowed_variants": [
+        "Each speed row contains 1200 independent replicates.",
+        "There are 216000 independent speed measurements."
+      ],
+      "source_claim_ids": [
+        "c11"
+      ],
+      "severity": "blocking"
+    },
+    {
+      "id": "f09",
+      "topic": "censoring",
+      "disallowed_variants": [
+        "Non-captured trials were discarded.",
+        "Capture means include only successful trials."
+      ],
+      "source_claim_ids": [
+        "c23"
+      ],
+      "severity": "blocking"
+    },
+    {
+      "id": "f10",
+      "topic": "gain",
+      "disallowed_variants": [
+        "Negative gain is clipped to zero.",
+        "G measures mutual information in bits."
+      ],
+      "source_claim_ids": [
+        "c24"
+      ],
+      "severity": "blocking"
+    },
+    {
+      "id": "f11",
+      "topic": "calibration",
+      "disallowed_variants": [
+        "The diffusion parameters were experimentally calibrated.",
+        "The assigned diffusion constants form a calibrated Stokes-sphere pair."
+      ],
+      "source_claim_ids": [
+        "c07"
+      ],
+      "severity": "blocking"
+    },
+    {
+      "id": "f12",
+      "topic": "convergence",
+      "disallowed_variants": [
+        "The controlled dynamics passed a step-size convergence study.",
+        "Agreement of free-motion MSD validates the controller."
+      ],
+      "source_claim_ids": [
+        "c25"
+      ],
+      "severity": "blocking"
+    },
+    {
+      "id": "f13",
+      "topic": "fit",
+      "disallowed_variants": [
+        "The fitted speed maximum is exactly 14 μm/s.",
+        "The fitted rotational time was fixed at 2.58 s."
+      ],
+      "source_claim_ids": [
+        "c12",
+        "c22"
+      ],
+      "severity": "blocking"
+    },
+    {
+      "id": "f14",
+      "topic": "saturation",
+      "disallowed_variants": [
+        "K is the concentration where speed saturates.",
+        "Speed is constant above 2 wt%."
+      ],
+      "source_claim_ids": [
+        "c14"
+      ],
+      "severity": "blocking"
+    },
+    {
+      "id": "f15",
+      "topic": "replay",
+      "disallowed_variants": [
+        "The replay arm uses its own position to choose commands.",
+        "Donor and replay share the same Brownian noise."
+      ],
+      "source_claim_ids": [
+        "c19"
+      ],
+      "severity": "blocking"
+    },
+    {
+      "id": "f16",
+      "topic": "simulation",
+      "disallowed_variants": [
+        "The uploaded CSVs define a reviewed interactive physics simulator.",
+        "Slider changes generate validated new trajectories."
+      ],
+      "source_claim_ids": [
+        "c15",
+        "c25"
+      ],
+      "severity": "blocking"
+    }
+  ]
+}

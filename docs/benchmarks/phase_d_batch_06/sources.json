@@ -1,0 +1,6 @@
+{
+  "schema": "phase-d-pipeline/registered-sources-v1",
+  "description": "Downloaded inputs for Phase D batch 06. Local copies live under .cache/ (git-ignored) and are re-hashed on every inventory.",
+  "registered_at": "2026-11-18",
+  "sources": []
+}

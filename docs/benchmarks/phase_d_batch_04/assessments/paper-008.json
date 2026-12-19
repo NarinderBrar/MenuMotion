@@ -1,0 +1,48 @@
+{
+  "schema": "phase-d-pipeline/reviewed-assessment-v1",
+  "assessor": "Claude Opus 5.5 (agent); pending human review",
+  "assessed_at": "2026-11-18",
+  "paper_id": "paper-008",
+  "outcome": "blocked_missing_input",
+  "claims": [
+    "Graph Gram Index measures geometric instability of GNN embeddings on large graphs better than earlier indices."
+  ],
+  "candidate_visuals": [
+    "Stability and accuracy box plots (Figs. 2-4)",
+    "Commutative diagram of the method (Fig. 1)"
+  ],
+  "evidence": [
+    {
+      "kind": "text",
+      "path": "text/AI/2308_10099__Geometric_instability_of_graph_neural_networks_on_large_graphs.txt",
+      "sha256": "0b0c55688580dff9eed22d6b2435ce7c79544d2db2d8b2c292a343300acff69d",
+      "locator": "line 602",
+      "description": "Code at github.com/brs96/geometric-instability-gnn-large-graphs (no licence, no result files)"
+    },
+    {
+      "kind": "text",
+      "path": "text/AI/2308_10099__Geometric_instability_of_graph_neural_networks_on_large_graphs.txt",
+      "sha256": "0b0c55688580dff9eed22d6b2435ce7c79544d2db2d8b2c292a343300acff69d",
+      "locator": "line 275",
+      "description": "Fig. 2 stability box plots"
+    }
+  ],
+  "supported_needs": [
+    {
+      "template": "distribution_compare@1",
+      "use": "per-run stability values as box plots"
+    },
+    {
+      "template": "pipeline_trace@1",
+      "use": "method diagram"
+    }
+  ],
+  "gaps": [],
+  "missing_inputs": [
+    "Per-run stability values (not released; repository has code only and no licence)"
+  ],
+  "fallback": "Original Figs. 2-4.",
+  "unsupported": [
+    "Box-plot statistics read from figures"
+  ]
+}

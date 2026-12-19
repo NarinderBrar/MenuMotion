@@ -1,0 +1,58 @@
+{
+  "schema": "phase-d-pipeline/reviewed-assessment-v1",
+  "assessor": "Claude Opus 5.5 (agent); pending human review",
+  "assessed_at": "2026-11-18",
+  "paper_id": "paper-050",
+  "outcome": "covered_by_existing",
+  "claims": [
+    "Literature-derived biodiversity feature estimates differ across Tanzanian ecosystems and protection levels."
+  ],
+  "candidate_visuals": [
+    "Ecosystem protection coverage (Fig. 3)",
+    "Biodiversity features per 100 km^2 (Table 2, Fig. 4)",
+    "Ecosystem map (Fig. 1)"
+  ],
+  "evidence": [
+    {
+      "kind": "text",
+      "path": "text/Biomedical_Life_Sciences/PMC12637941__Using_biodiversity_features_to_promote_an_Ecosystem_Based_Conservation_framework_in_terrestrial_ecos.txt",
+      "sha256": "4cdb34f872b1d225f68ac280591067006913b0ec98e4ba0c1fa4f550f4c73e30",
+      "locator": "line 56",
+      "description": "Data availability: all data in paper and supporting files"
+    },
+    {
+      "kind": "text",
+      "path": "text/Biomedical_Life_Sciences/PMC12637941__Using_biodiversity_features_to_promote_an_Ecosystem_Based_Conservation_framework_in_terrestrial_ecos.txt",
+      "sha256": "4cdb34f872b1d225f68ac280591067006913b0ec98e4ba0c1fa4f550f4c73e30",
+      "locator": "line 368",
+      "description": "Table 2 features per 100 km^2"
+    },
+    {
+      "kind": "text",
+      "path": "text/Biomedical_Life_Sciences/PMC12637941__Using_biodiversity_features_to_promote_an_Ecosystem_Based_Conservation_framework_in_terrestrial_ecos.txt",
+      "sha256": "4cdb34f872b1d225f68ac280591067006913b0ec98e4ba0c1fa4f550f4c73e30",
+      "locator": "line 189",
+      "description": "Fig. 1 ecosystem map"
+    }
+  ],
+  "supported_needs": [
+    {
+      "template": "bar_compare@1",
+      "use": "Table 2 values per ecosystem after transcription"
+    },
+    {
+      "template": "benchmark_compare@1",
+      "use": "features by ecosystem and taxon"
+    }
+  ],
+  "gaps": [],
+  "missing_inputs": [],
+  "assumptions": [
+    "Supplements S1-S2 are PDFs (figshare, CC BY), so values need transcription and checking.",
+    "Geographic maps have no template; Fig. 1 stays an original figure."
+  ],
+  "fallback": "Original Figs. 1, 3, 4.",
+  "unsupported": [
+    "Georeferenced map layers"
+  ]
+}

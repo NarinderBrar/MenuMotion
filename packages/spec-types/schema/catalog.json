@@ -1,0 +1,3667 @@
+{
+  "$defs": {
+    "ArtifactRef": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Name",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "visibility": {
+          "default": "private",
+          "enum": [
+            "private",
+            "public"
+          ],
+          "title": "Visibility",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "sha256"
+      ],
+      "title": "ArtifactRef",
+      "type": "object"
+    },
+    "AssetInstance": {
+      "additionalProperties": false,
+      "description": "A scene's reference to an immutable asset; the harness stages exactly this file.",
+      "properties": {
+        "asset_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "glb": {
+          "$ref": "#/$defs/ArtifactRef"
+        },
+        "identity": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Identity",
+          "type": "string"
+        },
+        "parts": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+            "type": "string"
+          },
+          "maxItems": 16,
+          "minItems": 1,
+          "title": "Parts",
+          "type": "array"
+        }
+      },
+      "required": [
+        "asset_id",
+        "identity",
+        "glb",
+        "parts"
+      ],
+      "title": "AssetInstance",
+      "type": "object"
+    },
+    "AssetPart": {
+      "additionalProperties": false,
+      "description": "A named mesh part; the builder must create one mesh object with this name.",
+      "properties": {
+        "material": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Material",
+          "type": "string"
+        },
+        "name": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Name",
+          "type": "string"
+        },
+        "role": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "role",
+        "material"
+      ],
+      "title": "AssetPart",
+      "type": "object"
+    },
+    "AssetRecord": {
+      "additionalProperties": false,
+      "description": "A project asset built once and reused by several scenes (plan Phase 7).",
+      "properties": {
+        "builder_version": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Builder Version",
+          "type": "string"
+        },
+        "glb": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ArtifactRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "identity": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Identity",
+          "type": "string"
+        },
+        "reason": {
+          "default": "",
+          "maxLength": 1600,
+          "title": "Reason",
+          "type": "string"
+        },
+        "report": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GeometryReport"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "request_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 8,
+          "title": "Request Ids",
+          "type": "array"
+        },
+        "scenes": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "title": "Scenes",
+          "type": "array"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ArtifactRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "spec": {
+          "$ref": "#/$defs/AssetSpec"
+        },
+        "status": {
+          "enum": [
+            "ready",
+            "failed"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "views": {
+          "items": {
+            "$ref": "#/$defs/ArtifactRef"
+          },
+          "maxItems": 4,
+          "title": "Views",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "identity",
+        "spec",
+        "status",
+        "builder_version"
+      ],
+      "title": "AssetRecord",
+      "type": "object"
+    },
+    "AssetSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "mechanical",
+            "organic",
+            "molecular",
+            "schematic"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "missing": {
+          "items": {
+            "maxLength": 400,
+            "type": "string"
+          },
+          "maxItems": 8,
+          "title": "Missing",
+          "type": "array"
+        },
+        "parts": {
+          "items": {
+            "$ref": "#/$defs/AssetPart"
+          },
+          "maxItems": 16,
+          "minItems": 1,
+          "title": "Parts",
+          "type": "array"
+        },
+        "requirements": {
+          "items": {
+            "$ref": "#/$defs/GeometryRequirement"
+          },
+          "maxItems": 16,
+          "minItems": 1,
+          "title": "Requirements",
+          "type": "array"
+        },
+        "sources": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+            "type": "string"
+          },
+          "maxItems": 16,
+          "title": "Sources",
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "source_derived",
+            "computed",
+            "illustrative"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "subject": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Subject",
+          "type": "string"
+        },
+        "unit": {
+          "enum": [
+            "nm",
+            "um",
+            "mm",
+            "m"
+          ],
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "subject",
+        "kind",
+        "status",
+        "unit",
+        "parts",
+        "requirements"
+      ],
+      "title": "AssetSpec",
+      "type": "object"
+    },
+    "Author": {
+      "additionalProperties": false,
+      "properties": {
+        "affiliation": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Affiliation"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Author",
+      "type": "object"
+    },
+    "ChartSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "dataset_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Dataset Id",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "x": {
+          "minLength": 1,
+          "title": "X",
+          "type": "string"
+        },
+        "y": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Y",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "dataset_id",
+        "x",
+        "y"
+      ],
+      "title": "ChartSpec",
+      "type": "object"
+    },
+    "Check": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        },
+        "passed": {
+          "title": "Passed",
+          "type": "boolean"
+        },
+        "severity": {
+          "default": "error",
+          "enum": [
+            "info",
+            "warning",
+            "error",
+            "critical"
+          ],
+          "title": "Severity",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "passed",
+        "message"
+      ],
+      "title": "Check",
+      "type": "object"
+    },
+    "Citation": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        }
+      },
+      "required": [
+        "id",
+        "text"
+      ],
+      "title": "Citation",
+      "type": "object"
+    },
+    "ClaimEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_label": {
+          "enum": [
+            "recorded_data",
+            "model_output",
+            "illustration",
+            "ai_illustration"
+          ],
+          "title": "Evidence Label",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "claim",
+          "default": "claim",
+          "title": "Kind",
+          "type": "string"
+        },
+        "quote_verified": {
+          "default": false,
+          "title": "Quote Verified",
+          "type": "boolean"
+        },
+        "source": {
+          "$ref": "#/$defs/PageAnchor"
+        },
+        "statement": {
+          "minLength": 1,
+          "title": "Statement",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "statement",
+        "evidence_label",
+        "source"
+      ],
+      "title": "ClaimEvidence",
+      "type": "object"
+    },
+    "CodeFallback": {
+      "additionalProperties": false,
+      "properties": {
+        "adapter": {
+          "enum": [
+            "manim",
+            "matplotlib",
+            "blender"
+          ],
+          "title": "Adapter",
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Params",
+          "type": "object"
+        },
+        "results_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ArtifactRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "template": {
+          "pattern": "^[a-z][a-z0-9_]*@[1-9][0-9]*$",
+          "title": "Template",
+          "type": "string"
+        }
+      },
+      "required": [
+        "adapter",
+        "template",
+        "params"
+      ],
+      "title": "CodeFallback",
+      "type": "object"
+    },
+    "CodeScene": {
+      "additionalProperties": false,
+      "properties": {
+        "adapter": {
+          "default": "manim_code",
+          "enum": [
+            "manim_code",
+            "blender_code"
+          ],
+          "title": "Adapter",
+          "type": "string"
+        },
+        "assets": {
+          "items": {
+            "$ref": "#/$defs/AssetInstance"
+          },
+          "maxItems": 4,
+          "title": "Assets",
+          "type": "array"
+        },
+        "attempts": {
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Attempts",
+          "type": "integer"
+        },
+        "code": {
+          "maxLength": 65536,
+          "minLength": 1,
+          "title": "Code",
+          "type": "string"
+        },
+        "code_hash": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Code Hash",
+          "type": "string"
+        },
+        "coverage": {
+          "items": {
+            "$ref": "#/$defs/FigureCoverage"
+          },
+          "maxItems": 96,
+          "title": "Coverage",
+          "type": "array"
+        },
+        "duration_s": {
+          "maximum": 120,
+          "minimum": 1,
+          "title": "Duration S",
+          "type": "number"
+        },
+        "facts": {
+          "items": {
+            "maxLength": 8000,
+            "type": "string"
+          },
+          "maxItems": 64,
+          "minItems": 1,
+          "title": "Facts",
+          "type": "array"
+        },
+        "fallback": {
+          "$ref": "#/$defs/CodeFallback"
+        },
+        "inventory": {
+          "items": {
+            "$ref": "#/$defs/FigureInventoryItem"
+          },
+          "maxItems": 96,
+          "title": "Inventory",
+          "type": "array"
+        },
+        "qa_notes": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Qa Notes",
+          "type": "array"
+        },
+        "render_style": {
+          "default": "shaded",
+          "enum": [
+            "shaded",
+            "realistic"
+          ],
+          "title": "Render Style",
+          "type": "string"
+        },
+        "request_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Request Ids",
+          "type": "array"
+        },
+        "style": {
+          "$ref": "#/$defs/StyleGuide"
+        }
+      },
+      "required": [
+        "code",
+        "code_hash",
+        "facts",
+        "duration_s",
+        "style",
+        "fallback",
+        "attempts"
+      ],
+      "title": "CodeScene",
+      "type": "object"
+    },
+    "DatasetAnchor": {
+      "additionalProperties": false,
+      "properties": {
+        "columns": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Columns",
+          "type": "array"
+        },
+        "dataset_hash": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Dataset Hash",
+          "type": "string"
+        },
+        "kind": {
+          "const": "dataset",
+          "default": "dataset",
+          "title": "Kind",
+          "type": "string"
+        },
+        "row_filter": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RowFilter"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "dataset_hash",
+        "columns"
+      ],
+      "title": "DatasetAnchor",
+      "type": "object"
+    },
+    "DatasetEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "evidence_label": {
+          "enum": [
+            "recorded_data",
+            "model_output"
+          ],
+          "title": "Evidence Label",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "dataset",
+          "default": "dataset",
+          "title": "Kind",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/DatasetAnchor"
+        },
+        "units": {
+          "additionalProperties": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Units",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "description",
+        "evidence_label",
+        "source",
+        "units"
+      ],
+      "title": "DatasetEvidence",
+      "type": "object"
+    },
+    "EquationEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "expression": {
+          "minLength": 1,
+          "title": "Expression",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "equation",
+          "default": "equation",
+          "title": "Kind",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/PageAnchor"
+        }
+      },
+      "required": [
+        "id",
+        "expression",
+        "source"
+      ],
+      "title": "EquationEvidence",
+      "type": "object"
+    },
+    "Estimate": {
+      "additionalProperties": false,
+      "properties": {
+        "cost_usd": {
+          "minimum": 0,
+          "title": "Cost Usd",
+          "type": "number"
+        },
+        "frames": {
+          "minimum": 0,
+          "title": "Frames",
+          "type": "integer"
+        },
+        "pool": {
+          "enum": [
+            "cpu",
+            "gpu"
+          ],
+          "title": "Pool",
+          "type": "string"
+        },
+        "seconds": {
+          "minimum": 0,
+          "title": "Seconds",
+          "type": "number"
+        }
+      },
+      "required": [
+        "seconds",
+        "frames",
+        "pool",
+        "cost_usd"
+      ],
+      "title": "Estimate",
+      "type": "object"
+    },
+    "EvidencePack": {
+      "additionalProperties": false,
+      "properties": {
+        "content_hash": {
+          "anyOf": [
+            {
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Content Hash"
+        },
+        "items": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "claim": "#/$defs/ClaimEvidence",
+                "dataset": "#/$defs/DatasetEvidence",
+                "equation": "#/$defs/EquationEvidence",
+                "figure": "#/$defs/FigureEvidence"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/ClaimEvidence"
+              },
+              {
+                "$ref": "#/$defs/FigureEvidence"
+              },
+              {
+                "$ref": "#/$defs/EquationEvidence"
+              },
+              {
+                "$ref": "#/$defs/DatasetEvidence"
+              }
+            ]
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "unresolved": {
+          "items": {
+            "$ref": "#/$defs/Issue"
+          },
+          "title": "Unresolved",
+          "type": "array"
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "title": "EvidencePack",
+      "type": "object"
+    },
+    "FigureAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "figure_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Figure Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "unclassified",
+            "spatial_3d",
+            "mechanism_2d",
+            "equation",
+            "quantitative_plot",
+            "network",
+            "observation",
+            "mixed",
+            "microscopy",
+            "scientific_imaging",
+            "apparatus",
+            "pipeline",
+            "structure_3d",
+            "spatial_field",
+            "heatmap",
+            "signal",
+            "table",
+            "geographic",
+            "image_comparison"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "needs_source_data": {
+          "default": false,
+          "title": "Needs Source Data",
+          "type": "boolean"
+        },
+        "reason": {
+          "maxLength": 600,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "renderer": {
+          "enum": [
+            "blender",
+            "manim",
+            "matplotlib",
+            "source_image"
+          ],
+          "title": "Renderer",
+          "type": "string"
+        },
+        "required_actions": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Required Actions",
+          "type": "array"
+        },
+        "uncertainty": {
+          "default": "",
+          "maxLength": 600,
+          "title": "Uncertainty",
+          "type": "string"
+        },
+        "visible_objects": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Visible Objects",
+          "type": "array"
+        }
+      },
+      "required": [
+        "figure_id",
+        "kind",
+        "renderer",
+        "reason"
+      ],
+      "title": "FigureAssessment",
+      "type": "object"
+    },
+    "FigureCoverage": {
+      "additionalProperties": false,
+      "properties": {
+        "item_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Item Id",
+          "type": "string"
+        },
+        "reason": {
+          "default": "",
+          "maxLength": 800,
+          "title": "Reason",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "shown",
+            "adapted",
+            "omitted"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "item_id",
+        "status"
+      ],
+      "title": "FigureCoverage",
+      "type": "object"
+    },
+    "FigureEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact": {
+          "$ref": "#/$defs/ArtifactRef"
+        },
+        "caption": {
+          "minLength": 1,
+          "title": "Caption",
+          "type": "string"
+        },
+        "evidence_label": {
+          "enum": [
+            "recorded_data",
+            "model_output",
+            "illustration",
+            "ai_illustration"
+          ],
+          "title": "Evidence Label",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "figure",
+          "default": "figure",
+          "title": "Kind",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/PageAnchor"
+        }
+      },
+      "required": [
+        "id",
+        "caption",
+        "evidence_label",
+        "source",
+        "artifact"
+      ],
+      "title": "FigureEvidence",
+      "type": "object"
+    },
+    "FigureInventoryItem": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "maxLength": 800,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "figure_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Figure Id",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "panel",
+            "object",
+            "arrow",
+            "label",
+            "axis",
+            "scale",
+            "colour",
+            "process"
+          ],
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "figure_id",
+        "kind",
+        "description"
+      ],
+      "title": "FigureInventoryItem",
+      "type": "object"
+    },
+    "FigureProductionBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "actions": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Actions",
+          "type": "array"
+        },
+        "adapter": {
+          "enum": [
+            "matplotlib",
+            "manim",
+            "manim_code",
+            "threejs",
+            "blender",
+            "blender_code",
+            "blender_asset",
+            "compositor"
+          ],
+          "title": "Adapter",
+          "type": "string"
+        },
+        "adapter_version": {
+          "minLength": 1,
+          "title": "Adapter Version",
+          "type": "string"
+        },
+        "end_s": {
+          "exclusiveMinimum": 0,
+          "title": "End S",
+          "type": "number"
+        },
+        "params": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Params",
+          "type": "object"
+        },
+        "scene_hash": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Scene Hash",
+          "type": "string"
+        },
+        "scene_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Scene Id",
+          "type": "string"
+        },
+        "start_s": {
+          "minimum": 0,
+          "title": "Start S",
+          "type": "number"
+        },
+        "template": {
+          "pattern": "^[a-z][a-z0-9_]*@[1-9][0-9]*$",
+          "title": "Template",
+          "type": "string"
+        }
+      },
+      "required": [
+        "scene_id",
+        "scene_hash",
+        "adapter",
+        "adapter_version",
+        "template",
+        "params",
+        "start_s",
+        "end_s",
+        "actions"
+      ],
+      "title": "FigureProductionBinding",
+      "type": "object"
+    },
+    "FigureProposal": {
+      "additionalProperties": false,
+      "properties": {
+        "alternative": {
+          "anyOf": [
+            {
+              "enum": [
+                "exclude",
+                "animate",
+                "animate_original",
+                "enhance",
+                "original"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Alternative"
+        },
+        "assumptions": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "category": {
+          "enum": [
+            "unclassified",
+            "spatial_3d",
+            "mechanism_2d",
+            "equation",
+            "quantitative_plot",
+            "network",
+            "observation",
+            "mixed",
+            "microscopy",
+            "scientific_imaging",
+            "apparatus",
+            "pipeline",
+            "structure_3d",
+            "spatial_field",
+            "heatmap",
+            "signal",
+            "table",
+            "geographic",
+            "image_comparison"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "content_hash": {
+          "anyOf": [
+            {
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Content Hash"
+        },
+        "fidelity": {
+          "enum": [
+            "source_preserving",
+            "data_derived",
+            "model_derived",
+            "illustrative"
+          ],
+          "title": "Fidelity",
+          "type": "string"
+        },
+        "figure_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Figure Id",
+          "type": "string"
+        },
+        "image_hash": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Image Hash",
+          "type": "string"
+        },
+        "missing_inputs": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Missing Inputs",
+          "type": "array"
+        },
+        "production": {
+          "items": {
+            "$ref": "#/$defs/FigureProductionBinding"
+          },
+          "title": "Production",
+          "type": "array"
+        },
+        "proposed_treatment": {
+          "enum": [
+            "exclude",
+            "animate",
+            "animate_original",
+            "enhance",
+            "original"
+          ],
+          "title": "Proposed Treatment",
+          "type": "string"
+        },
+        "readiness": {
+          "enum": [
+            "ready_for_review",
+            "excluded",
+            "missing_input",
+            "unavailable_capability",
+            "unsupported_request",
+            "treatment_mismatch"
+          ],
+          "title": "Readiness",
+          "type": "string"
+        },
+        "requested_treatment": {
+          "enum": [
+            "exclude",
+            "animate",
+            "animate_original",
+            "enhance",
+            "original"
+          ],
+          "title": "Requested Treatment",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/PageAnchor"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "viewer_goal": {
+          "minLength": 1,
+          "title": "Viewer Goal",
+          "type": "string"
+        }
+      },
+      "required": [
+        "figure_id",
+        "image_hash",
+        "source",
+        "requested_treatment",
+        "proposed_treatment",
+        "category",
+        "viewer_goal",
+        "readiness",
+        "fidelity",
+        "sources",
+        "production",
+        "missing_inputs",
+        "assumptions"
+      ],
+      "title": "FigureProposal",
+      "type": "object"
+    },
+    "FigureWorkflow": {
+      "additionalProperties": false,
+      "properties": {
+        "assessments": {
+          "items": {
+            "$ref": "#/$defs/FigureAssessment"
+          },
+          "title": "Assessments",
+          "type": "array"
+        },
+        "choices": {
+          "patternProperties": {
+            "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$": {
+              "enum": [
+                "exclude",
+                "animate",
+                "animate_original",
+                "enhance",
+                "original"
+              ],
+              "type": "string"
+            }
+          },
+          "title": "Choices",
+          "type": "object"
+        },
+        "proposals": {
+          "items": {
+            "$ref": "#/$defs/FigureProposal"
+          },
+          "title": "Proposals",
+          "type": "array"
+        },
+        "version": {
+          "const": "figure-workflow-v1",
+          "default": "figure-workflow-v1",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "choices"
+      ],
+      "title": "FigureWorkflow",
+      "type": "object"
+    },
+    "Finding": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_ids": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "text": {
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "evidence_ids"
+      ],
+      "title": "Finding",
+      "type": "object"
+    },
+    "GeneratedLabModule": {
+      "additionalProperties": false,
+      "properties": {
+        "attempts": {
+          "maximum": 4,
+          "minimum": 1,
+          "title": "Attempts",
+          "type": "integer"
+        },
+        "code": {
+          "maxLength": 131072,
+          "minLength": 1,
+          "title": "Code",
+          "type": "string"
+        },
+        "code_hash": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Code Hash",
+          "type": "string"
+        },
+        "controls": {
+          "patternProperties": {
+            "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$": {
+              "$ref": "#/$defs/LabControl"
+            }
+          },
+          "title": "Controls",
+          "type": "object"
+        },
+        "outputs": {
+          "items": {
+            "$ref": "#/$defs/LabOutput"
+          },
+          "maxItems": 16,
+          "minItems": 1,
+          "title": "Outputs",
+          "type": "array"
+        },
+        "qa_notes": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Qa Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "code",
+        "code_hash",
+        "controls",
+        "outputs",
+        "attempts"
+      ],
+      "title": "GeneratedLabModule",
+      "type": "object"
+    },
+    "GenerationAttempt": {
+      "additionalProperties": false,
+      "properties": {
+        "attempt": {
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Attempt",
+          "type": "integer"
+        },
+        "frames": {
+          "items": {
+            "$ref": "#/$defs/ArtifactRef"
+          },
+          "maxItems": 4,
+          "title": "Frames",
+          "type": "array"
+        },
+        "issues": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Issues",
+          "type": "array"
+        },
+        "outcome": {
+          "enum": [
+            "static_rejected",
+            "render_failed",
+            "qa_rejected",
+            "accepted"
+          ],
+          "title": "Outcome",
+          "type": "string"
+        },
+        "preview": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ArtifactRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "render_seconds": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Render Seconds",
+          "type": "number"
+        },
+        "seconds": {
+          "minimum": 0,
+          "title": "Seconds",
+          "type": "number"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ArtifactRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "attempt",
+        "outcome",
+        "seconds"
+      ],
+      "title": "GenerationAttempt",
+      "type": "object"
+    },
+    "GenerationRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "adapter": {
+          "anyOf": [
+            {
+              "enum": [
+                "manim_code",
+                "blender_code"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Adapter"
+        },
+        "attempts": {
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Attempts",
+          "type": "integer"
+        },
+        "coverage": {
+          "items": {
+            "$ref": "#/$defs/FigureCoverage"
+          },
+          "maxItems": 96,
+          "title": "Coverage",
+          "type": "array"
+        },
+        "history": {
+          "items": {
+            "$ref": "#/$defs/GenerationAttempt"
+          },
+          "maxItems": 5,
+          "title": "History",
+          "type": "array"
+        },
+        "inventory": {
+          "items": {
+            "$ref": "#/$defs/FigureInventoryItem"
+          },
+          "maxItems": 96,
+          "title": "Inventory",
+          "type": "array"
+        },
+        "inventory_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ArtifactRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "preview": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ArtifactRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "qa_notes": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Qa Notes",
+          "type": "array"
+        },
+        "reason": {
+          "default": "",
+          "maxLength": 1600,
+          "title": "Reason",
+          "type": "string"
+        },
+        "render_hash": {
+          "anyOf": [
+            {
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Render Hash"
+        },
+        "render_style": {
+          "default": "shaded",
+          "enum": [
+            "shaded",
+            "realistic"
+          ],
+          "title": "Render Style",
+          "type": "string"
+        },
+        "request_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 24,
+          "title": "Request Ids",
+          "type": "array"
+        },
+        "review_status": {
+          "anyOf": [
+            {
+              "enum": [
+                "passed",
+                "needs_review",
+                "unavailable"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Review Status"
+        },
+        "route": {
+          "enum": [
+            "generated",
+            "fallback",
+            "template"
+          ],
+          "title": "Route",
+          "type": "string"
+        },
+        "selected_attempt": {
+          "anyOf": [
+            {
+              "maximum": 5,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Selected Attempt"
+        }
+      },
+      "required": [
+        "route",
+        "attempts"
+      ],
+      "title": "GenerationRecord",
+      "type": "object"
+    },
+    "GeometryMeasurement": {
+      "additionalProperties": false,
+      "properties": {
+        "expected": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected"
+        },
+        "note": {
+          "default": "",
+          "maxLength": 400,
+          "title": "Note",
+          "type": "string"
+        },
+        "observed": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed"
+        },
+        "requirement_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Requirement Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "pass",
+            "fail",
+            "insufficient_evidence"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "requirement_id",
+        "status"
+      ],
+      "title": "GeometryMeasurement",
+      "type": "object"
+    },
+    "GeometryReport": {
+      "additionalProperties": false,
+      "description": "Deterministic measurements of the exported asset itself, bound to its hash.",
+      "properties": {
+        "asset_sha256": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Asset Sha256",
+          "type": "string"
+        },
+        "complete": {
+          "title": "Complete",
+          "type": "boolean"
+        },
+        "measurements": {
+          "items": {
+            "$ref": "#/$defs/GeometryMeasurement"
+          },
+          "maxItems": 16,
+          "title": "Measurements",
+          "type": "array"
+        },
+        "part_materials": {
+          "patternProperties": {
+            "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+              "type": "string"
+            }
+          },
+          "title": "Part Materials",
+          "type": "object"
+        },
+        "parts": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "title": "Parts",
+          "type": "array"
+        },
+        "passed": {
+          "title": "Passed",
+          "type": "boolean"
+        },
+        "size": {
+          "items": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Size",
+          "type": "array"
+        },
+        "triangles": {
+          "minimum": 0,
+          "title": "Triangles",
+          "type": "integer"
+        },
+        "unit": {
+          "enum": [
+            "nm",
+            "um",
+            "mm",
+            "m"
+          ],
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "asset_sha256",
+        "unit",
+        "parts",
+        "size",
+        "triangles",
+        "measurements",
+        "complete",
+        "passed"
+      ],
+      "title": "GeometryReport",
+      "type": "object"
+    },
+    "GeometryRequirement": {
+      "additionalProperties": false,
+      "description": "One measurable check on the built asset (plan Phase 7, adapted from 3DCodeFactory\nP11: measure live geometry, never trust names or comments in the source).",
+      "properties": {
+        "axis": {
+          "default": "z",
+          "enum": [
+            "x",
+            "y",
+            "z"
+          ],
+          "title": "Axis",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+            "type": "string"
+          },
+          "maxItems": 8,
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "part_present",
+            "dimension",
+            "opening",
+            "material"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "material": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material"
+        },
+        "measure": {
+          "anyOf": [
+            {
+              "enum": [
+                "length",
+                "outer_diameter",
+                "inner_diameter",
+                "wall_thickness"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Measure"
+        },
+        "part": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Part",
+          "type": "string"
+        },
+        "tolerance": {
+          "default": 0.15,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Tolerance",
+          "type": "number"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 1000000.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "part"
+      ],
+      "title": "GeometryRequirement",
+      "type": "object"
+    },
+    "Issue": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Code",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "field_path": {
+          "default": "",
+          "title": "Field Path",
+          "type": "string"
+        },
+        "message": {
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "info",
+            "warning",
+            "error",
+            "critical"
+          ],
+          "title": "Severity",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "severity",
+        "message"
+      ],
+      "title": "Issue",
+      "type": "object"
+    },
+    "JobEnvelope": {
+      "additionalProperties": false,
+      "properties": {
+        "adapter": {
+          "enum": [
+            "matplotlib",
+            "manim",
+            "manim_code",
+            "threejs",
+            "blender",
+            "blender_code",
+            "blender_asset",
+            "compositor"
+          ],
+          "title": "Adapter",
+          "type": "string"
+        },
+        "adapter_version": {
+          "minLength": 1,
+          "title": "Adapter Version",
+          "type": "string"
+        },
+        "alpha": {
+          "title": "Alpha",
+          "type": "boolean"
+        },
+        "attempt_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Attempt Id",
+          "type": "string"
+        },
+        "inputs": {
+          "items": {
+            "$ref": "#/$defs/ArtifactRef"
+          },
+          "title": "Inputs",
+          "type": "array"
+        },
+        "job_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Job Id",
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Params",
+          "type": "object"
+        },
+        "project_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "quality": {
+          "enum": [
+            "still",
+            "storyboard",
+            "preview",
+            "final"
+          ],
+          "title": "Quality",
+          "type": "string"
+        },
+        "resolution": {
+          "items": {
+            "maximum": 8192,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "title": "Resolution",
+          "type": "array"
+        },
+        "results_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ArtifactRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "revision": {
+          "minimum": 1,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "seed": {
+          "maximum": 4294967295,
+          "minimum": 0,
+          "title": "Seed",
+          "type": "integer"
+        },
+        "template": {
+          "pattern": "^[a-z][a-z0-9_]*@[1-9][0-9]*$",
+          "title": "Template",
+          "type": "string"
+        },
+        "timing": {
+          "$ref": "#/$defs/Timing"
+        }
+      },
+      "required": [
+        "adapter",
+        "adapter_version",
+        "template",
+        "params",
+        "inputs",
+        "timing",
+        "quality",
+        "resolution",
+        "alpha",
+        "seed",
+        "job_id",
+        "attempt_id",
+        "project_id",
+        "revision"
+      ],
+      "title": "JobEnvelope",
+      "type": "object"
+    },
+    "JsonValue": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "items": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "type": "array"
+        },
+        {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "LabChapterSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "chart": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Chart"
+        },
+        "content_hash": {
+          "anyOf": [
+            {
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Content Hash"
+        },
+        "evidence_label": {
+          "enum": [
+            "recorded_data",
+            "model_output",
+            "illustration",
+            "ai_illustration"
+          ],
+          "title": "Evidence Label",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "preset": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Preset",
+          "type": "object"
+        },
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "takeaway": {
+          "minLength": 1,
+          "title": "Takeaway",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "unresolved": {
+          "items": {
+            "$ref": "#/$defs/Issue"
+          },
+          "title": "Unresolved",
+          "type": "array"
+        },
+        "viewer_goal": {
+          "minLength": 1,
+          "title": "Viewer Goal",
+          "type": "string"
+        },
+        "visible_controls": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+            "type": "string"
+          },
+          "title": "Visible Controls",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "viewer_goal",
+        "preset",
+        "visible_controls",
+        "chart",
+        "takeaway",
+        "evidence_label",
+        "sources"
+      ],
+      "title": "LabChapterSpec",
+      "type": "object"
+    },
+    "LabControl": {
+      "additionalProperties": false,
+      "properties": {
+        "options": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 32,
+          "title": "Options",
+          "type": "array"
+        },
+        "step": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Step"
+        },
+        "widget": {
+          "enum": [
+            "slider",
+            "number",
+            "stepper",
+            "toggle",
+            "select",
+            "drag_point"
+          ],
+          "title": "Widget",
+          "type": "string"
+        }
+      },
+      "required": [
+        "widget"
+      ],
+      "title": "LabControl",
+      "type": "object"
+    },
+    "LabOutput": {
+      "additionalProperties": false,
+      "properties": {
+        "equation_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Equation Id",
+          "type": "string"
+        },
+        "expression": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Expression",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "unit": {
+          "minLength": 1,
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "unit",
+        "expression",
+        "equation_id"
+      ],
+      "title": "LabOutput",
+      "type": "object"
+    },
+    "LabSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "assumptions": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "chapters": {
+          "items": {
+            "$ref": "#/$defs/LabChapterSpec"
+          },
+          "title": "Chapters",
+          "type": "array"
+        },
+        "charts": {
+          "items": {
+            "$ref": "#/$defs/ChartSpec"
+          },
+          "title": "Charts",
+          "type": "array"
+        },
+        "constants": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Constants",
+          "type": "object"
+        },
+        "content_hash": {
+          "anyOf": [
+            {
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Content Hash"
+        },
+        "evidence_label": {
+          "enum": [
+            "recorded_data",
+            "model_output",
+            "illustration",
+            "ai_illustration"
+          ],
+          "title": "Evidence Label",
+          "type": "string"
+        },
+        "generation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GenerationRecord"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "mode": {
+          "enum": [
+            "data_explorer",
+            "reviewed_simulation",
+            "declarative_simulation",
+            "precomputed_sweep",
+            "generated_module"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "model_version": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Model Version"
+        },
+        "module": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GeneratedLabModule"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "params": {
+          "items": {
+            "$ref": "#/$defs/Parameter"
+          },
+          "title": "Params",
+          "type": "array"
+        },
+        "reference_cases": {
+          "items": {
+            "$ref": "#/$defs/ReferenceCase"
+          },
+          "title": "Reference Cases",
+          "type": "array"
+        },
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "seed": {
+          "maximum": 4294967295,
+          "minimum": 0,
+          "title": "Seed",
+          "type": "integer"
+        },
+        "template": {
+          "pattern": "^[a-z][a-z0-9_]*@[1-9][0-9]*$",
+          "title": "Template",
+          "type": "string"
+        }
+      },
+      "required": [
+        "mode",
+        "template",
+        "model_version",
+        "evidence_label",
+        "params",
+        "seed",
+        "chapters",
+        "charts",
+        "assumptions",
+        "reference_cases"
+      ],
+      "title": "LabSpec",
+      "type": "object"
+    },
+    "License": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_hash": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Artifact Hash",
+          "type": "string"
+        },
+        "attribution": {
+          "minLength": 1,
+          "title": "Attribution",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "artifact_hash",
+        "name",
+        "attribution"
+      ],
+      "title": "License",
+      "type": "object"
+    },
+    "Narration": {
+      "additionalProperties": false,
+      "properties": {
+        "end": {
+          "exclusiveMinimum": 0,
+          "title": "End",
+          "type": "number"
+        },
+        "source": {
+          "enum": [
+            "voiceover",
+            "script",
+            "silent"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "number"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "start",
+        "end",
+        "text"
+      ],
+      "title": "Narration",
+      "type": "object"
+    },
+    "Overlay": {
+      "additionalProperties": false,
+      "properties": {
+        "at": {
+          "minimum": 0,
+          "title": "At",
+          "type": "number"
+        },
+        "items": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Items",
+          "type": "array"
+        },
+        "kind": {
+          "enum": [
+            "text",
+            "flow_chain",
+            "caption",
+            "citation"
+          ],
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "items",
+        "at"
+      ],
+      "title": "Overlay",
+      "type": "object"
+    },
+    "PageAnchor": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_hash": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Artifact Hash",
+          "type": "string"
+        },
+        "kind": {
+          "const": "page",
+          "default": "page",
+          "title": "Kind",
+          "type": "string"
+        },
+        "page": {
+          "minimum": 1,
+          "title": "Page",
+          "type": "integer"
+        },
+        "quote": {
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        }
+      },
+      "required": [
+        "artifact_hash",
+        "page",
+        "quote"
+      ],
+      "title": "PageAnchor",
+      "type": "object"
+    },
+    "PageSection": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ArtifactRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "evidence_ids": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "kind": {
+          "enum": [
+            "abstract",
+            "text",
+            "video",
+            "lab",
+            "figure"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "text": {
+          "default": "",
+          "title": "Text",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "title"
+      ],
+      "title": "PageSection",
+      "type": "object"
+    },
+    "PageSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "authors": {
+          "items": {
+            "$ref": "#/$defs/Author"
+          },
+          "minItems": 1,
+          "title": "Authors",
+          "type": "array"
+        },
+        "citations": {
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "title": "Citations",
+          "type": "array"
+        },
+        "content_hash": {
+          "anyOf": [
+            {
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Content Hash"
+        },
+        "licenses": {
+          "items": {
+            "$ref": "#/$defs/License"
+          },
+          "title": "Licenses",
+          "type": "array"
+        },
+        "public_files": {
+          "items": {
+            "$ref": "#/$defs/PublicFile"
+          },
+          "title": "Public Files",
+          "type": "array"
+        },
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "sections": {
+          "items": {
+            "$ref": "#/$defs/PageSection"
+          },
+          "title": "Sections",
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "synthetic_fixture",
+            "preprint",
+            "peer_reviewed",
+            "unreviewed"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "authors",
+        "status",
+        "sections",
+        "citations",
+        "licenses",
+        "public_files"
+      ],
+      "title": "PageSpec",
+      "type": "object"
+    },
+    "Parameter": {
+      "additionalProperties": false,
+      "properties": {
+        "assumed": {
+          "default": false,
+          "title": "Assumed",
+          "type": "boolean"
+        },
+        "default": {
+          "title": "Default",
+          "type": "number"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "max": {
+          "title": "Max",
+          "type": "number"
+        },
+        "min": {
+          "title": "Min",
+          "type": "number"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source"
+        },
+        "unit": {
+          "minLength": 1,
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "unit",
+        "min",
+        "max",
+        "default",
+        "source"
+      ],
+      "title": "Parameter",
+      "type": "object"
+    },
+    "ProjectSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "brief": {
+          "$ref": "#/$defs/ResearchBrief"
+        },
+        "content_hash": {
+          "anyOf": [
+            {
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Content Hash"
+        },
+        "evidence": {
+          "$ref": "#/$defs/EvidencePack"
+        },
+        "lab": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LabSpec"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "page": {
+          "$ref": "#/$defs/PageSpec"
+        },
+        "parent_hash": {
+          "anyOf": [
+            {
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Hash"
+        },
+        "project_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "revision": {
+          "minimum": 1,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "storyboard": {
+          "$ref": "#/$defs/StoryboardSpec"
+        }
+      },
+      "required": [
+        "project_id",
+        "revision",
+        "brief",
+        "evidence",
+        "storyboard",
+        "lab",
+        "page"
+      ],
+      "title": "ProjectSpec",
+      "type": "object"
+    },
+    "PublicFile": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Name",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "visibility": {
+          "const": "public",
+          "default": "public",
+          "title": "Visibility",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "sha256"
+      ],
+      "title": "PublicFile",
+      "type": "object"
+    },
+    "ReferenceCase": {
+      "additionalProperties": false,
+      "properties": {
+        "expected": {
+          "title": "Expected",
+          "type": "number"
+        },
+        "metric": {
+          "minLength": 1,
+          "title": "Metric",
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Params",
+          "type": "object"
+        },
+        "source": {
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "tolerance": {
+          "minimum": 0,
+          "title": "Tolerance",
+          "type": "number"
+        }
+      },
+      "required": [
+        "params",
+        "metric",
+        "expected",
+        "tolerance",
+        "source"
+      ],
+      "title": "ReferenceCase",
+      "type": "object"
+    },
+    "RenderSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "adapter": {
+          "enum": [
+            "matplotlib",
+            "manim",
+            "manim_code",
+            "threejs",
+            "blender",
+            "blender_code",
+            "blender_asset",
+            "compositor"
+          ],
+          "title": "Adapter",
+          "type": "string"
+        },
+        "adapter_version": {
+          "minLength": 1,
+          "title": "Adapter Version",
+          "type": "string"
+        },
+        "alpha": {
+          "title": "Alpha",
+          "type": "boolean"
+        },
+        "inputs": {
+          "items": {
+            "$ref": "#/$defs/ArtifactRef"
+          },
+          "title": "Inputs",
+          "type": "array"
+        },
+        "params": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Params",
+          "type": "object"
+        },
+        "quality": {
+          "enum": [
+            "still",
+            "storyboard",
+            "preview",
+            "final"
+          ],
+          "title": "Quality",
+          "type": "string"
+        },
+        "resolution": {
+          "items": {
+            "maximum": 8192,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "title": "Resolution",
+          "type": "array"
+        },
+        "results_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ArtifactRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "seed": {
+          "maximum": 4294967295,
+          "minimum": 0,
+          "title": "Seed",
+          "type": "integer"
+        },
+        "template": {
+          "pattern": "^[a-z][a-z0-9_]*@[1-9][0-9]*$",
+          "title": "Template",
+          "type": "string"
+        },
+        "timing": {
+          "$ref": "#/$defs/Timing"
+        }
+      },
+      "required": [
+        "adapter",
+        "adapter_version",
+        "template",
+        "params",
+        "inputs",
+        "timing",
+        "quality",
+        "resolution",
+        "alpha",
+        "seed"
+      ],
+      "title": "RenderSpec",
+      "type": "object"
+    },
+    "ResearchBrief": {
+      "additionalProperties": false,
+      "properties": {
+        "content_hash": {
+          "anyOf": [
+            {
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Content Hash"
+        },
+        "findings": {
+          "items": {
+            "$ref": "#/$defs/Finding"
+          },
+          "title": "Findings",
+          "type": "array"
+        },
+        "limitations": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "method": {
+          "minLength": 1,
+          "title": "Method",
+          "type": "string"
+        },
+        "problem": {
+          "minLength": 1,
+          "title": "Problem",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "unresolved_questions": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Unresolved Questions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "problem",
+        "method",
+        "findings",
+        "limitations"
+      ],
+      "title": "ResearchBrief",
+      "type": "object"
+    },
+    "RowFilter": {
+      "additionalProperties": false,
+      "description": "Keep only rows whose `column` holds one of `values` (exact text match).",
+      "properties": {
+        "column": {
+          "minLength": 1,
+          "title": "Column",
+          "type": "string"
+        },
+        "values": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 50,
+          "minItems": 1,
+          "title": "Values",
+          "type": "array"
+        }
+      },
+      "required": [
+        "column",
+        "values"
+      ],
+      "title": "RowFilter",
+      "type": "object"
+    },
+    "SceneDirection": {
+      "additionalProperties": false,
+      "description": "Content-based production intent for a custom shot, independent of templates.",
+      "properties": {
+        "camera": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Camera",
+          "type": "string"
+        },
+        "motion": {
+          "maxLength": 1200,
+          "minLength": 1,
+          "title": "Motion",
+          "type": "string"
+        },
+        "objects": {
+          "items": {
+            "maxLength": 200,
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Objects",
+          "type": "array"
+        },
+        "renderer": {
+          "enum": [
+            "manim",
+            "blender_workbench",
+            "blender_cycles"
+          ],
+          "title": "Renderer",
+          "type": "string"
+        },
+        "renderer_reason": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Renderer Reason",
+          "type": "string"
+        },
+        "three_d_fit": {
+          "maximum": 3,
+          "minimum": 0,
+          "title": "Three D Fit",
+          "type": "integer"
+        },
+        "visual_intent": {
+          "maxLength": 1200,
+          "minLength": 1,
+          "title": "Visual Intent",
+          "type": "string"
+        }
+      },
+      "required": [
+        "renderer",
+        "renderer_reason",
+        "three_d_fit",
+        "visual_intent",
+        "objects",
+        "motion",
+        "camera"
+      ],
+      "title": "SceneDirection",
+      "type": "object"
+    },
+    "SceneSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "alternative_choice": {
+          "anyOf": [
+            {
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Alternative Choice"
+        },
+        "content_hash": {
+          "anyOf": [
+            {
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Content Hash"
+        },
+        "direction": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SceneDirection"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "evidence_label": {
+          "enum": [
+            "recorded_data",
+            "model_output",
+            "illustration",
+            "ai_illustration"
+          ],
+          "title": "Evidence Label",
+          "type": "string"
+        },
+        "generation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GenerationRecord"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "narration": {
+          "$ref": "#/$defs/Narration"
+        },
+        "overlays": {
+          "items": {
+            "$ref": "#/$defs/Overlay"
+          },
+          "title": "Overlays",
+          "type": "array"
+        },
+        "presentation": {
+          "anyOf": [
+            {
+              "enum": [
+                "text",
+                "manim",
+                "blender_shaded",
+                "blender_realistic"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Presentation"
+        },
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "unresolved": {
+          "items": {
+            "$ref": "#/$defs/Issue"
+          },
+          "title": "Unresolved",
+          "type": "array"
+        },
+        "versions": {
+          "additionalProperties": {
+            "$ref": "#/$defs/ArtifactRef"
+          },
+          "maxProperties": 4,
+          "propertyNames": {
+            "enum": [
+              "text",
+              "manim",
+              "blender_shaded",
+              "blender_realistic"
+            ]
+          },
+          "title": "Versions",
+          "type": "object"
+        },
+        "visual": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Visual"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "evidence_label",
+        "narration",
+        "sources",
+        "visual"
+      ],
+      "title": "SceneSpec",
+      "type": "object"
+    },
+    "SourceRef": {
+      "additionalProperties": false,
+      "properties": {
+        "anchor": {
+          "discriminator": {
+            "mapping": {
+              "dataset": "#/$defs/DatasetAnchor",
+              "page": "#/$defs/PageAnchor"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/PageAnchor"
+            },
+            {
+              "$ref": "#/$defs/DatasetAnchor"
+            }
+          ],
+          "title": "Anchor"
+        },
+        "evidence_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Evidence Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "anchor"
+      ],
+      "title": "SourceRef",
+      "type": "object"
+    },
+    "StoryboardSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "assets": {
+          "items": {
+            "$ref": "#/$defs/AssetRecord"
+          },
+          "maxItems": 8,
+          "title": "Assets",
+          "type": "array"
+        },
+        "content_hash": {
+          "anyOf": [
+            {
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Content Hash"
+        },
+        "figure_workflow": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FigureWorkflow"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "production_style": {
+          "anyOf": [
+            {
+              "enum": [
+                "basic",
+                "detailed"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Production Style"
+        },
+        "scenes": {
+          "items": {
+            "$ref": "#/$defs/SceneSpec"
+          },
+          "minItems": 1,
+          "title": "Scenes",
+          "type": "array"
+        },
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "style_guide": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StyleGuide"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "scenes"
+      ],
+      "title": "StoryboardSpec",
+      "type": "object"
+    },
+    "StyleGuide": {
+      "additionalProperties": false,
+      "properties": {
+        "background": {
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "title": "Background",
+          "type": "string"
+        },
+        "direction": {
+          "maxLength": 1600,
+          "minLength": 1,
+          "title": "Direction",
+          "type": "string"
+        },
+        "font": {
+          "enum": [
+            "DejaVu Sans",
+            "DejaVu Serif",
+            "DejaVu Sans Mono"
+          ],
+          "title": "Font",
+          "type": "string"
+        },
+        "foreground": {
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "title": "Foreground",
+          "type": "string"
+        },
+        "palette": {
+          "items": {
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "type": "string"
+          },
+          "maxItems": 6,
+          "minItems": 2,
+          "title": "Palette",
+          "type": "array"
+        }
+      },
+      "required": [
+        "background",
+        "foreground",
+        "palette",
+        "font",
+        "direction"
+      ],
+      "title": "StyleGuide",
+      "type": "object"
+    },
+    "Timing": {
+      "additionalProperties": false,
+      "properties": {
+        "fps": {
+          "maximum": 120,
+          "minimum": 1,
+          "title": "Fps",
+          "type": "integer"
+        },
+        "frames": {
+          "minimum": 1,
+          "title": "Frames",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "fps",
+        "frames"
+      ],
+      "title": "Timing",
+      "type": "object"
+    },
+    "Visual": {
+      "additionalProperties": false,
+      "properties": {
+        "adapter": {
+          "enum": [
+            "matplotlib",
+            "manim",
+            "manim_code",
+            "threejs",
+            "blender",
+            "blender_code",
+            "blender_asset",
+            "compositor"
+          ],
+          "title": "Adapter",
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Params",
+          "type": "object"
+        },
+        "results_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ArtifactRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "template": {
+          "pattern": "^[a-z][a-z0-9_]*@[1-9][0-9]*$",
+          "title": "Template",
+          "type": "string"
+        }
+      },
+      "required": [
+        "adapter",
+        "template"
+      ],
+      "title": "Visual",
+      "type": "object"
+    }
+  },
+  "$id": "https://menumotion.local/schemas/1.0.0/catalog.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "$ref": "#/$defs/CodeScene"
+    },
+    {
+      "$ref": "#/$defs/StyleGuide"
+    },
+    {
+      "$ref": "#/$defs/ResearchBrief"
+    },
+    {
+      "$ref": "#/$defs/EvidencePack"
+    },
+    {
+      "$ref": "#/$defs/SceneSpec"
+    },
+    {
+      "$ref": "#/$defs/StoryboardSpec"
+    },
+    {
+      "$ref": "#/$defs/LabSpec"
+    },
+    {
+      "$ref": "#/$defs/LabChapterSpec"
+    },
+    {
+      "$ref": "#/$defs/PageSpec"
+    },
+    {
+      "$ref": "#/$defs/ProjectSpec"
+    },
+    {
+      "$ref": "#/$defs/JobEnvelope"
+    },
+    {
+      "$ref": "#/$defs/RenderSpec"
+    },
+    {
+      "$ref": "#/$defs/Issue"
+    },
+    {
+      "$ref": "#/$defs/Estimate"
+    },
+    {
+      "$ref": "#/$defs/Check"
+    }
+  ],
+  "title": "SpecCatalog"
+}

@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: system-ui, sans-serif;
+
+  --color-canvas: #f5f7fa;
+  --color-canvas-lab: #f4f7f6;
+  --color-panel: #ffffff;
+  --color-panel-muted: #f1f7fa;
+  --color-canvas-subtle: #e8eef3;
+  --color-canvas-subtle-hover: #d9e0e8;
+
+  --color-ink: #172739;
+  --color-ink-muted: #46566a;
+  --color-ink-lab: #203038;
+  --color-ink-page: #19252b;
+  --color-ink-eyebrow: #426179;
+
+  --color-border: #d9e0e8;
+  --color-border-subtle: #d7dce5;
+  --color-border-strong: #8293a5;
+  --color-border-lab: #63787b;
+  --color-border-chart: #c5d2d0;
+
+  --color-primary: #165f82;
+  --color-primary-hover: #104963;
+  --color-primary-light: #f1f7fa;
+  --color-primary-lab: #163c40;
+  --color-primary-lab-accent: #07584d;
+  --color-primary-lab-active: #d3ebe5;
+  --color-primary-page: #075ea8;
+
+  --color-focus: #bb6700;
+  --color-focus-lab: #005fcc;
+  --color-focus-page: #075ea8;
+
+  --color-warning-border: #8a5100;
+  --color-warning-bg: #fff4d6;
+  --color-warning-ink: #493000;
+  --color-warning-lab-border: #7c5306;
+  --color-warning-lab-bg: #fff1cd;
+
+  --color-danger: #8b321c;
+  --color-danger-border: #9f391d;
+  --color-danger-bg: #fff6ed;
+  --color-danger-ink: #63301d;
+  --color-conflict: #bb6700;
+
+  --color-series-0: #096d65;
+  --color-series-1: #b24b16;
+  --color-series-2: #6941a5;
+  --color-series-3: #235ca0;
+
+  --color-label-recorded-bg: #e8eef3;
+  --color-label-recorded-border: #8293a5;
+  --color-label-recorded-ink: #172739;
+
+  --color-label-model-bg: #fff1cd;
+  --color-label-model-border: #7c5306;
+  --color-label-model-ink: #493000;
+
+  --color-label-illustration-bg: #e8eef3;
+  --color-label-illustration-border: #8293a5;
+  --color-label-illustration-ink: #172739;
+
+  --color-label-ai-bg: #e8eef3;
+  --color-label-ai-border: #8293a5;
+  --color-label-ai-ink: #172739;
+}

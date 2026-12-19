@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "adapter": "threejs",
+  "adapter_version": "capture-kit@1.0.0",
+  "template": "lab_replay@1",
+  "params": {},
+  "inputs": [
+    {
+      "name": "speed",
+      "sha256": "sha256:9984e6811ed2b1c8e616ef72afd56d8a28e9bbe580a1450d0fb1c010fc4fcc72",
+      "visibility": "private"
+    }
+  ],
+  "timing": {
+    "fps": 30,
+    "frames": 600
+  },
+  "quality": "preview",
+  "resolution": [640, 360],
+  "alpha": false,
+  "seed": 42,
+  "results_ref": null,
+  "job_id": "render-s01",
+  "attempt_id": "attempt-1",
+  "project_id": "janus-contract-fixture",
+  "revision": 1
+}

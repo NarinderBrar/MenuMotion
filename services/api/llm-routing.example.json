@@ -1,0 +1,160 @@
+{
+  "providers": {
+    "codex": {
+      "adapter": "codex"
+    }
+  },
+  "gateway": {
+    "version": "codex-routing-v3",
+    "allow_network": true,
+    "routes": {
+      "data_triage": {
+        "primary": {
+          "provider": "codex",
+          "model": "gpt-6.1-sol",
+          "effort": "low",
+          "rates": {
+            "input": 0,
+            "output": 0,
+            "cache_read": 0,
+            "cache_creation": 0
+          }
+        },
+        "max_attempts": 2,
+        "timeout_seconds": 120,
+        "max_input_tokens": 120000,
+        "max_output_tokens": 8000,
+        "request_cap_microusd": 0
+      },
+      "evidence_pack": {
+        "primary": {
+          "provider": "codex",
+          "model": "gpt-6.1-sol",
+          "effort": "low",
+          "rates": {
+            "input": 0,
+            "output": 0,
+            "cache_read": 0,
+            "cache_creation": 0
+          }
+        },
+        "max_attempts": 2,
+        "timeout_seconds": 120,
+        "max_input_tokens": 120000,
+        "max_output_tokens": 16000,
+        "request_cap_microusd": 0
+      },
+      "key_claims": {
+        "primary": {
+          "provider": "codex",
+          "model": "gpt-6.1-sol",
+          "effort": "low",
+          "rates": {
+            "input": 0,
+            "output": 0,
+            "cache_read": 0,
+            "cache_creation": 0
+          }
+        },
+        "max_attempts": 2,
+        "timeout_seconds": 120,
+        "max_input_tokens": 120000,
+        "max_output_tokens": 8000,
+        "request_cap_microusd": 0
+      },
+      "combined_plan": {
+        "primary": {
+          "provider": "codex",
+          "model": "gpt-6.1-sol",
+          "effort": "low",
+          "rates": {
+            "input": 0,
+            "output": 0,
+            "cache_read": 0,
+            "cache_creation": 0
+          }
+        },
+        "max_attempts": 2,
+        "timeout_seconds": 600,
+        "attempt_timeout_seconds": 300,
+        "max_input_tokens": 120000,
+        "max_output_tokens": 16000,
+        "request_cap_microusd": 0
+      },
+      "lab_spec": {
+        "primary": {
+          "provider": "codex",
+          "model": "gpt-6.1-sol",
+          "effort": "low",
+          "rates": {
+            "input": 0,
+            "output": 0,
+            "cache_read": 0,
+            "cache_creation": 0
+          }
+        },
+        "max_attempts": 2,
+        "timeout_seconds": 120,
+        "max_input_tokens": 120000,
+        "max_output_tokens": 12000,
+        "request_cap_microusd": 0
+      },
+      "page_spec": {
+        "primary": {
+          "provider": "codex",
+          "model": "gpt-6.1-sol",
+          "effort": "low",
+          "rates": {
+            "input": 0,
+            "output": 0,
+            "cache_read": 0,
+            "cache_creation": 0
+          }
+        },
+        "max_attempts": 2,
+        "timeout_seconds": 120,
+        "max_input_tokens": 120000,
+        "max_output_tokens": 8000,
+        "request_cap_microusd": 0
+      },
+      "scoped_revision": {
+        "primary": {
+          "provider": "codex",
+          "model": "gpt-6.1-sol",
+          "effort": "low",
+          "rates": {
+            "input": 0,
+            "output": 0,
+            "cache_read": 0,
+            "cache_creation": 0
+          }
+        },
+        "max_attempts": 2,
+        "timeout_seconds": 120,
+        "max_input_tokens": 120000,
+        "max_output_tokens": 8000,
+        "request_cap_microusd": 0
+      },
+      "figure_analysis": {
+        "primary": {
+          "provider": "codex",
+          "model": "gpt-6.1-sol",
+          "effort": "low",
+          "rates": {
+            "input": 0,
+            "output": 0,
+            "cache_read": 0,
+            "cache_creation": 0
+          }
+        },
+        "max_attempts": 2,
+        "timeout_seconds": 180,
+        "max_input_tokens": 120000,
+        "max_output_tokens": 4096,
+        "request_cap_microusd": 0,
+        "attempt_timeout_seconds": 90
+      }
+    },
+    "detailed_visuals": true
+  }
+}

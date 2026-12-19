@@ -1,0 +1,26 @@
+/* Shared dark palette for the Projects and Check Inputs screens. */
+.studio-screen {
+  min-height: 100vh;
+  color-scheme: dark;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  --color-canvas: #080d1a;
+  --color-panel: #111726;
+  --color-panel-muted: #0e1420;
+  --color-canvas-subtle: #0e1420;
+  --color-canvas-subtle-hover: #162032;
+  --color-ink: #f8fafc;
+  --color-ink-muted: #94a3b8;
+  --color-ink-eyebrow: #94a3b8;
+  --color-border: #1e293b;
+  --color-border-subtle: #1e293b;
+  --color-border-strong: #334155;
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-primary-light: rgb(37 99 235 / 15%);
+  --color-focus: #38bdf8;
+  --color-danger: #fca5a5;
+  --color-danger-border: rgb(248 113 113 / 45%);
+  --color-danger-bg: rgb(127 29 29 / 22%);
+  --color-danger-ink: #fecaca;
+}

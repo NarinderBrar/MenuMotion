@@ -1,0 +1,169 @@
+{
+ "pdb_id": "3OCR",
+ "source_sha256": "e4956a1ee37ae0095deb7f9a84ac0df532a9bdc147090d33c8c2e73fee394eb9",
+ "model": 1,
+ "rows": 497,
+ "chains": [
+  "A",
+  "B"
+ ],
+ "helices": [
+  {
+   "id": "HELX_P1",
+   "chain": "A",
+   "start": 19,
+   "end": 25
+  },
+  {
+   "id": "HELX_P2",
+   "chain": "A",
+   "start": 26,
+   "end": 46
+  },
+  {
+   "id": "HELX_P3",
+   "chain": "A",
+   "start": 75,
+   "end": 79
+  },
+  {
+   "id": "HELX_P4",
+   "chain": "A",
+   "start": 80,
+   "end": 84
+  },
+  {
+   "id": "HELX_P5",
+   "chain": "A",
+   "start": 107,
+   "end": 117
+  },
+  {
+   "id": "HELX_P6",
+   "chain": "A",
+   "start": 128,
+   "end": 136
+  },
+  {
+   "id": "HELX_P7",
+   "chain": "A",
+   "start": 145,
+   "end": 150
+  },
+  {
+   "id": "HELX_P8",
+   "chain": "A",
+   "start": 166,
+   "end": 178
+  },
+  {
+   "id": "HELX_P9",
+   "chain": "A",
+   "start": 196,
+   "end": 218
+  },
+  {
+   "id": "HELX_P10",
+   "chain": "A",
+   "start": 219,
+   "end": 225
+  },
+  {
+   "id": "HELX_P11",
+   "chain": "A",
+   "start": 229,
+   "end": 242
+  },
+  {
+   "id": "HELX_P12",
+   "chain": "A",
+   "start": 248,
+   "end": 264
+  },
+  {
+   "id": "HELX_P13",
+   "chain": "A",
+   "start": 265,
+   "end": 266
+  },
+  {
+   "id": "HELX_P14",
+   "chain": "A",
+   "start": 267,
+   "end": 271
+  },
+  {
+   "id": "HELX_P15",
+   "chain": "B",
+   "start": 20,
+   "end": 25
+  },
+  {
+   "id": "HELX_P16",
+   "chain": "B",
+   "start": 26,
+   "end": 46
+  },
+  {
+   "id": "HELX_P17",
+   "chain": "B",
+   "start": 75,
+   "end": 79
+  },
+  {
+   "id": "HELX_P18",
+   "chain": "B",
+   "start": 103,
+   "end": 117
+  },
+  {
+   "id": "HELX_P19",
+   "chain": "B",
+   "start": 128,
+   "end": 136
+  },
+  {
+   "id": "HELX_P20",
+   "chain": "B",
+   "start": 145,
+   "end": 150
+  },
+  {
+   "id": "HELX_P21",
+   "chain": "B",
+   "start": 168,
+   "end": 178
+  },
+  {
+   "id": "HELX_P22",
+   "chain": "B",
+   "start": 196,
+   "end": 218
+  },
+  {
+   "id": "HELX_P23",
+   "chain": "B",
+   "start": 221,
+   "end": 225
+  },
+  {
+   "id": "HELX_P24",
+   "chain": "B",
+   "start": 229,
+   "end": 237
+  },
+  {
+   "id": "HELX_P25",
+   "chain": "B",
+   "start": 248,
+   "end": 263
+  },
+  {
+   "id": "HELX_P26",
+   "chain": "B",
+   "start": 267,
+   "end": 271
+  }
+ ],
+ "csv_sha256": "11279bfc05ab2bc5864b398e7257f8275075282b18fe3cc9a4906231420e477e"
+}

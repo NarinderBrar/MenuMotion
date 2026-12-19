@@ -1,0 +1,54 @@
+{
+  "schema": "phase-d-pipeline/reviewed-assessment-v1",
+  "assessor": "Claude Opus 5.5 (agent); pending human review",
+  "assessed_at": "2026-11-18",
+  "paper_id": "paper-005",
+  "outcome": "covered_by_existing",
+  "claims": [
+    "Reinforcement learning agents improve policies from rewards; value iteration solves a tabulated maze."
+  ],
+  "candidate_visuals": [
+    "Agent-environment loop (Fig. 1)",
+    "Maze reward table and value function (Tables 2-3)",
+    "Actor-critic and model-based diagrams (Figs. 3-4)"
+  ],
+  "evidence": [
+    {
+      "kind": "text",
+      "path": "text/AI/2405_10369__Reinforcement_learning.txt",
+      "sha256": "6140429059a6d1d5fdff0f6d0e74b49140799ebceff7ba959044c3425dd2bd58",
+      "locator": "line 102",
+      "description": "Fig. 1 agent-environment loop"
+    },
+    {
+      "kind": "text",
+      "path": "text/AI/2405_10369__Reinforcement_learning.txt",
+      "sha256": "6140429059a6d1d5fdff0f6d0e74b49140799ebceff7ba959044c3425dd2bd58",
+      "locator": "lines 176-180",
+      "description": "Table 2 tabulated maze rewards R[s, a]"
+    }
+  ],
+  "supported_needs": [
+    {
+      "template": "pipeline_trace@1",
+      "use": "agent-environment loop, labelled illustrative"
+    },
+    {
+      "template": "heatmap_reveal@1",
+      "use": "tabulated maze rewards as categorical cells"
+    },
+    {
+      "template": "stage_sequence@1",
+      "use": "RL method families"
+    }
+  ],
+  "gaps": [],
+  "missing_inputs": [],
+  "assumptions": [
+    "Value iteration uses max over actions, which ode_trace (polynomial rules) cannot express; values must come from the paper's tables."
+  ],
+  "fallback": "Original figures and tables.",
+  "unsupported": [
+    "Computing value iteration inside a template"
+  ]
+}

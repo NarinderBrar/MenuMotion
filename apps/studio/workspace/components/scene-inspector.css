@@ -1,0 +1,523 @@
+/* Scene inspector (storyboard bottom area). Theme tokens from app/studio-theme.css;
+   status colours match the figure-treatment badges (good / warn / bad / muted). */
+
+.scene-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  list-style: none;
+}
+.scene-summary::-webkit-details-marker {
+  display: none;
+}
+.scene-summary-title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  min-width: 0;
+  font-size: 1rem;
+  font-weight: 650;
+  color: var(--color-ink);
+}
+.scene-summary-title::before {
+  content: "›";
+  color: var(--color-ink-muted);
+  transition: transform 0.15s ease;
+  display: inline-block;
+}
+details[open] > .scene-summary .scene-summary-title::before {
+  transform: rotate(90deg);
+}
+.scene-summary-index {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+}
+.scene-summary-chips {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+/* Chips: one small pill style for every status in this area. */
+.scene-chip,
+.scene-check-chips li,
+.scene-count {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.08rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border-strong);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  color: var(--color-ink-muted);
+}
+.scene-chip.good,
+.scene-check-chips li.good {
+  border-color: rgba(52, 211, 153, 0.45);
+  color: #6ee7b7;
+}
+.scene-chip.warn,
+.scene-check-chips li.warn {
+  border-color: rgba(245, 158, 11, 0.45);
+  color: #fbbf24;
+}
+.scene-chip.bad,
+.scene-check-chips li.bad {
+  border-color: var(--color-danger-border);
+  color: var(--color-danger);
+}
+.scene-count {
+  margin-left: 0.4rem;
+  padding: 0 0.4rem;
+  font-size: 0.68rem;
+}
+
+/* Body: main column (narration, figures) and a details column. */
+.scene-inspector {
+  display: grid;
+  gap: 1rem;
+}
+.scene-inspector-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(16rem, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .scene-inspector-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.scene-inspector-main,
+.scene-inspector-side {
+  display: grid;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.scene-field {
+  display: grid;
+  gap: 0.4rem;
+}
+.scene-field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.scene-field-head label,
+.scene-field-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+.scene-link-button {
+  all: unset;
+  cursor: pointer;
+  font-size: 0.75rem;
+  color: var(--color-focus);
+}
+.scene-link-button:hover {
+  text-decoration: underline;
+}
+.scene-link-button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+.scene-narration {
+  width: 100%;
+  min-height: 6.5rem;
+  resize: vertical;
+  background: var(--color-canvas);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  color: var(--color-ink);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  padding: 0.7rem 0.8rem;
+}
+.scene-narration:focus {
+  outline: none;
+  border-color: var(--color-focus);
+}
+
+.scene-figure-strip {
+  display: flex;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+}
+.scene-figure-tile {
+  display: grid;
+  gap: 0.3rem;
+  width: 8.5rem;
+  flex: 0 0 auto;
+}
+.scene-figure-tile img,
+.scene-figure-tile-empty {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--color-border);
+  background: var(--color-canvas);
+}
+.scene-figure-tile-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  color: var(--color-ink-muted);
+}
+.scene-figure-tile-missing {
+  font-size: 0.7rem;
+  color: #fbbf24;
+}
+
+/* Details column */
+.scene-facts {
+  display: grid;
+  margin: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-canvas);
+}
+.scene-facts > div {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 0.6rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+}
+.scene-facts > div:last-child {
+  border-bottom: 0;
+}
+.scene-facts dt {
+  font-size: 0.75rem;
+  color: var(--color-ink-muted);
+}
+.scene-facts dd {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+.scene-facts.compact {
+  margin-bottom: 0.5rem;
+  background: transparent;
+}
+
+.scene-generation {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-border-strong);
+  border-radius: 8px;
+  background: var(--color-canvas);
+}
+.scene-generation.good {
+  border-left-color: rgba(52, 211, 153, 0.7);
+}
+.scene-generation.warn {
+  border-left-color: rgba(245, 158, 11, 0.7);
+}
+.scene-generation.bad {
+  border-left-color: var(--color-danger-border);
+}
+.scene-generation-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+}
+.scene-generation-head .scene-muted {
+  margin-left: auto;
+}
+.scene-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--color-ink-muted);
+  flex: 0 0 auto;
+}
+.scene-dot.good {
+  background: #34d399;
+}
+.scene-dot.warn {
+  background: #f59e0b;
+}
+.scene-dot.bad {
+  background: #f87171;
+}
+.scene-check-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.scene-muted {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--color-ink-muted);
+}
+.scene-generation button.secondary {
+  justify-self: start;
+  font-size: 0.78rem;
+}
+
+/* Small disclosures inside the generation card (notes, checks, coverage). */
+.scene-generation details,
+.scene-mini-details {
+  font-size: 0.78rem;
+  color: var(--color-ink-muted);
+}
+.scene-generation details > summary {
+  cursor: pointer;
+  color: var(--color-ink-muted);
+}
+.scene-generation details > summary:hover {
+  color: var(--color-ink);
+}
+.scene-generation details ul,
+.scene-attempts {
+  margin: 0.4rem 0 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.3rem;
+  line-height: 1.45;
+}
+.scene-attempts li {
+  display: grid;
+  gap: 0.1rem;
+}
+.scene-attempts a {
+  color: var(--color-focus);
+  justify-self: start;
+}
+
+/* Secondary sections: one row of uniform collapsibles. */
+.scene-more {
+  display: grid;
+  gap: 0.5rem;
+}
+.scene-more-item {
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-canvas);
+  min-width: 0;
+}
+.scene-more-item > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.55rem 0.8rem;
+  cursor: pointer;
+  list-style: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+}
+.scene-more-item > summary::-webkit-details-marker {
+  display: none;
+}
+.scene-more-item > summary::before {
+  content: "›";
+  display: inline-block;
+  width: 0.7rem;
+  transition: transform 0.15s ease;
+}
+.scene-more-item[open] > summary::before {
+  transform: rotate(90deg);
+}
+.scene-more-item > summary:hover {
+  color: var(--color-ink);
+}
+.scene-more-item > summary:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+  border-radius: 8px;
+}
+.scene-more-body,
+.scene-evidence > :not(summary) {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0 0.8rem 0.8rem;
+}
+
+/* Change requests: a collapsible row like the other scene sections. */
+.workspace-studio-layout > .change-requests-panel {
+  width: 100%;
+}
+.change-requests-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0 0.8rem 0.8rem;
+}
+.change-requests-body textarea {
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--color-canvas);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  color: var(--color-ink);
+  font-size: 0.85rem;
+  padding: 0.6rem 0.7rem;
+}
+.change-requests-body textarea:focus {
+  outline: none;
+  border-color: var(--color-focus);
+}
+.change-requests-body pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 20rem;
+  overflow: auto;
+}
+.change-requests-body .style-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+.change-requests-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.change-requests-actions .scene-muted {
+  margin-right: auto;
+}
+.compact-button,
+.change-requests-body .regen-staged-btn {
+  width: auto;
+  padding: 0.3rem 0.85rem;
+  font-size: 0.78rem;
+  border-radius: 6px;
+}
+.change-requests-panel .scene-chip {
+  margin-left: 0.4rem;
+}
+.change-requests-panel .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* Edit this scene (left) and About this scene (right). */
+.scene-edit-card {
+  display: grid;
+  gap: 0.85rem;
+  align-content: start;
+  padding: 0.9rem 1rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-canvas);
+  min-width: 0;
+}
+.scene-card-title {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+.scene-edit-card .scene-narration {
+  background: var(--color-panel);
+}
+.scene-settings > summary {
+  font-size: 0.78rem;
+}
+.scene-more-body.flush {
+  padding: 0.6rem 0 0;
+}
+.change-requests-embedded {
+  display: grid;
+  gap: 0.4rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--color-border);
+}
+.change-requests-embedded .change-requests-body {
+  padding: 0;
+}
+.change-requests-embedded textarea {
+  background: var(--color-panel);
+}
+
+/* Video settings: palette and voice, side by side when there is room. */
+.video-settings-body {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  gap: 1rem;
+  padding: 0 1rem 1rem;
+}
+.video-settings-body > section {
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+  min-width: 0;
+}
+.video-tab-layout > .video-settings {
+  margin-top: 0.75rem;
+}
+
+/* Scene title and duration on one line; labels match the Narration label. */
+.scene-title-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 9rem;
+  gap: 0.75rem;
+  align-items: start;
+}
+@media (max-width: 640px) {
+  .scene-title-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.scene-edit-card .field {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+}
+.scene-edit-card .field > label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+.scene-edit-card .field > input {
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--color-panel);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  color: var(--color-ink);
+  font-size: 0.88rem;
+  padding: 0.5rem 0.7rem;
+}
+.scene-edit-card .field > input:focus {
+  outline: none;
+  border-color: var(--color-focus);
+}

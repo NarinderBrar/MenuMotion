@@ -1,0 +1,99 @@
+{
+  "use": "claude-code",
+  "detailed_skills": true,
+  "presets": {
+    "agy": {
+      "provider": "agy",
+      "model": "gemini-3.8-flash-medium",
+      "effort": "medium"
+    },
+    "codex": {
+      "provider": "codex",
+      "model": "gpt-6.1-sol",
+      "effort": "medium"
+    },
+    "claude-code": {
+      "provider": "claude-code",
+      "model": "claude-code/default",
+      "effort": "medium"
+    },
+    "opencode": {
+      "provider": "opencode",
+      "model": "opencode/default",
+      "effort": "medium"
+    }
+  },
+  "stages": {
+    "data_triage": {
+      "max_attempts": 2,
+      "max_input_tokens": 262144,
+      "max_output_tokens": 32000,
+      "request_cap_microusd": 1200000,
+      "timeout_seconds": 120
+    },
+    "ambiguous_roles": {
+      "max_attempts": 2,
+      "max_input_tokens": 262144,
+      "max_output_tokens": 32000,
+      "request_cap_microusd": 1200000,
+      "timeout_seconds": 120
+    },
+    "evidence_pack": {
+      "max_attempts": 2,
+      "max_input_tokens": 262144,
+      "max_output_tokens": 32000,
+      "request_cap_microusd": 1200000,
+      "timeout_seconds": 180
+    },
+    "draft_instructions": {
+      "max_attempts": 2,
+      "max_input_tokens": 262144,
+      "max_output_tokens": 32000,
+      "request_cap_microusd": 1200000,
+      "timeout_seconds": 300
+    },
+    "figure_analysis": {
+      "max_attempts": 2,
+      "max_input_tokens": 262144,
+      "max_output_tokens": 32000,
+      "request_cap_microusd": 1200000,
+      "timeout_seconds": 180
+    },
+    "key_claims": {
+      "max_attempts": 2,
+      "max_input_tokens": 262144,
+      "max_output_tokens": 32000,
+      "request_cap_microusd": 1200000,
+      "timeout_seconds": 180
+    },
+    "combined_plan": {
+      "max_attempts": 2,
+      "max_input_tokens": 262144,
+      "max_output_tokens": 32000,
+      "request_cap_microusd": 1200000,
+      "timeout_seconds": 600,
+      "attempt_timeout_seconds": 300
+    },
+    "lab_spec": {
+      "max_attempts": 2,
+      "max_input_tokens": 262144,
+      "max_output_tokens": 32000,
+      "request_cap_microusd": 1200000,
+      "timeout_seconds": 300
+    },
+    "page_spec": {
+      "max_attempts": 2,
+      "max_input_tokens": 262144,
+      "max_output_tokens": 32000,
+      "request_cap_microusd": 1200000,
+      "timeout_seconds": 180
+    },
+    "scoped_revision": {
+      "max_attempts": 2,
+      "max_input_tokens": 262144,
+      "max_output_tokens": 32000,
+      "request_cap_microusd": 1200000,
+      "timeout_seconds": 300
+    }
+  }
+}

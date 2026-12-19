@@ -1,0 +1,49 @@
+{
+  "schema": "phase-d-pipeline/reviewed-assessment-v1",
+  "assessor": "Claude Opus 5.5 (agent); pending human review",
+  "assessed_at": "2026-11-18",
+  "paper_id": "paper-033",
+  "outcome": "covered_by_existing",
+  "claims": [
+    "Resilient control needs multi-stage design that composes cyber and physical games."
+  ],
+  "candidate_visuals": [
+    "Design stages and game composition (Figs. 14.1, 14.2, 14.5)",
+    "Network connectivity over time (Figs. 14.3-14.4)"
+  ],
+  "evidence": [
+    {
+      "kind": "text",
+      "path": "text/Engineering/2001_00712__Control_Challenges_for_Resilient_Control_Systems.txt",
+      "sha256": "a1c1dc4cc95830908831aa7d3688141b65b76bbede58f04ba53c397538a595ff",
+      "locator": "line 136",
+      "description": "Fig. 14.1 multi-stage design"
+    },
+    {
+      "kind": "text",
+      "path": "text/Engineering/2001_00712__Control_Challenges_for_Resilient_Control_Systems.txt",
+      "sha256": "a1c1dc4cc95830908831aa7d3688141b65b76bbede58f04ba53c397538a595ff",
+      "locator": "line 292",
+      "description": "Fig. 14.4 connectivity over time"
+    }
+  ],
+  "supported_needs": [
+    {
+      "template": "pipeline_trace@1",
+      "use": "design stages, illustrative"
+    },
+    {
+      "template": "network_graph@1",
+      "use": "robotic network configurations"
+    }
+  ],
+  "gaps": [],
+  "missing_inputs": [],
+  "assumptions": [
+    "Generalisation check (validation split, unseen during template building): full fit for conceptual content."
+  ],
+  "fallback": "Original figures.",
+  "unsupported": [
+    "Game-theoretic computation"
+  ]
+}

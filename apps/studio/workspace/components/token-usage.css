@@ -1,0 +1,105 @@
+.project-token-usage {
+  position: relative;
+  color: #e2e8f0;
+  font-size: 0.85rem;
+}
+
+.project-token-usage > summary {
+  cursor: pointer;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  white-space: nowrap;
+}
+
+.project-token-usage summary:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 3px;
+}
+
+.token-usage-panel {
+  position: fixed;
+  top: 8rem;
+  right: 1rem;
+  z-index: 100;
+  width: min(900px, calc(100vw - 2rem));
+  max-height: calc(100dvh - 9rem);
+  overflow: auto;
+  box-sizing: border-box;
+  padding: 1.25rem;
+  border: 1px solid #475569;
+  border-radius: 12px;
+  background: #0f172a;
+  box-shadow: 0 12px 40px #0009;
+  text-align: left;
+  line-height: 1.5;
+}
+
+.token-usage-panel h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.token-usage-panel p {
+  margin: 0.75rem 0;
+}
+
+.token-usage-total {
+  font-size: 1rem;
+}
+
+.token-usage-scroll {
+  overflow-x: auto;
+  margin: 0.75rem 0;
+}
+
+.token-usage-panel table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+
+.token-usage-panel caption {
+  text-align: left;
+  color: #cbd5e1;
+  padding-bottom: 0.5rem;
+}
+
+.token-usage-panel th,
+.token-usage-panel td {
+  padding: 0.4rem;
+  border-bottom: 1px solid #334155;
+  text-align: right;
+  vertical-align: top;
+}
+
+.token-usage-panel th:first-child,
+.token-usage-panel td:first-child {
+  text-align: left;
+  min-width: 9rem;
+  overflow-wrap: anywhere;
+}
+
+.token-usage-panel td:nth-child(2) {
+  overflow-wrap: anywhere;
+}
+
+.token-usage-updated {
+  color: #94a3b8;
+}
+
+.token-usage-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.token-usage-heading button {
+  cursor: pointer;
+  color: #e2e8f0;
+  background: #1e293b;
+  border: 1px solid #475569;
+  border-radius: 6px;
+  padding: 0.35rem 0.65rem;
+}

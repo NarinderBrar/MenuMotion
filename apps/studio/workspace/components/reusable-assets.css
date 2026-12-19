@@ -1,0 +1,46 @@
+.reusable-assets-panel {
+  flex-basis: 100%;
+  width: min(48rem, 92vw);
+  max-width: 100%;
+  padding: 0.6rem;
+  border: 1px solid var(--border, #64748b);
+  border-radius: 0.5rem;
+  text-align: left;
+}
+.reusable-assets-panel summary {
+  cursor: pointer;
+}
+.reusable-assets-panel table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.reusable-assets-panel th,
+.reusable-assets-panel td {
+  padding: 0.25rem 0.4rem;
+  border-bottom: 1px solid var(--border, #64748b);
+  text-align: left;
+}
+.reusable-assets-panel .asset-status {
+  font-size: 0.8rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.3rem;
+  border: 1px solid currentColor;
+}
+.reusable-assets-panel .asset-views {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: 0.5rem;
+}
+.reusable-assets-panel figure {
+  margin: 0;
+}
+.reusable-assets-panel img {
+  width: 100%;
+  height: auto;
+  border-radius: 0.3rem;
+}
+.reusable-assets-panel .asset-identity {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}

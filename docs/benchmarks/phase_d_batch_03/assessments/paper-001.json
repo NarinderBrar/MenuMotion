@@ -1,0 +1,49 @@
+{
+  "schema": "phase-d-pipeline/reviewed-assessment-v1",
+  "assessor": "Claude Opus 5.5 (agent); pending human review",
+  "assessed_at": "2026-11-18",
+  "paper_id": "paper-001",
+  "outcome": "covered_by_existing",
+  "claims": [
+    "Monolingual and multilingual transformer variants perform differently across Indian-language tasks and dataset sizes."
+  ],
+  "candidate_visuals": [
+    "Task scores per model and language (Tables 2-5)",
+    "Dataset size versus performance (Fig. 1)"
+  ],
+  "evidence": [
+    {
+      "kind": "text",
+      "path": "text/AI/2011_02323__Indic_Transformers_An_Analysis_of_Transformer_Language_Models_for_Indian_Languages.txt",
+      "sha256": "2f5471ae0b6399778c170746211ab97b5a4d1b2fe93f8647b8fbb613c5ed4912",
+      "locator": "line 115",
+      "description": "Code repository github.com/Neural-Space/indic-transformers (MIT)"
+    },
+    {
+      "kind": "text",
+      "path": "text/AI/2011_02323__Indic_Transformers_An_Analysis_of_Transformer_Language_Models_for_Indian_Languages.txt",
+      "sha256": "2f5471ae0b6399778c170746211ab97b5a4d1b2fe93f8647b8fbb613c5ed4912",
+      "locator": "lines 388-495",
+      "description": "Results tables for setups A-C"
+    }
+  ],
+  "supported_needs": [
+    {
+      "template": "benchmark_compare@1",
+      "use": "scores per model and language from transcribed tables"
+    },
+    {
+      "template": "bar_compare@1",
+      "use": "single-task comparisons"
+    }
+  ],
+  "gaps": [],
+  "missing_inputs": [],
+  "assumptions": [
+    "Table values must be transcribed and checked against the rendered PDF before use."
+  ],
+  "fallback": "Original tables via figure_callout@1.",
+  "unsupported": [
+    "Reading values from Fig. 1 pixels (digitisation not authorised)"
+  ]
+}

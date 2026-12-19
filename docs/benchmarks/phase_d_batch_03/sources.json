@@ -1,0 +1,35 @@
+{
+  "schema": "phase-d-pipeline/registered-sources-v1",
+  "description": "Downloaded inputs for Phase D batch 03. Local copies live under .cache/ (git-ignored) and are re-hashed on every inventory.",
+  "registered_at": "2026-11-18",
+  "sources": [
+    {
+      "source_id": "paper-043:pone.0337283.s002",
+      "paper_id": "paper-043",
+      "kind": "supplement dataset",
+      "format": "xlsx (per-subject OCT/OCTA lesion, contralateral and ratio columns)",
+      "local_path": ".cache/phase-d/sources/paper-043/pone.0337283.s002.xlsx",
+      "sha256": "a03a7f2ecc88327afd391e0a24afbcaa421b708f1b41de3ae11150d2e123affc",
+      "bytes": 15182,
+      "url": "https://ndownloader.figshare.com/files/60045407",
+      "version": "figshare file 60045407 (md5 b47fe53adea4fa26a95364a28735700b verified)",
+      "licence": "CC BY 4.0",
+      "provenance": "PLOS ONE S2 de-identified dataset via the figshare API; md5 matched",
+      "doi": "10.1371/journal.pone.0337283.s002"
+    },
+    {
+      "source_id": "paper-049:zenodo-13929084",
+      "paper_id": "paper-049",
+      "kind": "deposited dataset",
+      "format": "zip (tree inventory text with plot positions, height, biomass)",
+      "local_path": ".cache/phase-d/sources/paper-049/tree_inventory_1.1.6.zip",
+      "sha256": "1d7da4c48dc5669ccbc0a681009744d4280a3a2145b6e4e472a5faedb5203047",
+      "bytes": 147653,
+      "url": "https://zenodo.org/records/13929084",
+      "version": "Zenodo record 13929084, file version 1.1.6 (md5 eb4fb2befa6779f6294782f6205ea39c verified)",
+      "licence": "CC BY 4.0",
+      "provenance": "Zenodo API download of a dataset named in the paper's data availability statement; md5 matched",
+      "doi": "10.5281/zenodo.13929084"
+    }
+  ]
+}

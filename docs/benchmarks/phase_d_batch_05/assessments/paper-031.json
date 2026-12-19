@@ -1,0 +1,38 @@
+{
+  "schema": "phase-d-pipeline/reviewed-assessment-v1",
+  "assessor": "Claude Opus 5.5 (agent); pending human review",
+  "assessed_at": "2026-11-18",
+  "paper_id": "paper-031",
+  "outcome": "covered_by_existing",
+  "claims": [
+    "Collaborative robots raise distinct design and ethical questions when used as care robots."
+  ],
+  "candidate_visuals": [
+    "Concept overview of care-robot roles and concerns"
+  ],
+  "evidence": [
+    {
+      "kind": "text",
+      "path": "text/Engineering/2004_04374__Co_Robots_as_Care_Robots.txt",
+      "sha256": "9131166f3cd353b6027cedcece60484e0196d4488b7713186b5f6806d902637d",
+      "locator": "whole text",
+      "description": "Position paper without figures, tables or data"
+    }
+  ],
+  "supported_needs": [
+    {
+      "template": "flow_chain@1",
+      "use": "argument structure, labelled illustration"
+    },
+    {
+      "template": "title_card@1",
+      "use": "section framing"
+    }
+  ],
+  "gaps": [],
+  "missing_inputs": [],
+  "fallback": "Narrated illustration only.",
+  "unsupported": [
+    "Any data visual (none exists)"
+  ]
+}

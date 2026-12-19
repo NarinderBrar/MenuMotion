@@ -1,0 +1,48 @@
+{
+  "schema": "phase-d-pipeline/reviewed-assessment-v1",
+  "assessor": "Claude Opus 5.5 (agent); pending human review",
+  "assessed_at": "2026-11-18",
+  "paper_id": "paper-026",
+  "outcome": "blocked_missing_input",
+  "claims": [
+    "Active flows drive phase separation and interface dynamics in cell-sorting systems."
+  ],
+  "candidate_visuals": [
+    "Phase field evolving over time with interfaces",
+    "Flow-interface correlation (Fig. 4)"
+  ],
+  "evidence": [
+    {
+      "kind": "text",
+      "path": "text/Physics/2302_00153__Phase_Separation_Driven_by_Active_Flows.txt",
+      "sha256": "25e8a0efccc95c40e595986fe3aad84e9cde5fc6849715de23a4179612782bf5",
+      "locator": "lines 117 and 427",
+      "description": "Time evolution shown in Supplemental Material; URL not available in the preprint"
+    },
+    {
+      "kind": "text",
+      "path": "text/Physics/2302_00153__Phase_Separation_Driven_by_Active_Flows.txt",
+      "sha256": "25e8a0efccc95c40e595986fe3aad84e9cde5fc6849715de23a4179612782bf5",
+      "locator": "line 278",
+      "description": "Fig. 4 flow-interface correlations"
+    }
+  ],
+  "supported_needs": [
+    {
+      "template": "scalar_field_map@1",
+      "use": "phase-field snapshots played in time order (time column, extension 2026-11-18)"
+    },
+    {
+      "template": "figure_callout@1",
+      "use": "original figures"
+    }
+  ],
+  "gaps": [],
+  "missing_inputs": [
+    "Simulation field snapshots (supplemental material not obtainable from the preprint)"
+  ],
+  "fallback": "Original figures.",
+  "unsupported": [
+    "Fields recovered from figure colours"
+  ]
+}

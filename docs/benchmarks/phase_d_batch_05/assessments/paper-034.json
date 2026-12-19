@@ -1,0 +1,49 @@
+{
+  "schema": "phase-d-pipeline/reviewed-assessment-v1",
+  "assessor": "Claude Opus 5.5 (agent); pending human review",
+  "assessed_at": "2026-11-18",
+  "paper_id": "paper-034",
+  "outcome": "covered_by_existing",
+  "claims": [
+    "Reaction-system models of oncogenic signalling can be steered to target states by controlled inputs."
+  ],
+  "candidate_visuals": [
+    "Boolean network and reaction-system tables (Tables 1-2)",
+    "Interactive state-transition processes (Tables 3-5)"
+  ],
+  "evidence": [
+    {
+      "kind": "text",
+      "path": "text/Engineering/2007_09461__Controllability_of_reaction_systems.txt",
+      "sha256": "79c706254c29044a4673adeb6836c76daa4b34542e4b00810c0a291b67308b06",
+      "locator": "lines 821-824",
+      "description": "All data are described in full in the article"
+    },
+    {
+      "kind": "text",
+      "path": "text/Engineering/2007_09461__Controllability_of_reaction_systems.txt",
+      "sha256": "79c706254c29044a4673adeb6836c76daa4b34542e4b00810c0a291b67308b06",
+      "locator": "lines 348-445",
+      "description": "Tables 1-3 models and interactive process"
+    }
+  ],
+  "supported_needs": [
+    {
+      "template": "network_graph@1",
+      "use": "regulatory interactions from Table 1"
+    },
+    {
+      "template": "pipeline_trace@1",
+      "use": "state-transition sequence from Tables 3-5, step by step"
+    }
+  ],
+  "gaps": [],
+  "missing_inputs": [],
+  "assumptions": [
+    "Edges and states must be transcribed from the tables."
+  ],
+  "fallback": "Original tables.",
+  "unsupported": [
+    "Simulating reaction systems inside a template"
+  ]
+}

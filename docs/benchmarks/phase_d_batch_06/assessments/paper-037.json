@@ -1,0 +1,51 @@
+{
+  "schema": "phase-d-pipeline/reviewed-assessment-v1",
+  "assessor": "Claude Opus 5.5 (agent); pending human review",
+  "assessed_at": "2026-11-18",
+  "paper_id": "paper-037",
+  "outcome": "blocked_missing_input",
+  "claims": [
+    "IIR-filter-based acceleration of filtered back-projection keeps CT reconstruction error low."
+  ],
+  "candidate_visuals": [
+    "Phantom versus reconstruction (Fig. 3)",
+    "RMSE versus filter order (Fig. 2)"
+  ],
+  "evidence": [
+    {
+      "kind": "text",
+      "path": "text/Engineering/2007_06289__Accelerated_FBP_for_computed_tomography_image_reconstruction.txt",
+      "sha256": "22f89eca2c42e1a7f602191e9726f1a9150a7566b044bf20416fd137451e56c3",
+      "locator": "line 279",
+      "description": "Fig. 3 Shepp-Logan and CATPHAN phantoms and reconstructions"
+    },
+    {
+      "kind": "text",
+      "path": "text/Engineering/2007_06289__Accelerated_FBP_for_computed_tomography_image_reconstruction.txt",
+      "sha256": "22f89eca2c42e1a7f602191e9726f1a9150a7566b044bf20416fd137451e56c3",
+      "locator": "line 267",
+      "description": "Fig. 2 RMSE differences"
+    }
+  ],
+  "supported_needs": [
+    {
+      "template": "masked_field_compare@1",
+      "use": "phantom versus reconstruction without a mask"
+    },
+    {
+      "template": "line_reveal@1",
+      "use": "RMSE curves"
+    }
+  ],
+  "gaps": [],
+  "missing_inputs": [
+    "Reconstructions and RMSE values (not released)"
+  ],
+  "assumptions": [
+    "Generalisation check (validation split, unseen during template building): full fit."
+  ],
+  "fallback": "Original figures.",
+  "unsupported": [
+    "Running FBP inside a template"
+  ]
+}

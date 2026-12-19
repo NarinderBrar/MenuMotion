@@ -1,0 +1,180 @@
+/* Compact Card */
+.storyboard-card {
+  background: #111726;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  padding: 1.35rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.storyboard-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.storyboard-card-header .card-header-icon {
+  font-size: 1.25rem;
+}
+
+.storyboard-card-header h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #f8fafc;
+  margin: 0;
+}
+
+.storyboard-card-desc {
+  font-size: 0.9rem;
+  color: #94a3b8;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.storyboard-retry-limit-note {
+  font-size: 0.85rem;
+  color: #f59e0b;
+  margin: 0;
+}
+
+.storyboard-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.storyboard-card-actions .planning-retry-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 1.15rem;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  margin: 0;
+}
+
+.storyboard-card-actions .planning-retry-button:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.storyboard-card-actions .planning-retry-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.storyboard-card-actions .start-round-btn.open-round-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 1.15rem;
+  height: auto;
+  width: auto;
+  background: rgba(37, 99, 235, 0.15);
+  border: 1px solid #3b82f6;
+  color: #60a5fa;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.15s ease;
+  margin: 0;
+}
+
+.storyboard-card-actions .start-round-btn.open-round-btn:hover {
+  background: rgba(37, 99, 235, 0.28);
+  color: #93c5fd;
+  border-color: #60a5fa;
+}
+
+.planning-failure-details {
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  background: #080d1a;
+  padding: 0.65rem 0.85rem;
+  color: #94a3b8;
+  font-size: 0.85rem;
+}
+
+.planning-failure-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.planning-failure-details ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+/* Determinate evidence-review bar ("batch N of M" from the dispatcher) */
+.evidence-batch-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.storyboard-overall-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  color: #cbd5e1;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.storyboard-progress-summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.storyboard-overall-progress small {
+  color: #94a3b8;
+  line-height: 1.5;
+}
+
+.evidence-batch-progress progress,
+.storyboard-overall-progress progress {
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border: 0;
+  border-radius: 999px;
+  background: #1e293b;
+  overflow: hidden;
+}
+
+.evidence-batch-progress progress::-webkit-progress-bar,
+.storyboard-overall-progress progress::-webkit-progress-bar {
+  background: #1e293b;
+}
+
+.evidence-batch-progress progress::-webkit-progress-value,
+.storyboard-overall-progress progress::-webkit-progress-value {
+  background: #38bdf8;
+  transition: width 0.4s ease;
+}
+
+.evidence-batch-progress progress::-moz-progress-bar,
+.storyboard-overall-progress progress::-moz-progress-bar {
+  background: #38bdf8;
+}
+
+.evidence-batch-progress span {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  font-variant-numeric: tabular-nums;
+}

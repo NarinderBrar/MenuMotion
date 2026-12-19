@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "id": "T1-encrypted",
+  "description": "Encrypted entry",
+  "changed_paths": [
+    "data/encrypted.csv"
+  ],
+  "expected": {
+    "outcome": "reject_archive",
+    "issue": "encrypted_entry",
+    "no_writes_outside_job": true,
+    "reject_before_extraction": true
+  },
+  "staging_only": true
+}

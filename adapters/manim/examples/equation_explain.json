@@ -1,0 +1,41 @@
+{
+  "version": "equation-actions-v1",
+  "equation_id": "equation",
+  "terms": [
+    { "id": "lhs", "latex": "F_d =" },
+    { "id": "coefficient", "latex": "6 \\pi \\mu R" },
+    { "id": "velocity", "latex": "v" }
+  ],
+  "actions": [
+    {
+      "id": "show",
+      "kind": "reveal",
+      "targets": [],
+      "label": "",
+      "start": 0.08,
+      "end": 0.35,
+      "after": [],
+      "narration_anchor": "The drag force follows Stokes' law"
+    },
+    {
+      "id": "explain-coefficient",
+      "kind": "highlight",
+      "targets": ["coefficient"],
+      "label": "fluid viscosity and radius",
+      "start": 0.42,
+      "end": 0.62,
+      "after": ["show"],
+      "narration_anchor": "It grows with fluid viscosity and radius"
+    },
+    {
+      "id": "explain-velocity",
+      "kind": "highlight",
+      "targets": ["velocity"],
+      "label": "speed",
+      "start": 0.68,
+      "end": 0.88,
+      "after": ["explain-coefficient"],
+      "narration_anchor": "and rises in proportion to speed"
+    }
+  ]
+}

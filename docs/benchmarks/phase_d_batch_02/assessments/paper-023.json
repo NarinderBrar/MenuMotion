@@ -1,0 +1,67 @@
+{
+  "schema": "phase-d-pipeline/reviewed-assessment-v1",
+  "assessor": "Claude Opus 5.5 (agent); pending human review",
+  "assessed_at": "2026-11-18",
+  "paper_id": "paper-023",
+  "outcome": "blocked_missing_input",
+  "claims": [
+    "Meson wave-packet scattering in confining spin chains can be simulated on trapped-ion/Rydberg quantum simulators; elastic and inelastic channels are distinguished."
+  ],
+  "candidate_visuals": [
+    "Kink/anti-kink meson picture (Fig. 1)",
+    "Confining potential and excitation bands (Fig. 2)",
+    "Space-time scattering density plots"
+  ],
+  "evidence": [
+    {
+      "kind": "text",
+      "path": "text/Physics/2403_07061__Simulating_Meson_Scattering_on_Spin_Quantum_Simulators.txt",
+      "sha256": "c38c5ae897e7d9d8ba8c1e988f06241b687f5df15a9a60d5d8c2b19cc03202a4",
+      "locator": "line 115",
+      "description": "Fig. 1 caption: scattering of meson wave packets"
+    },
+    {
+      "kind": "text",
+      "path": "text/Physics/2403_07061__Simulating_Meson_Scattering_on_Spin_Quantum_Simulators.txt",
+      "sha256": "c38c5ae897e7d9d8ba8c1e988f06241b687f5df15a9a60d5d8c2b19cc03202a4",
+      "locator": "line 313",
+      "description": "Fig. 2 caption: confining potentials and bands"
+    },
+    {
+      "kind": "text",
+      "path": "text/Physics/2403_07061__Simulating_Meson_Scattering_on_Spin_Quantum_Simulators.txt",
+      "sha256": "c38c5ae897e7d9d8ba8c1e988f06241b687f5df15a9a60d5d8c2b19cc03202a4",
+      "locator": "whole text",
+      "description": "No data or code availability statement found by full-text search"
+    }
+  ],
+  "supported_needs": [
+    {
+      "template": "stage_sequence@1",
+      "use": "conceptual prepare-collide-detect sequence, labelled schematic"
+    },
+    {
+      "template": "figure_callout@1",
+      "use": "original figures"
+    }
+  ],
+  "gaps": [
+    {
+      "gap_key": "state_circuit_measured_model_distinction",
+      "reason": "no simulation or circuit data are released",
+      "smallest_reusable_capability": "space-time density heatmap from supplied simulation output, labelled model output",
+      "supported": "supplied numerical simulation arrays with provenance",
+      "unsupported": "densities read from figure colours",
+      "missing_inputs": [
+        "numerical simulation outputs (not released; no availability statement)"
+      ]
+    }
+  ],
+  "missing_inputs": [
+    "No released simulation data"
+  ],
+  "fallback": "Original figures; schematic stage_sequence clearly labelled as explanation.",
+  "unsupported": [
+    "Treating numerical simulations as measured quantum-simulator data"
+  ]
+}

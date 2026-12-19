@@ -1,0 +1,367 @@
+/* Final review screen: dark modern styling matching Studio theme */
+
+.review-main {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.review-page {
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.review-page h1,
+.review-page p {
+  margin: 0;
+}
+
+.review-page-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.review-page-header .eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #38bdf8;
+}
+
+.review-page-header h1 {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #f8fafc;
+  letter-spacing: -0.01em;
+}
+
+.review-page-header .intro {
+  color: #94a3b8;
+  font-size: 0.95rem;
+}
+
+.review-player {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.review-player video {
+  width: 100%;
+  border-radius: 12px;
+  background: #000;
+  border: 1px solid #1e293b;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.review-player .muted {
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.review-summary-card {
+  padding: 1rem 1.25rem;
+  background: #111726;
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+}
+
+.review-summary {
+  font-weight: 600;
+  color: #f1f5f9;
+  font-size: 1rem;
+}
+
+.review-alert {
+  padding: 0.75rem 1rem;
+  background: rgb(127 29 29 / 25%);
+  border: 1px solid rgb(248 113 113 / 45%);
+  color: #fca5a5;
+  border-radius: 8px;
+}
+
+.review-problems {
+  margin: 0;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid rgb(248 113 113 / 45%);
+  border-radius: 8px;
+  background: rgb(127 29 29 / 22%);
+  color: #fecaca;
+}
+
+.review-section-title {
+  margin: 0.5rem 0 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.review-scenes {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.review-scenes > li {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  background: #111726;
+  transition: border-color 0.15s ease;
+}
+
+.review-scenes > li.accepted {
+  border-color: #0284c7;
+  background: #0d1527;
+}
+
+.review-scene-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.review-scene-head strong {
+  font-size: 1.05rem;
+  color: #f8fafc;
+}
+
+.review-scene-head .muted {
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+.review-scenes details {
+  background: #080d1a;
+  border: 1px solid #1e293b;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  color: #cbd5e1;
+  font-size: 0.9rem;
+}
+
+.review-scenes details summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: #94a3b8;
+}
+
+.review-scenes details p {
+  margin-top: 0.5rem;
+  color: #e2e8f0;
+}
+
+.review-actions,
+.review-redo-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.review-actions input {
+  flex: 1 1 14rem;
+  min-width: 0;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  background: #080d1a;
+  color: #f8fafc;
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.review-actions input:focus {
+  outline: 2px solid #0284c7;
+  border-color: transparent;
+}
+
+.review-actions button,
+.review-redo-confirm button {
+  padding: 0.45rem 1rem;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid #334155;
+  background: #1e293b;
+  color: #f8fafc;
+  transition: all 0.15s ease;
+}
+
+.review-actions button:hover,
+.review-redo-confirm button:hover {
+  background: #334155;
+}
+
+.review-accepted {
+  color: #38bdf8;
+  font-size: 0.92rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.review-page .link-like {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: #94a3b8;
+  text-decoration: underline;
+  font-weight: 400;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.review-page .link-like:hover {
+  color: #f8fafc;
+}
+
+.review-final {
+  padding-top: 0.5rem;
+}
+
+.review-final button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.4rem;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: #0284c7;
+  border: 1px solid #0284c7;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.review-final button:hover:not(:disabled) {
+  background: #0369a1;
+}
+
+.review-final button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.release-panel {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  background: #111726;
+}
+
+.release-panel h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.release-actions,
+.release-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.release-actions button {
+  padding: 0.55rem 1.2rem;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: #0284c7;
+  color: #ffffff;
+  border: 0;
+  transition: background 0.15s ease;
+}
+
+.release-actions button:hover:not(:disabled) {
+  background: #0369a1;
+}
+
+.release-list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.release-list li {
+  padding: 0.6rem 0.85rem;
+  background: #080d1a;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  color: #cbd5e1;
+  font-size: 0.9rem;
+}
+
+.review-outputs {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1.25rem;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  background: #111726;
+}
+
+.review-tabs {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.review-tabs button {
+  padding: 0.45rem 1rem;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #94a3b8;
+  background: #080d1a;
+  border: 1px solid #1e293b;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.review-tabs button:hover {
+  color: #f8fafc;
+  background: #162032;
+}
+
+.review-tabs button[aria-selected="true"] {
+  background: #0284c7;
+  border-color: #0284c7;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.review-outputs iframe {
+  width: 100%;
+  min-height: 32rem;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  background: #080d1a;
+}

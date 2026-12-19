@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "answer_key_review_status": "approved",
+  "checks": [
+    "All seven CSV row counts and required values match the data dictionary.",
+    "Speed observations: 180 unique particle IDs, six levels, 30 rows per level, no negative speeds.",
+    "Independent closed-form checks: v(5)=10 μm/s; MSD(τ_R)=492.743342443 μm².",
+    "Free-motion ensemble is within five standard errors of theory at all saved positive times (maximum 2.100).",
+    "All 27 restricted means, capture fractions and G values independently recomputed from raw trial pairs; censored trials retained.",
+    "Survival curves are bounded and nonincreasing.",
+    "Answer key: 25 page-anchored claims, numeric references, prohibited wording variants, intake profiles, storyboard sources and review bindings verified.",
+    "PDF: 12 extractable pages, synthetic notice on every page, eight source plots plus two synthetic schematic figures.",
+    "Narration: six contiguous editorial slots totaling 125 seconds, with sources and synthetic labels.",
+    "Upload ZIP matches the external SHA-256 manifest and contains only accepted inputs; editorial answers and source files are excluded."
+  ],
+  "limitations": [
+    "No scientific peer review or experimental validation.",
+    "No feedback capture step-size convergence claim.",
+    "Narration duration is an editorial target; no audio was recorded.",
+    "Domain review recorded; not scientific peer review.",
+    "Full evaluation scorer and mutation variants not implemented."
+  ]
+}

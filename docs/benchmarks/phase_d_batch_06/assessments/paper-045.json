@@ -1,0 +1,62 @@
+{
+  "schema": "phase-d-pipeline/reviewed-assessment-v1",
+  "assessor": "Claude Opus 5.5 (agent); pending human review",
+  "assessed_at": "2026-11-18",
+  "paper_id": "paper-045",
+  "outcome": "covered_by_existing",
+  "claims": [
+    "Normalisation methods for scRNA-seq differ in clustering accuracy and resource use across seven datasets."
+  ],
+  "candidate_visuals": [
+    "Benchmark scores per method (Figs. 1, 5)",
+    "UMAP coloured by cluster (Fig. 2)",
+    "Marker-gene violins (Fig. 3)",
+    "Resource use (Fig. 6)"
+  ],
+  "evidence": [
+    {
+      "kind": "text",
+      "path": "text/Biomedical_Life_Sciences/PMC12714245__Single_cell_RNA_seq_data_normalization_A_benchmarking_study.txt",
+      "sha256": "895e10aae0e13e9afc3dc023a5e69d3cb64d566b76c56fe3e954b433e8530f18",
+      "locator": "line 46",
+      "description": "Data availability: all data in paper and supporting files"
+    },
+    {
+      "kind": "text",
+      "path": "text/Biomedical_Life_Sciences/PMC12714245__Single_cell_RNA_seq_data_normalization_A_benchmarking_study.txt",
+      "sha256": "895e10aae0e13e9afc3dc023a5e69d3cb64d566b76c56fe3e954b433e8530f18",
+      "locator": "line 231",
+      "description": "Fig. 2 UMAP"
+    },
+    {
+      "kind": "text",
+      "path": "text/Biomedical_Life_Sciences/PMC12714245__Single_cell_RNA_seq_data_normalization_A_benchmarking_study.txt",
+      "sha256": "895e10aae0e13e9afc3dc023a5e69d3cb64d566b76c56fe3e954b433e8530f18",
+      "locator": "line 258",
+      "description": "Fig. 3 violin plots"
+    }
+  ],
+  "supported_needs": [
+    {
+      "template": "benchmark_compare@1",
+      "use": "scores per method and dataset"
+    },
+    {
+      "template": "distribution_compare@1",
+      "use": "marker-gene violins"
+    },
+    {
+      "template": "bar_compare@1",
+      "use": "resource use"
+    }
+  ],
+  "gaps": [],
+  "missing_inputs": [],
+  "assumptions": [
+    "Generalisation check (validation split, unseen during template building): partial fit. UMAP/t-SNE embeddings coloured by cluster have no template (scatter_fit has no grouping). Future gap: grouped embedding scatter."
+  ],
+  "fallback": "Original Fig. 2.",
+  "unsupported": [
+    "Embedding scatter coloured by group"
+  ]
+}

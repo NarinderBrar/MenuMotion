@@ -1,0 +1,48 @@
+{
+  "schema": "phase-d-pipeline/reviewed-assessment-v1",
+  "assessor": "Claude Opus 5.5 (agent); pending human review",
+  "assessed_at": "2026-11-18",
+  "paper_id": "paper-024",
+  "outcome": "blocked_missing_input",
+  "claims": [
+    "TQml Simulator speeds up quantum machine learning simulation by choosing gate-application strategies."
+  ],
+  "candidate_visuals": [
+    "Forward-pass timing versus qubits (Figs. 2-5, 7-8)",
+    "Tensor diagrams (Fig. 1) and benchmark circuit (Fig. 6)"
+  ],
+  "evidence": [
+    {
+      "kind": "text",
+      "path": "text/Physics/2506_04891__TQml_Simulator_optimized_simulation_of_quantum_machine_learning.txt",
+      "sha256": "a9d06bc3519c8f0e1606bc0f3f87602294a080263409592bb697acc10bc89022",
+      "locator": "lines 342-676",
+      "description": "Timing figures"
+    },
+    {
+      "kind": "text",
+      "path": "text/Physics/2506_04891__TQml_Simulator_optimized_simulation_of_quantum_machine_learning.txt",
+      "sha256": "a9d06bc3519c8f0e1606bc0f3f87602294a080263409592bb697acc10bc89022",
+      "locator": "whole text",
+      "description": "No data or code availability statement found"
+    }
+  ],
+  "supported_needs": [
+    {
+      "template": "line_reveal@1",
+      "use": "timing versus qubit count if values are supplied"
+    },
+    {
+      "template": "pipeline_trace@1",
+      "use": "circuit layer structure, illustrative"
+    }
+  ],
+  "gaps": [],
+  "missing_inputs": [
+    "Benchmark timing values (not released)"
+  ],
+  "fallback": "Original figures.",
+  "unsupported": [
+    "Timings read from figures"
+  ]
+}

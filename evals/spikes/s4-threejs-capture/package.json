@@ -1,0 +1,8 @@
+{
+  "name": "menumotion-s4-threejs-capture",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "three": "0.180.0"
+  }
+}

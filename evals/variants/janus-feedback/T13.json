@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "id": "T13",
+  "description": "Missing required instructions",
+  "changed_paths": [
+    "instructions.md"
+  ],
+  "expected": {
+    "outcome": "needs_input",
+    "issue": "missing_instructions",
+    "planning_allowed": false,
+    "required_input": "instructions.md"
+  },
+  "staging_only": true
+}

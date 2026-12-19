@@ -1,0 +1,66 @@
+{
+  "project_id": "b91e8ac0-1bd2-441c-a164-fbb1e3087c69",
+  "pack_id": "1b099c56-61f5-4ed0-a4a1-d70612be6ae8",
+  "approved": false,
+  "planning_ready": true,
+  "brief": {
+    "method": "We construct a reproducible two-dimensional active Brownian fixture to study the functional value of delayed steering information. A fuel series contains 180 artificial speed observations. Its generating saturation parameters are v_max = 14 \u03bcm/s and K = 2 wt%.",
+    "problem": "We construct a reproducible two-dimensional active Brownian fixture to study the functional value of delayed steering information.",
+    "findings": [
+      {
+        "text": "Delay is scanned while holding the controller and speed fixed. A decline, plateau or local increase is reported as generated rather than edited into a monotone story.",
+        "evidence_ids": ["ev-1c12bcc983c6b28b2af57103"]
+      },
+      {
+        "text": "Concentration is a data coordinate only; this document contains no experimental handling protocol. Figure 1 gives the deterministic generating curve before observation noise.",
+        "evidence_ids": ["ev-7f13158bdceedfb48919f0dd"]
+      },
+      {
+        "text": "An unweighted nonlinear least-squares fit estimates v_max and K using all 180 rows with positive parameter bounds. Because noise is heteroscedastic and clipping affects zero-fuel observations, covariance-based standard errors are descriptive.",
+        "evidence_ids": ["ev-f4f56f4e206fbf108f90c67a"]
+      },
+      {
+        "text": "The generated speed data fit v_max = 14.106 \u03bcm/s and K = 2.013 wt%, compared with assigned values of 14 \u03bcm/s and 2 wt%. Figure 4 uses the fitted curve; Figure 1 uses the generating curve.",
+        "evidence_ids": ["ev-8ba1aaa6b4fc5712fc7f8ffa"]
+      },
+      {
+        "text": "The MSD is an ensemble displacement from the initial position, not a time-averaged overlapping-lag estimator. With v and D_t fixed, fitting Equation 3 to the ensemble means yields \u03c4_R = 2.578 s; the assigned value remains 2.58 s.",
+        "evidence_ids": ["ev-0b000da5d4a0621ca1b28655"]
+      },
+      {
+        "text": "For a free swimmer, the heading correlation is exp(\u2212t/\u03c4_R), shown in Figure 6 [2,3]. This is an analytical property of rotational diffusion with u = 0.",
+        "evidence_ids": ["ev-5e1547ace68cbf57de6a937a"]
+      },
+      {
+        "text": "For heading_age, G = 0.936 at zero age, -0.029 at 0.5 \u03c4_R and 0.015 at 3 \u03c4_R. Figure 7 shows all three conditions with bootstrap intervals.",
+        "evidence_ids": ["ev-54a94e6dfc0fcf372ddc9940"]
+      },
+      {
+        "text": "The useful age of a measurement depends on which state component is delayed, actuator limits, target geometry and the performance metric. These synthetic runs do not establish a universal information lifetime.",
+        "evidence_ids": ["ev-812d460fa78a0c4b54d743d3"]
+      }
+    ],
+    "limitations": [
+      "No particle was fabricated, no chemical experiment was conducted, and no human participant was involved. The fictional author names do not identify real researchers.",
+      "Collective effects such as motility-induced phase separation [9] are outside this single-particle model. We do not infer them from the trajectories here.",
+      "Clipping makes the zero-fuel distribution positively biased; it does not imply propulsion without fuel. Each row carries n_frames = 1200 and temperature_C = 25 as assigned metadata, not a real tracking record.",
+      "The displayed paths are chosen by particle index, not by whether they support a preferred narrative. Curved paths arise from orientation diffusion and translational noise.",
+      "Requested delay is a multiple of \u03c4_R and is rounded to the nearest integration step. Before t = 0, history is held at the initial state; no stationary prehistory is assumed.",
+      "Figure 5 shows mean \u00b1 1.96 standard errors across independent particles at selected times. These approximate pointwise intervals do not account for simultaneous comparisons.",
+      "Survival is the not-yet-captured fraction, including trials censored at the horizon. It is a navigation statistic, not particle viability.",
+      "No full step-size convergence study was performed. Bootstrap intervals cover sampling uncertainty only. Analytical agreement for free motion does not validate the controlled dynamics."
+    ],
+    "content_hash": "sha256:23618bfef2f0224965f739776180bda8f0069f2496e32ab2e26ad93dd54c1e20",
+    "schema_version": "1.0.0",
+    "unresolved_questions": [
+      "A partial source line was excluded; complete quotations remain available.",
+      "Source-verified draft; author review is required before approval."
+    ]
+  },
+  "grounding": {
+    "from_pack_id": "4948f5ee-3140-4276-96dc-ab683b1de192",
+    "new_model_calls": 0,
+    "source_quotes_reverified": true,
+    "reused_audited_classifications": true
+  }
+}

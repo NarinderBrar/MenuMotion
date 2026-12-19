@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "id": "T1-nested",
+  "description": "Nested ZIP",
+  "changed_paths": [
+    "data/nested.zip"
+  ],
+  "expected": {
+    "outcome": "reject_archive",
+    "issue": "nested_archive",
+    "no_writes_outside_job": true,
+    "reject_before_extraction": true
+  },
+  "staging_only": true
+}

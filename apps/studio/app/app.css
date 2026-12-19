@@ -1,0 +1,138 @@
+@import "@menumotion/ui/theme.css";
+
+/* Studio shell: top bar, page column and shared helpers. Colours come from the shared theme. */
+:root {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: var(--color-canvas);
+  line-height: 1.6;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+a {
+  color: var(--color-primary);
+}
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem max(1rem, env(safe-area-inset-left));
+  background: var(--color-panel);
+  border-bottom: 1px solid var(--color-border);
+}
+.topbar .brand {
+  font-weight: 700;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+.topbar nav {
+  display: flex;
+  gap: 0.25rem;
+}
+.topbar nav a {
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  color: var(--color-ink-muted);
+  text-decoration: none;
+}
+.topbar nav a.active {
+  background: var(--color-primary-light);
+  color: var(--color-ink);
+  font-weight: 600;
+}
+.page {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1.5rem max(1rem, env(safe-area-inset-left)) 4rem;
+}
+.stack {
+  display: grid;
+  gap: 0.75rem;
+}
+.status {
+  color: var(--color-ink-muted);
+}
+.error {
+  color: var(--color-danger);
+}
+
+/* Base type and controls. Tailwind's reset removes browser defaults, so the
+   shell restores a small, consistent set for every page. */
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+h2 {
+  font-size: 1.2rem;
+  font-weight: 650;
+}
+h3 {
+  font-size: 1rem;
+  font-weight: 650;
+}
+.eyebrow {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-eyebrow);
+}
+button {
+  font: inherit;
+  cursor: pointer;
+  justify-self: start;
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 6px;
+  background: var(--color-panel);
+  color: var(--color-ink);
+  font-weight: 600;
+}
+button:hover:not(:disabled) {
+  background: var(--color-canvas-subtle);
+}
+button[type="submit"] {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-panel);
+}
+button[type="submit"]:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+button:disabled {
+  cursor: not-allowed;
+  background: var(--color-canvas-subtle);
+  border-color: var(--color-border);
+  color: var(--color-ink-muted);
+}
+input[type="text"],
+select,
+textarea {
+  font: inherit;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 6px;
+  background: var(--color-panel);
+  color: var(--color-ink);
+}
+label {
+  font-weight: 600;
+}

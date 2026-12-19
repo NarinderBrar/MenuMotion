@@ -1,0 +1,142 @@
+name: Checks
+on:
+  workflow_dispatch:
+concurrency:
+  group: checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  check:
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.7"
+          enable-cache: true
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils
+      - run: make setup
+      - run: make check
+
+  integration:
+    timeout-minutes: 30
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.7"
+          enable-cache: true
+      - run: docker compose config --quiet
+      - run: make stack-up
+      - run: make integration
+      - run: make security-setup
+      - run: make security-image IMAGE=menumotion-services:local
+      - name: Scan database and object-store images
+        run: |
+          docker compose config --format json | python3 -c '
+          import json, subprocess, sys
+          services = json.load(sys.stdin)["services"]
+          for name in ("postgres", "object-store"):
+              subprocess.run(["python3", "scripts/security_scan.py", "image", "--image", services[name]["image"]], check=True)
+          '
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-integration
+          path: .cache/security/reports/
+          include-hidden-files: true
+          retention-days: 7
+          if-no-files-found: ignore
+      - if: failure()
+        run: docker compose logs --no-color
+      - if: always()
+        run: docker compose down --volumes
+
+  cpu-sandbox:
+    timeout-minutes: 40
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: make cpu-build
+      - run: sudo bash scripts/install-gvisor.sh
+      - run: make cpu-smoke
+      - run: make security-setup
+      - run: make security-image IMAGE=menumotion-cpu:local
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-cpu
+          path: .cache/security/reports/
+          include-hidden-files: true
+          retention-days: 7
+          if-no-files-found: ignore
+
+  dependencies:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: make security-setup
+      - run: make workflow-lint
+      - run: make security-self-test
+      - run: make security-dependencies
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-dependencies
+          path: .cache/security/reports/
+          include-hidden-files: true
+          retention-days: 7
+          if-no-files-found: ignore
+
+  secrets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: make security-setup
+      - run: make security-secrets
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-secrets
+          path: .cache/security/reports/
+          include-hidden-files: true
+          retention-days: 7
+          if-no-files-found: ignore
+
+  ci-gate:
+    name: CI gate
+    if: always()
+    needs: [check, fixture, integration, cpu-sandbox, dependencies, secrets]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/check_ci_gate.py
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}
+
+  fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.7"
+          enable-cache: true
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils
+      - run: make fixture-verify
+      - run: make fixture-variants
+      - run: make scorer-check

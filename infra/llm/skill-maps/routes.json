@@ -1,0 +1,79 @@
+{
+  "brief": {
+    "root": "scientific-brief-writer",
+    "web": true,
+    "max_turns": 4,
+    "children": []
+  },
+  "director": {
+    "root": "scientific-video-director",
+    "web": false,
+    "max_turns": 4,
+    "children": [
+      {
+        "path": "scientific-video-director/references/storyboard-template.md",
+        "covers": "the storyboard table layout and a worked shot list",
+        "when": "writing a shot list and unsure of the layout or pacing"
+      },
+      {
+        "path": "manim-scientific/SKILL.md",
+        "covers": "what Manim draws well: equations, 2D mechanisms, vector fields, data reveals",
+        "when": "unsure whether a scene suits Manim"
+      },
+      {
+        "path": "blender-scientific/SKILL.md",
+        "covers": "what Blender draws well: 3D hero objects, micro-scale materials and light",
+        "when": "unsure whether a scene suits Blender Workbench or Cycles"
+      }
+    ]
+  },
+  "manim": {
+    "root": "manim-scientific",
+    "web": false,
+    "max_turns": 3,
+    "children": [
+      {
+        "path": "manim-scientific/references/manim-patterns.md",
+        "covers": "tested Manim patterns: layouts, progressive reveals, arrows, labels",
+        "when": "building a layout or animation the core rules do not cover"
+      }
+    ]
+  },
+  "blender": {
+    "root": "blender-scientific",
+    "web": false,
+    "max_turns": 3,
+    "children": [
+      {
+        "path": "blender-scientific/references/menumotion-blender-specs.md",
+        "covers": "MenuMotion scale, units, object sizes and camera framing for micro scenes",
+        "when": "sizing objects or framing a micro-scale structure"
+      },
+      {
+        "path": "lighting/SKILL.md",
+        "covers": "key, fill and rim light rigs and mood lighting",
+        "when": "lighting a Cycles hero scene"
+      },
+      {
+        "path": "materials/SKILL.md",
+        "covers": "PBR recipes for metal, glass, plastic and procedural surfaces",
+        "when": "a surface needs more than a flat colour"
+      },
+      {
+        "path": "lookdev/SKILL.md",
+        "covers": "checking that shading reads correctly from the camera",
+        "when": "glass, liquid or translucent biological material must read clearly"
+      },
+      {
+        "path": "camera-cinematography/SKILL.md",
+        "covers": "framing, lenses and camera moves",
+        "when": "the camera moves around or into a structure"
+      },
+      {
+        "path": "animation/SKILL.md",
+        "covers": "keyframes, easing and mechanical motion",
+        "when": "motion needs easing, cycles or several timed parts"
+      }
+    ]
+  }
+}

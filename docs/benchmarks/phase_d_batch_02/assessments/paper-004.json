@@ -1,0 +1,70 @@
+{
+  "schema": "phase-d-pipeline/reviewed-assessment-v1",
+  "assessor": "Claude Opus 5.5 (agent); pending human review",
+  "assessed_at": "2026-11-18",
+  "paper_id": "paper-004",
+  "outcome": "blocked_missing_input",
+  "claims": [
+    "Segmentation-guided sampling yields more diverse MRI reconstructions than repeated sampling, giving tighter upper/lower segmentation bounds."
+  ],
+  "candidate_visuals": [
+    "Side-by-side reconstructions with segmentation overlays (Fig. 1 motivation)",
+    "Upper/lower bound segmentation comparison across acceleration factors"
+  ],
+  "evidence": [
+    {
+      "kind": "text",
+      "path": "text/AI/2407_18026__Segmentation_guided_MRI_reconstruction_for_meaningfully_diverse_reconstructions.txt",
+      "sha256": "1b3fbbbfd3c7cc69990188871329727c2783f9584b5fdecfb660fbe26922a3e8",
+      "locator": "lines 30-31",
+      "description": "Code is available at github.com/NikolasMorshuis/SGR"
+    },
+    {
+      "kind": "text",
+      "path": "text/AI/2407_18026__Segmentation_guided_MRI_reconstruction_for_meaningfully_diverse_reconstructions.txt",
+      "sha256": "1b3fbbbfd3c7cc69990188871329727c2783f9584b5fdecfb660fbe26922a3e8",
+      "locator": "line 319",
+      "description": "Trained/tested on SKM-TEA"
+    },
+    {
+      "kind": "text",
+      "path": "text/AI/2407_18026__Segmentation_guided_MRI_reconstruction_for_meaningfully_diverse_reconstructions.txt",
+      "sha256": "1b3fbbbfd3c7cc69990188871329727c2783f9584b5fdecfb660fbe26922a3e8",
+      "locator": "lines 53-67",
+      "description": "Fig. 1 caption: RR vs SGR with segmentation"
+    }
+  ],
+  "supported_needs": [
+    {
+      "template": "figure_callout@1",
+      "use": "present the published Fig. 1 panels as original figures"
+    },
+    {
+      "template": "image_compare@1",
+      "use": "compare published reconstruction panels once bound as figures, not as data"
+    }
+  ],
+  "gaps": [
+    {
+      "gap_key": "mask_guided_image_comparison",
+      "reason": "no native reconstructions or masks are supplied",
+      "smallest_reusable_capability": "native image comparison with declared masks and image geometry",
+      "supported": "source-bound images plus masks with declared geometry",
+      "unsupported": "masks inferred from rendered figures",
+      "missing_inputs": [
+        "SKM-TEA scans and segmentations (Stanford AIMI data-use agreement; not downloaded)",
+        "reconstruction outputs (would need running the MIT-licensed SGR code with trained weights)"
+      ]
+    }
+  ],
+  "missing_inputs": [
+    "SKM-TEA access under a data-use agreement"
+  ],
+  "blockers": [
+    "Data requires a signed data-use agreement; reconstructions require GPU inference."
+  ],
+  "fallback": "Original published figures via figure_callout@1.",
+  "unsupported": [
+    "Re-deriving masks or reconstructions from figure screenshots"
+  ]
+}

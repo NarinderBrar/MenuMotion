@@ -1,0 +1,49 @@
+{
+  "schema": "phase-d-pipeline/reviewed-assessment-v1",
+  "assessor": "Claude Opus 5.5 (agent); pending human review",
+  "assessed_at": "2026-11-18",
+  "paper_id": "paper-012",
+  "outcome": "blocked_missing_input",
+  "claims": [
+    "PHIMATS implements phase-field finite-element formulations for hydrogen-material interaction."
+  ],
+  "candidate_visuals": [
+    "Finite-element mesh with crack-tip refinement",
+    "Concentration and stress fields on the mesh"
+  ],
+  "evidence": [
+    {
+      "kind": "text",
+      "path": "text/Mathematics/2502_16283__Finite_Element_Theory_for_PHIMATS.txt",
+      "sha256": "8b368f2aef7dedece7e04f765922edb1eb7af057109257a3b08484f1748c94b6",
+      "locator": "lines 12-16",
+      "description": "PHIMATS GitHub repository with CaseStudies"
+    },
+    {
+      "kind": "text",
+      "path": "text/Mathematics/2502_16283__Finite_Element_Theory_for_PHIMATS.txt",
+      "sha256": "8b368f2aef7dedece7e04f765922edb1eb7af057109257a3b08484f1748c94b6",
+      "locator": "line 1193",
+      "description": "Fig. 1 diffuse crack topology"
+    }
+  ],
+  "supported_needs": [
+    {
+      "template": "mesh_field@1",
+      "use": "triangle mesh with per-element field values"
+    },
+    {
+      "template": "equation_explain@1",
+      "use": "weak-form and phase-field equations"
+    }
+  ],
+  "gaps": [],
+  "missing_inputs": [
+    "Field results on the mesh (the repository ships Abaqus meshes such as CaseStudies/CrackTip/cracktip.inp but no results; producing them requires running the C++/PETSc solver)",
+    "Repository licence (none declared)"
+  ],
+  "fallback": "Equation templates plus original figures.",
+  "unsupported": [
+    "Running third-party solvers during assessment"
+  ]
+}

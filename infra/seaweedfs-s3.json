@@ -1,0 +1,15 @@
+{
+  "identities": [
+    {
+      "name": "local-development",
+      "credentials": [
+        {
+          "accessKey": "menumotion-local",
+          "secretKey": "local-development-only"
+        }
+      ],
+      "actions": ["Admin", "Read", "Write", "List", "Tagging"]
+    }
+  ],
+  "defaultEffect": "Deny"
+}

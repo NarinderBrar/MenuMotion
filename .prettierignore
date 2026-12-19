@@ -1,0 +1,21 @@
+pnpm-lock.yaml
+uv.lock
+.agents/
+.claude/
+.codex/
+.aws/
+evals/fixtures/
+evals/variants/
+*.drawio
+docs/
+scripts/capability_pipeline/*.md
+MenuMotion_Pilot_Requirements.md
+example/
+# Contract generators control the exact bytes checked for drift.
+packages/spec-types/schema/
+packages/spec-types/src/generated.ts
+# Machine-written capture evidence retains Python JSON formatting.
+evals/spikes/s4-threejs-capture/results/*.json
+evals/spikes/s5-lab-iframe/results/*.json
+evals/spikes/s1-s2-blender/results/*.json
+apps/studio/workspace/page-preview.css

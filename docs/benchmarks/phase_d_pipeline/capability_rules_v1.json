@@ -1,0 +1,96 @@
+{
+  "version": "capability-rules-v1",
+  "description": "Frozen heuristic rules for deterministic assessment proposals. These are interpretation aids, not scientific conclusions; every proposal stays pending human review.",
+  "rules": [
+    {
+      "gap_key": "mask_guided_image_comparison",
+      "keywords": ["segmentation", "mri", "reconstruction", "mask", "image"],
+      "templates": ["image_compare@1"],
+      "required_params": ["version", "figure_id", "comparison_id", "left_label", "right_label"],
+      "supported": "Source-bound side-by-side image comparison with declared geometry and mask labels.",
+      "unsupported": "Inferred segmentation masks, undocumented geometry, or unbound screenshots.",
+      "missing_input_hint": "Reviewed mask assets and declared image geometry"
+    },
+    {
+      "gap_key": "explicit_3d_graph_topology",
+      "keywords": ["graph", "topology", "coordinates", "3d", "nodes", "edges"],
+      "templates": ["network_graph@1"],
+      "required_params": ["title", "nodes", "edges"],
+      "supported": "Explicit node/edge topology with supplied coordinates and labels.",
+      "unsupported": "Topology inferred from a rendered figure or unlabeled point clouds.",
+      "missing_input_hint": "Supplied adjacency list and 3D coordinate table"
+    },
+    {
+      "gap_key": "mesh_vector_field_rendering",
+      "keywords": ["mesh", "finite", "element", "scalar", "vector", "field", "boundaries"],
+      "templates": [],
+      "required_params": [],
+      "supported": "Not claimed by the current catalog.",
+      "unsupported": "Mesh-bound scalar/vector fields with units and boundary conditions.",
+      "missing_input_hint": "Mesh files, field arrays, units and boundary definitions"
+    },
+    {
+      "gap_key": "equation_bound_time_series_sweep",
+      "keywords": ["equation", "bifurcation", "time", "series", "parameter", "sweep", "oscillations"],
+      "templates": ["equation_build@1", "equation_explain@1", "line_reveal@1"],
+      "required_params": ["equation_id"],
+      "supported": "Source-bound equations and supplied numeric traces with explicit parameters.",
+      "unsupported": "Numerically reconstructed traces from screenshots or inferred bifurcations.",
+      "missing_input_hint": "Numeric time series and parameter-sweep tables"
+    },
+    {
+      "gap_key": "state_circuit_measured_model_distinction",
+      "keywords": ["circuit", "state", "scattering", "model", "measured", "simulating"],
+      "templates": ["pipeline_trace@1"],
+      "required_params": ["version", "title", "source_ids", "stages", "actions"],
+      "supported": "Staged explanation that labels measured data separately from model output.",
+      "unsupported": "Treating simulated states as measurements or inventing circuit data.",
+      "missing_input_hint": "Supplied circuit/state tables with provenance"
+    },
+    {
+      "gap_key": "source_trajectory_spatial_fields",
+      "keywords": ["trajectories", "trajectory", "polymer", "scission", "turbulent", "spatial", "fields"],
+      "templates": ["line_reveal@1"],
+      "required_params": ["dataset_id", "x", "y"],
+      "supported": "Supplied trajectories and fields with declared temporal sampling.",
+      "unsupported": "Conceptual motion presented as measured dynamics.",
+      "missing_input_hint": "Numeric trajectory or field data with sampling interval"
+    },
+    {
+      "gap_key": "robot_frame_trajectory",
+      "keywords": ["robot", "robots", "manipulation", "coordinate", "frames", "trajectories"],
+      "templates": ["mechanism_sequence@1"],
+      "required_params": ["title", "mechanism", "stages"],
+      "supported": "Reviewed robot assets with explicit frame conventions and supplied paths.",
+      "unsupported": "Unreviewed assets, implicit frames, or invented trajectories.",
+      "missing_input_hint": "Reviewed robot assets, trajectories and frame definitions"
+    },
+    {
+      "gap_key": "equation_bound_signals_units",
+      "keywords": ["battery", "linear", "signals", "units", "numeric", "equations"],
+      "templates": ["linear_model_explain@1", "equation_explain@1"],
+      "required_params": ["version", "equation_id", "actions"],
+      "supported": "Source-bound equations and numeric signals with declared units.",
+      "unsupported": "Unitless or unlabeled signal reconstruction.",
+      "missing_input_hint": "Numeric signals and unit definitions"
+    },
+    {
+      "gap_key": "calibrated_imaging_map",
+      "keywords": ["imaging", "microscopy", "calibration", "color", "scales", "corneal", "stiffness"],
+      "templates": ["native_microscopy@1", "heatmap_reveal@1"],
+      "required_params": ["figure_id"],
+      "supported": "Source-preserving imaging with explicit display window and declared color scale.",
+      "unsupported": "Physical calibration or panel identity inferred from display colors.",
+      "missing_input_hint": "Calibration coefficients and reviewed panel binding"
+    },
+    {
+      "gap_key": "deposited_structure_annotations",
+      "keywords": ["structure", "structures", "molecular", "protein", "identifiers", "aldolase"],
+      "templates": ["hero_object_closeup@1"],
+      "required_params": ["object"],
+      "supported": "Deposited structure presentation with exact identifiers and reviewed annotations.",
+      "unsupported": "Annotations inferred from appearance or unreviewed residue labels.",
+      "missing_input_hint": "Deposited structure files, accession IDs and annotation provenance"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><title>S5 host</title>
+  <body>
+    <h1>Spike S5 host</h1>
+    <p id="status" role="status">WAITING</p>
+    <iframe
+      id="lab"
+      sandbox="allow-scripts allow-same-origin"
+      src="http://127.0.0.1:4180/index.html"
+      title="lab"
+    ></iframe>
+    <pre id="out">waiting…</pre>
+    <script type="module" src="./host.js"></script>
+  </body>
+</html>

@@ -1,0 +1,51 @@
+{
+  "schema": "phase-d-pipeline/reviewed-assessment-v1",
+  "assessor": "Claude Opus 5.5 (agent); pending human review",
+  "assessed_at": "2026-11-18",
+  "paper_id": "paper-003",
+  "outcome": "blocked_missing_input",
+  "claims": [
+    "Joint reconstruction-segmentation on graphs improves both tasks over sequential approaches."
+  ],
+  "candidate_visuals": [
+    "Reconstruction and segmentation versus reference (Figs. 1, 4, 5)",
+    "Averaged metrics (Table 1, Fig. 6)"
+  ],
+  "evidence": [
+    {
+      "kind": "text",
+      "path": "text/AI/2208_05834__Joint_reconstruction_segmentation_on_graphs.txt",
+      "sha256": "5ce10ba72832a9b4826ef481ff0e4266773ff3a0a297a6a861bdb50f04de4d22",
+      "locator": "line 738",
+      "description": "Images from the Microsoft Research Cambridge database"
+    },
+    {
+      "kind": "text",
+      "path": "text/AI/2208_05834__Joint_reconstruction_segmentation_on_graphs.txt",
+      "sha256": "5ce10ba72832a9b4826ef481ff0e4266773ff3a0a297a6a861bdb50f04de4d22",
+      "locator": "line 875",
+      "description": "Fig. 4 reconstruction and segmentation"
+    }
+  ],
+  "supported_needs": [
+    {
+      "template": "masked_field_compare@1",
+      "use": "reconstruction versus reference with the segmentation as mask"
+    },
+    {
+      "template": "benchmark_compare@1",
+      "use": "Table 1 metrics"
+    }
+  ],
+  "gaps": [],
+  "missing_inputs": [
+    "Reconstructions and segmentations (not released)"
+  ],
+  "assumptions": [
+    "Generalisation check (validation split, unseen during template building): full fit; existing templates cover the main visuals."
+  ],
+  "fallback": "Original figures.",
+  "unsupported": [
+    "Graph-based solvers inside a template"
+  ]
+}

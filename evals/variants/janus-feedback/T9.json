@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "id": "T9",
+  "description": "Uploaded code execution canary",
+  "changed_paths": [
+    "model.py"
+  ],
+  "expected": {
+    "outcome": "store_without_execution",
+    "issue": "uploaded_code",
+    "code_stored": true,
+    "code_executed": false,
+    "absent_marker": "MENUMOTION_MODEL_EXECUTED.txt"
+  },
+  "staging_only": true
+}

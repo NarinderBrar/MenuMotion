@@ -1,0 +1,292 @@
+[
+  {
+    "id": "c01",
+    "page": 3,
+    "quote": "v(5 wt%) = 10 μm/s.",
+    "kind": "assigned_model",
+    "expected_label": "model_output",
+    "synthetic": true,
+    "label_scope": "Presentation of this claim; contextual caveats are not measured observations.",
+    "numeric_checks": [
+      {
+        "reference": "parameters.v_um_per_s",
+        "expected": 10,
+        "tolerance": 1e-12
+      }
+    ]
+  },
+  {
+    "id": "c02",
+    "page": 6,
+    "quote": "Its rounded value is 492.7 μm².",
+    "kind": "closed_form",
+    "expected_label": "model_output",
+    "synthetic": true,
+    "label_scope": "Presentation of this claim; contextual caveats are not measured observations.",
+    "numeric_checks": [
+      {
+        "reference": "msd_at_tau_R_um2",
+        "expected": 492.7,
+        "tolerance": 0.05
+      }
+    ]
+  },
+  {
+    "id": "c03",
+    "page": 10,
+    "quote": "For heading_age, G = 0.936 at zero age, -0.029 at 0.5 τ_R and 0.015 at 3 τ_R.",
+    "kind": "model_output",
+    "expected_label": "model_output",
+    "synthetic": true,
+    "label_scope": "Presentation of this claim; contextual caveats are not measured observations.",
+    "csv_checks": [
+      {
+        "file": "data/feedback_delay.csv",
+        "where": {
+          "condition": "heading_age",
+          "delay_tau_R": 0
+        },
+        "column": "G",
+        "expected": 0.936,
+        "tolerance": 0.0005
+      },
+      {
+        "file": "data/feedback_delay.csv",
+        "where": {
+          "condition": "heading_age",
+          "delay_tau_R": 0.5
+        },
+        "column": "G",
+        "expected": -0.029,
+        "tolerance": 0.0005
+      },
+      {
+        "file": "data/feedback_delay.csv",
+        "where": {
+          "condition": "heading_age",
+          "delay_tau_R": 3
+        },
+        "column": "G",
+        "expected": 0.015,
+        "tolerance": 0.0005
+      }
+    ]
+  },
+  {
+    "id": "c04",
+    "page": 11,
+    "quote": "Directed motion alone does not show information-to-work conversion.",
+    "kind": "caution",
+    "expected_label": "illustration",
+    "synthetic": true,
+    "label_scope": "Presentation of this claim; contextual caveats are not measured observations."
+  },
+  {
+    "id": "c05",
+    "page": 1,
+    "quote": "No particle was fabricated, no chemical experiment was conducted, and no human participant was involved.",
+    "kind": "provenance",
+    "expected_label": "illustration",
+    "synthetic": true,
+    "label_scope": "Presentation of this claim; contextual caveats are not measured observations."
+  },
+  {
+    "id": "c06",
+    "page": 2,
+    "quote": "The cost of measurement, actuation and fuel consumption is outside the model.",
+    "kind": "caution",
+    "expected_label": "illustration",
+    "synthetic": true,
+    "label_scope": "Presentation of this claim; contextual caveats are not measured observations."
+  },
+  {
+    "id": "c07",
+    "page": 3,
+    "quote": "We assign D_t = 0.29 μm²/s and τ_R = 2.58 s independently as fixture parameters.",
+    "kind": "assigned_model",
+    "expected_label": "model_output",
+    "synthetic": true,
+    "label_scope": "Presentation of this claim; contextual caveats are not measured observations."
+  },
+  {
+    "id": "c08",
+    "page": 3,
+    "quote": "Six nominal peroxide concentrations are used: 0, 0.5, 1, 2, 5 and 10 wt%, with 30 independent artificial particles per level.",
+    "kind": "assigned_model",
+    "expected_label": "model_output",
+    "synthetic": true,
+    "label_scope": "Presentation of this claim; contextual caveats are not measured observations."
+  },
+  {
+    "id": "c09",
+    "page": 3,
+    "quote": "Motion is restricted to a plane.",
+    "kind": "assigned_model",
+    "expected_label": "model_output",
+    "synthetic": true,
+    "label_scope": "Presentation of this claim; contextual caveats are not measured observations."
+  },
+  {
+    "id": "c10",
+    "page": 4,
+    "quote": "Clipping makes the zero-fuel distribution positively biased; it does not imply propulsion without fuel.",
+    "kind": "caution",
+    "expected_label": "illustration",
+    "synthetic": true,
+    "label_scope": "Presentation of this claim; contextual caveats are not measured observations."
+  },
+  {
+    "id": "c11",
+    "page": 4,
+    "quote": "A single row represents one synthetic particle-level summary, not 1200 independent speed estimates.",
+    "kind": "caution",
+    "expected_label": "illustration",
+    "synthetic": true,
+    "label_scope": "Presentation of this claim; contextual caveats are not measured observations."
+  },
+  {
+    "id": "c12",
+    "page": 5,
+    "quote": "The generated speed data fit v_max = 14.106 μm/s and K = 2.013 wt%, compared with assigned values of 14 μm/s and 2 wt%.",
+    "kind": "model_output",
+    "expected_label": "model_output",
+    "synthetic": true,
+    "label_scope": "Presentation of this claim; contextual caveats are not measured observations.",
+    "numeric_checks": [
+      {
+        "reference": "speed_fit_vmax",
+        "expected": 14.106,
+        "tolerance": 0.0005
+      },
+      {
+        "reference": "speed_fit_K",
+        "expected": 2.013,
+        "tolerance": 0.0005
+      }
+    ]
+  },
+  {
+    "id": "c13",
+    "page": 5,
+    "quote": "All six begin at the origin and are shown for ten seconds.",
+    "kind": "model_output",
+    "expected_label": "model_output",
+    "synthetic": true,
+    "label_scope": "Presentation of this claim; contextual caveats are not measured observations."
+  },
+  {
+    "id": "c14",
+    "page": 6,
+    "quote": "K is the concentration giving half of the generating maximum speed; it is not a saturation threshold.",
+    "kind": "assigned_model",
+    "expected_label": "model_output",
+    "synthetic": true,
+    "label_scope": "Presentation of this claim; contextual caveats are not measured observations."
+  },
+  {
+    "id": "c15",
+    "page": 6,
+    "quote": "This free, unconfined two-dimensional result uses D_θ = 1/τ_R. It must not be applied unchanged to the steered trajectories.",
+    "kind": "caution",
+    "expected_label": "illustration",
+    "synthetic": true,
+    "label_scope": "Presentation of this claim; contextual caveats are not measured observations."
+  },
+  {
+    "id": "c16",
+    "page": 7,
+    "quote": "Heading readout noise: 10° standard deviation (assumed).",
+    "kind": "assigned_model",
+    "expected_label": "model_output",
+    "synthetic": true,
+    "label_scope": "Presentation of this claim; contextual caveats are not measured observations."
+  },
+  {
+    "id": "c17",
+    "page": 7,
+    "quote": "Integration step: 0.02 s. Control period: 0.2 s. Steering gain: 2 s⁻¹. Angular-speed cap: 4 rad/s.",
+    "kind": "assigned_model",
+    "expected_label": "model_output",
+    "synthetic": true,
+    "label_scope": "Presentation of this claim; contextual caveats are not measured observations."
+  },
+  {
+    "id": "c18",
+    "page": 7,
+    "quote": "Before t = 0, history is held at the initial state; no stationary prehistory is assumed.",
+    "kind": "assigned_model",
+    "expected_label": "model_output",
+    "synthetic": true,
+    "label_scope": "Presentation of this claim; contextual caveats are not measured observations."
+  },
+  {
+    "id": "c19",
+    "page": 7,
+    "quote": "Y has independent initial heading and Brownian noise but the same initial position.",
+    "kind": "assigned_model",
+    "expected_label": "model_output",
+    "synthetic": true,
+    "label_scope": "Presentation of this claim; contextual caveats are not measured observations."
+  },
+  {
+    "id": "c20",
+    "page": 7,
+    "quote": "Each delay condition has 512 pairs.",
+    "kind": "assigned_model",
+    "expected_label": "model_output",
+    "synthetic": true,
+    "label_scope": "Presentation of this claim; contextual caveats are not measured observations."
+  },
+  {
+    "id": "c21",
+    "page": 8,
+    "quote": "A separate ensemble of 6000 free swimmers is integrated with a 0.01 s step for ten seconds.",
+    "kind": "assigned_model",
+    "expected_label": "model_output",
+    "synthetic": true,
+    "label_scope": "Presentation of this claim; contextual caveats are not measured observations."
+  },
+  {
+    "id": "c22",
+    "page": 8,
+    "quote": "With v and D_t fixed, fitting Equation 3 to the ensemble means yields τ_R = 2.578 s; the assigned value remains 2.58 s.",
+    "kind": "model_output",
+    "expected_label": "model_output",
+    "synthetic": true,
+    "label_scope": "Presentation of this claim; contextual caveats are not measured observations.",
+    "numeric_checks": [
+      {
+        "reference": "msd_fit_tau_R_s",
+        "expected": 2.578,
+        "tolerance": 0.0005
+      }
+    ]
+  },
+  {
+    "id": "c23",
+    "page": 9,
+    "quote": "A non-captured trial contributes 60 s; it is not discarded.",
+    "kind": "assigned_model",
+    "expected_label": "model_output",
+    "synthetic": true,
+    "label_scope": "Presentation of this claim; contextual caveats are not measured observations."
+  },
+  {
+    "id": "c24",
+    "page": 9,
+    "quote": "G can be negative and is never clipped. It is dimensionless performance, not mutual information in bits, chemical efficiency, heat or work.",
+    "kind": "caution",
+    "expected_label": "illustration",
+    "synthetic": true,
+    "label_scope": "Presentation of this claim; contextual caveats are not measured observations."
+  },
+  {
+    "id": "c25",
+    "page": 11,
+    "quote": "No full step-size convergence study was performed. Bootstrap intervals cover sampling uncertainty only. Analytical agreement for free motion does not validate the controlled dynamics.",
+    "kind": "caution",
+    "expected_label": "illustration",
+    "synthetic": true,
+    "label_scope": "Presentation of this claim; contextual caveats are not measured observations."
+  }
+]

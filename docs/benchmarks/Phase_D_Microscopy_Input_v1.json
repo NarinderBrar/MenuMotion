@@ -1,0 +1,52 @@
+{
+  "version": "phase-d-microscopy-input-benchmark-v1",
+  "batch_id": "D-09",
+  "collection_id": "paper-042",
+  "paper_title": "A framework to enhance the signal-to-noise ratio for quantitative fluorescence microscopy.",
+  "paper_doi": "10.1371/journal.pone.0330718",
+  "paper_pdf": "$MENUMOTION_DATA/Papers_50_Diverse/Biomedical_Life_Sciences/PMC12410790__A_framework_to_enhance_the_signal_to_noise_ratio_for_quantitative_fluorescence_microscopy.pdf",
+  "paper_sha256": "sha256:6e283ed6d1d74760159be20db15352841b5780a7f65e2b059b6c451a30631552",
+  "dataset_doi": "10.7910/DVN/EQ27DS",
+  "dataset_version": "1.1",
+  "dataset_license": "CC0-1.0",
+  "repository_file_id": 11885912,
+  "repository_filename": "20240123-mch_dblem-cells-6sexp-L1.tif",
+  "repository_md5": "8d773f021afa3c994c6dbc47f7b328c9",
+  "source_url": "https://dataverse.harvard.edu/api/access/datafile/11885912",
+  "source_sha256": "sha256:5e41f9bb64b3f63126da2d1520abe6c3fe9ebc6a9f732d74a6ac996dcd360f25",
+  "source_bytes": 689794,
+  "window": {
+    "low": 4096,
+    "high": 24576
+  },
+  "window_selection": "Explicit diagnostic display window; not an inferred detector calibration or analysis threshold",
+  "expected_dimensions": [
+    652,
+    492
+  ],
+  "expected_native_range": [
+    4295,
+    22981
+  ],
+  "expected_clipped_below": 0,
+  "expected_clipped_above": 0,
+  "figure_id": "microscopy-d09-l1",
+  "source_label": "mCherry Double Em L1",
+  "workbook_sheet": "Fig3f",
+  "workbook_row": 19,
+  "workbook_condition": "Double Em, cells",
+  "workbook_location": "L1",
+  "figure_mapping": "Underlying raw image contributing to Fig 3F (mCherry, Double Em, with cells, L1) in rawdata.xlsx sheet Fig3f row 19; it is not itself the displayed figure panel.",
+  "guided_focus": {
+    "region": [0.3, 0.25, 0.4, 0.4],
+    "start": 0.12,
+    "end": 0.35,
+    "return_start": 0.65,
+    "return_end": 0.88,
+    "narration_anchor": "the Double Em mCherry cells field at L1"
+  },
+  "production_template": "native_microscopy@1",
+  "production_template_available": true,
+  "physical_pixel_calibration": "not reviewed; no physical scale asserted",
+  "acceptance_scope": "native TIFF input, disclosed display preview, and bounded source-preserving guided view; author acceptance pending"
+}

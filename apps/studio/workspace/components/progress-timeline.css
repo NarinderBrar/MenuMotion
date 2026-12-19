@@ -1,0 +1,104 @@
+/* Shared task timeline for input checks and storyboard creation. */
+.intake-stepper-wrap {
+  width: 100%;
+  padding: 1.25rem 0 0.5rem;
+}
+
+.intake-stepper {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  position: relative;
+}
+
+.stepper-item {
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.stepper-track-line {
+  position: absolute;
+  top: 14px;
+  right: 50%;
+  width: 100%;
+  height: 2px;
+  background: #1e293b;
+  z-index: 1;
+}
+
+.stepper-item.done + .stepper-item .stepper-track-line {
+  background: #2563eb;
+}
+
+.stepper-node-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2;
+  position: relative;
+}
+
+.stepper-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: #0b0f17;
+  border: 2px solid #334155;
+  color: #64748b;
+  transition: all 0.2s ease;
+}
+
+.stepper-item.done .stepper-circle {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+.stepper-item.active .stepper-circle {
+  background: #0b0f17;
+  border-color: #38bdf8;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
+}
+
+.stepper-item.active .active-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #38bdf8;
+}
+
+.stepper-item.failed .stepper-circle {
+  background: #ef4444;
+  border-color: #ef4444;
+  color: #fff;
+}
+
+.stepper-label {
+  margin-top: 0.55rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #64748b;
+  max-width: 110px;
+  line-height: 1.3;
+}
+
+.stepper-item.done .stepper-label {
+  color: #94a3b8;
+}
+
+.stepper-item.active .stepper-label {
+  color: #f8fafc;
+  font-weight: 600;
+}

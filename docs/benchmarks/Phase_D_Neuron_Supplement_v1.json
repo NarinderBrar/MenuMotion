@@ -1,0 +1,66 @@
+{
+  "version": "phase-d-neuron-supplement-review-v1",
+  "batch_id": "D-08",
+  "paper_doi": "10.1371/journal.pone.0318009",
+  "source_url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0318009.s001&type=supplementary",
+  "archive_sha256": "sha256:83b79cdc47a9fcf73cb53f9e38d6d5a542b3df368209ce754a3691d7a2310ca9",
+  "archive_bytes": 678926,
+  "files": [
+    {
+      "path": "Data_avaliabilty/1 .Memristor_model (Verilog-A code)/Memristor_model (Verilog-A code).pdf",
+      "bytes": 113315
+    },
+    {
+      "path": "Data_avaliabilty/1 .Memristor_model (Verilog-A code)/Memristor_values.pdf",
+      "bytes": 26287
+    },
+    {
+      "path": "Data_avaliabilty/2. Cadence_Design files/mema2t2m/schematic/data.dm",
+      "bytes": 3524
+    },
+    {
+      "path": "Data_avaliabilty/2. Cadence_Design files/mema2t2m/schematic/master.tag",
+      "bytes": 35
+    },
+    {
+      "path": "Data_avaliabilty/2. Cadence_Design files/mema2t2m/schematic/sch.oa",
+      "bytes": 37564
+    },
+    {
+      "path": "Data_avaliabilty/2. Cadence_Design files/mema2t2m/schematic/sch.oa-",
+      "bytes": 37548
+    },
+    {
+      "path": "Data_avaliabilty/2. Cadence_Design files/mema2t2m/schematic/sch.oa.cdslck",
+      "bytes": 680
+    },
+    {
+      "path": "Data_avaliabilty/2. Cadence_Design files/mema2t2m/schematic/sch.oa.cdslck.RHEL30.mentorserver.12370",
+      "bytes": 680
+    },
+    {
+      "path": "Data_avaliabilty/2. Cadence_Design files/mema2t2m/schematic/thumbnail_128x128.png",
+      "bytes": 1493
+    },
+    {
+      "path": "Data_avaliabilty/3. Screenshots of cirucits_and_results/memristor.png",
+      "bytes": 108244
+    },
+    {
+      "path": "Data_avaliabilty/3. Screenshots of cirucits_and_results/ML neuron network with DTDM.png",
+      "bytes": 126981
+    },
+    {
+      "path": "Data_avaliabilty/3. Screenshots of cirucits_and_results/Output_waveform_ML neuron with DT1M.png",
+      "bytes": 197395
+    },
+    {
+      "path": "Data_avaliabilty/3. Screenshots of cirucits_and_results/Output_waveform_ML neuron with DTDM.png",
+      "bytes": 185729
+    }
+  ],
+  "assessment": "Circuit assets, model documentation and screenshots; no numeric waveform files in a supported time-series format",
+  "source_status": "missing_numeric_waveform_data",
+  "digitisation_enabled": false,
+  "reconstruction_ready": false
+}

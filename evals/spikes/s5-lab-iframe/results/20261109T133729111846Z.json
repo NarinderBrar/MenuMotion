@@ -1,0 +1,239 @@
+{
+  "spike": "S5",
+  "timestamp": "2026-11-09T13:37:26.763289+00:00",
+  "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.39",
+  "playwright": "1.56.0",
+  "status": "passed",
+  "task_1_8": "partial",
+  "safari": {
+    "status": "not_tested",
+    "reason": "Actual Safari/macOS unavailable; WebKit is supplemental"
+  },
+  "browsers": [
+    {
+      "browser": "chrome",
+      "status": "passed",
+      "is_actual_safari": false,
+      "version": "157.0.8103.38",
+      "host_csp": "default-src 'none'; base-uri 'none'; frame-src http://127.0.0.1:4180; script-src 'self'; connect-src 'self'; style-src 'self'",
+      "report": {
+        "spike": "S5",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+        "timestamp": "2026-11-09T13:37:27.164Z",
+        "checks": [
+          {
+            "name": "parent DOM isolated",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "bundled stylesheet loaded",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "built worker computes",
+            "pass": true,
+            "detail": "{\"type\":\"pong\",\"value\":42}"
+          },
+          {
+            "name": "inline script blocked",
+            "pass": true,
+            "detail": "script-src-elem: inline"
+          },
+          {
+            "name": "eval blocked",
+            "pass": true,
+            "detail": "EvalError required; forbidden code must not run"
+          },
+          {
+            "name": "blob worker blocked",
+            "pass": true,
+            "detail": "worker-src: blob"
+          },
+          {
+            "name": "cross-origin fetch blocked",
+            "pass": true,
+            "detail": "connect-src: http://127.0.0.1:4181/forbidden-probe"
+          }
+        ]
+      },
+      "lab_csp": "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors http://127.0.0.1:4181; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'",
+      "sandbox": "allow-scripts allow-same-origin",
+      "host_message_guards": {
+        "origin": true,
+        "source": true,
+        "schema": true,
+        "accepted_unchanged": true
+      },
+      "lab_message_guards": {
+        "origin": true,
+        "source": true,
+        "schema": true,
+        "accepted_unchanged": true
+      },
+      "real_postmessage_schema_rejection": true,
+      "real_postmessage_origin_rejection": true,
+      "loaded_assets": [
+        "http://127.0.0.1:4180/index.html",
+        "http://127.0.0.1:4180/lab.css",
+        "http://127.0.0.1:4180/lab.js",
+        "http://127.0.0.1:4180/protocol.mjs",
+        "http://127.0.0.1:4180/worker.js",
+        "http://127.0.0.1:4181/",
+        "http://127.0.0.1:4181/host.js",
+        "http://127.0.0.1:4181/protocol.mjs"
+      ]
+    },
+    {
+      "browser": "firefox",
+      "status": "passed",
+      "is_actual_safari": false,
+      "version": "142.0.1",
+      "host_csp": "default-src 'none'; base-uri 'none'; frame-src http://127.0.0.1:4180; script-src 'self'; connect-src 'self'; style-src 'self'",
+      "report": {
+        "spike": "S5",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64; rv:142.0) Gecko/20100101 Firefox/142.0",
+        "timestamp": "2026-11-09T13:37:28.227Z",
+        "checks": [
+          {
+            "name": "parent DOM isolated",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "bundled stylesheet loaded",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "built worker computes",
+            "pass": true,
+            "detail": "{\"type\":\"pong\",\"value\":42}"
+          },
+          {
+            "name": "inline script blocked",
+            "pass": true,
+            "detail": "script-src-elem: inline"
+          },
+          {
+            "name": "eval blocked",
+            "pass": true,
+            "detail": "EvalError required; forbidden code must not run"
+          },
+          {
+            "name": "blob worker blocked",
+            "pass": true,
+            "detail": "worker-src: blob"
+          },
+          {
+            "name": "cross-origin fetch blocked",
+            "pass": true,
+            "detail": "connect-src: http://127.0.0.1:4181/forbidden-probe"
+          }
+        ]
+      },
+      "lab_csp": "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors http://127.0.0.1:4181; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'",
+      "sandbox": "allow-scripts allow-same-origin",
+      "host_message_guards": {
+        "origin": true,
+        "source": true,
+        "schema": true,
+        "accepted_unchanged": true
+      },
+      "lab_message_guards": {
+        "origin": true,
+        "source": true,
+        "schema": true,
+        "accepted_unchanged": true
+      },
+      "real_postmessage_schema_rejection": true,
+      "real_postmessage_origin_rejection": true,
+      "loaded_assets": [
+        "http://127.0.0.1:4180/index.html",
+        "http://127.0.0.1:4180/lab.css",
+        "http://127.0.0.1:4180/lab.js",
+        "http://127.0.0.1:4180/protocol.mjs",
+        "http://127.0.0.1:4180/worker.js",
+        "http://127.0.0.1:4181/",
+        "http://127.0.0.1:4181/host.js",
+        "http://127.0.0.1:4181/protocol.mjs"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "status": "passed",
+      "is_actual_safari": false,
+      "version": "26.0",
+      "host_csp": "default-src 'none'; base-uri 'none'; frame-src http://127.0.0.1:4180; script-src 'self'; connect-src 'self'; style-src 'self'",
+      "report": {
+        "spike": "S5",
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15",
+        "timestamp": "2026-11-09T13:37:29.029Z",
+        "checks": [
+          {
+            "name": "parent DOM isolated",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "bundled stylesheet loaded",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "built worker computes",
+            "pass": true,
+            "detail": "{\"type\":\"pong\",\"value\":42}"
+          },
+          {
+            "name": "inline script blocked",
+            "pass": true,
+            "detail": "script-src-elem: inline"
+          },
+          {
+            "name": "eval blocked",
+            "pass": true,
+            "detail": "EvalError required; forbidden code must not run"
+          },
+          {
+            "name": "blob worker blocked",
+            "pass": true,
+            "detail": "worker-src: blob"
+          },
+          {
+            "name": "cross-origin fetch blocked",
+            "pass": true,
+            "detail": "connect-src: http://127.0.0.1:4181/forbidden-probe"
+          }
+        ]
+      },
+      "lab_csp": "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors http://127.0.0.1:4181; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'",
+      "sandbox": "allow-scripts allow-same-origin",
+      "host_message_guards": {
+        "origin": true,
+        "source": true,
+        "schema": true,
+        "accepted_unchanged": true
+      },
+      "lab_message_guards": {
+        "origin": true,
+        "source": true,
+        "schema": true,
+        "accepted_unchanged": true
+      },
+      "real_postmessage_schema_rejection": true,
+      "real_postmessage_origin_rejection": true,
+      "loaded_assets": [
+        "http://127.0.0.1:4180/index.html",
+        "http://127.0.0.1:4180/lab.css",
+        "http://127.0.0.1:4180/lab.js",
+        "http://127.0.0.1:4180/protocol.mjs",
+        "http://127.0.0.1:4180/worker.js",
+        "http://127.0.0.1:4181/",
+        "http://127.0.0.1:4181/host.js",
+        "http://127.0.0.1:4181/protocol.mjs"
+      ]
+    }
+  ]
+}

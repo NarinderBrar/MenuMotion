@@ -1,0 +1,41 @@
+{
+  "schema": "phase-d-pipeline/reviewed-assessment-v1",
+  "assessor": "Claude Opus 5.5 (agent); pending human review",
+  "assessed_at": "2026-11-18",
+  "paper_id": "paper-025",
+  "outcome": "covered_by_existing",
+  "claims": [
+    "Active and passive flows on deformable surfaces shape developmental morphogenesis."
+  ],
+  "candidate_visuals": [
+    "Schematics of geometry-flow interplay (Figs. 1-3)"
+  ],
+  "evidence": [
+    {
+      "kind": "text",
+      "path": "text/Physics/2103_12264__Active_Flows_and_Deformable_Surfaces_in_Development.txt",
+      "sha256": "360bac05b3145135d49cf5118d0023ac673c870d4ebf52776a1a68f7b1c92c57",
+      "locator": "lines 72-430",
+      "description": "Review figures are schematics"
+    }
+  ],
+  "supported_needs": [
+    {
+      "template": "stage_sequence@1",
+      "use": "conceptual sequence, labelled illustration"
+    },
+    {
+      "template": "figure_callout@1",
+      "use": "original schematics"
+    }
+  ],
+  "gaps": [],
+  "missing_inputs": [],
+  "assumptions": [
+    "Generalisation check (validation split, unseen during template building): full fit for its schematic content; no data visuals exist."
+  ],
+  "fallback": "Original schematics.",
+  "unsupported": [
+    "3D deforming surfaces"
+  ]
+}

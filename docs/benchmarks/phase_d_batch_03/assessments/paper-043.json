@@ -1,0 +1,58 @@
+{
+  "schema": "phase-d-pipeline/reviewed-assessment-v1",
+  "assessor": "Claude Opus 5.5 (agent); pending human review",
+  "assessed_at": "2026-11-18",
+  "paper_id": "paper-043",
+  "outcome": "covered_by_existing",
+  "claims": [
+    "In retrograde trans-synaptic degeneration, vascular density ratios track structural (RNFL/GCIPL) ratios."
+  ],
+  "candidate_visuals": [
+    "Structural versus vascular ratio scatter with linear fit (Fig. 3)",
+    "Group comparisons (Tables 1-2)"
+  ],
+  "evidence": [
+    {
+      "kind": "text",
+      "path": "text/Biomedical_Life_Sciences/PMC12671765__Topographic_analysis_of_vascular_changes_in_retrograde_trans_synaptic_degeneration.txt",
+      "sha256": "0e1beb289397405e63e97581dc9e635796040980ea6d67c14de4298881648d4b",
+      "locator": "line 45",
+      "description": "Data availability: all data in paper and supporting files"
+    },
+    {
+      "kind": "text",
+      "path": "text/Biomedical_Life_Sciences/PMC12671765__Topographic_analysis_of_vascular_changes_in_retrograde_trans_synaptic_degeneration.txt",
+      "sha256": "0e1beb289397405e63e97581dc9e635796040980ea6d67c14de4298881648d4b",
+      "locator": "line 258",
+      "description": "Fig. 3 scatterplots of structural versus vascular ratios"
+    },
+    {
+      "kind": "source",
+      "source_id": "paper-043:pone.0337283.s002",
+      "locator": "sheet 1",
+      "description": "Per-subject pRNFL, mGCIPL, pVD and mVD ratios"
+    }
+  ],
+  "supported_needs": [
+    {
+      "template": "scatter_fit@1",
+      "use": "ratio scatter with linear fit from S2",
+      "inputs": [
+        "paper-043:pone.0337283.s002"
+      ]
+    },
+    {
+      "template": "bar_compare@1",
+      "use": "group means from S2"
+    }
+  ],
+  "gaps": [],
+  "missing_inputs": [],
+  "assumptions": [
+    "Ratio units are dimensionless by construction; confirm column definitions against Methods."
+  ],
+  "fallback": "Original Fig. 3.",
+  "unsupported": [
+    "Clinical interpretation beyond the stated correlations"
+  ]
+}

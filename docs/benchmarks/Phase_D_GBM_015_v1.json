@@ -1,0 +1,103 @@
+{
+  "schema": "phase-d-benchmark-v1",
+  "benchmark_id": "Phase_D_GBM_015_v1",
+  "template": "ode_trace@1",
+  "ladder_target": "verified",
+  "paper": {
+    "collection_id": "paper-015",
+    "title": "Stochastic Processes and Diffusion Equations",
+    "licence": "CC BY 4.0"
+  },
+  "source_binding": {
+    "equations": "Equation (10), text line 564: dS_t = mu S_t dt + sigma S_t dW_t, S_0 = s.",
+    "parameters": "Fig. 4 caption (line 574) reads 'mu = 0.5, mu = 0.2 and s = 1'; the second value is taken as sigma = 0.2 (caption typo; needs author confirmation).",
+    "declared_by_benchmark": [
+      "seed 7 with 5 paths (the paper's seed is not stated, so its exact paths cannot be reproduced)",
+      "T = 1 and step 0.002 (not stated in the paper)"
+    ]
+  },
+  "params": {
+    "version": "ode-trace-v1",
+    "equation_id": "paper-015-eq-10",
+    "method": "euler_maruyama",
+    "seed": 7,
+    "paths": 5,
+    "t_end": 1.0,
+    "step": 0.002,
+    "time_unit": "a.u.",
+    "variables": [
+      {
+        "name": "S",
+        "unit": "1",
+        "initial": 1.0,
+        "rhs": [
+          {
+            "params": [
+              "mu"
+            ],
+            "powers": {
+              "S": 1
+            }
+          }
+        ],
+        "noise": [
+          {
+            "params": [
+              "sigma"
+            ],
+            "powers": {
+              "S": 1
+            }
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "mu",
+        "value": 0.5
+      },
+      {
+        "name": "sigma",
+        "value": 0.2
+      }
+    ],
+    "actions": [
+      {
+        "id": "reveal",
+        "kind": "reveal",
+        "start": 0.08,
+        "end": 0.6,
+        "after": [],
+        "targets": [],
+        "narration_anchor": "Each path is one possible price history."
+      },
+      {
+        "id": "emphasize",
+        "kind": "emphasize",
+        "start": 0.66,
+        "end": 0.9,
+        "after": [
+          "reveal"
+        ],
+        "targets": [
+          "S"
+        ],
+        "narration_anchor": "On average the value grows."
+      }
+    ]
+  },
+  "acceptance": {
+    "numeric": "Integrator check: over 480 independent seeded paths the mean of S_T matches the exact GBM expectation s e^{mu T} = 1.6487 within 3 standard errors.",
+    "observed_2026_11_18": "mean S_T = 1.6493 over 480 paths (exact 1.6487; standard error about 0.015)",
+    "not_claimed": [
+      "the paper's specific random paths",
+      "sigma = 0.2 as the author's intent (caption typo)"
+    ]
+  },
+  "labels": {
+    "evidence_label": "model_output",
+    "caption": "one seeded realisation; not data"
+  },
+  "review_state": "pending"
+}

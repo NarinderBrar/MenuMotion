@@ -1,0 +1,68 @@
+{
+  "schema": "phase-d-pipeline/reviewed-assessment-v1",
+  "assessor": "Claude Opus 5.5 (agent); pending human review",
+  "assessed_at": "2026-11-18",
+  "paper_id": "paper-041",
+  "outcome": "blocked_missing_input",
+  "claims": [
+    "SMILE with corneal cross-linking preserves localised Brillouin stiffness better than SMILE alone at 1 month (+0.52% vs -0.50%)."
+  ],
+  "candidate_visuals": [
+    "Brillouin stiffness maps before/after surgery",
+    "Group comparison of mean ± SD stiffness over time (Tables 1-2)"
+  ],
+  "evidence": [
+    {
+      "kind": "text",
+      "path": "text/Biomedical_Life_Sciences/PMC12714255__High_resolution_biomechanical_mapping_of_SMILE_and_SMILE_with_CXL_using_Brillouin_microscopy_Insight.txt",
+      "sha256": "5c132ffae61863162ae206d8b235b26c69ad60fe77ff454212bd7d0c92ef44cd",
+      "locator": "line 66",
+      "description": "Data availability: cannot be shared (South Korean law, hospital policy)"
+    },
+    {
+      "kind": "text",
+      "path": "text/Biomedical_Life_Sciences/PMC12714255__High_resolution_biomechanical_mapping_of_SMILE_and_SMILE_with_CXL_using_Brillouin_microscopy_Insight.txt",
+      "sha256": "5c132ffae61863162ae206d8b235b26c69ad60fe77ff454212bd7d0c92ef44cd",
+      "locator": "lines 300-330",
+      "description": "Table 1 values as mean ± SD"
+    },
+    {
+      "kind": "source",
+      "source_id": "paper-041:pone.0338302.s001",
+      "locator": "whole image",
+      "description": "S1 Fig is a rendered RGB heatmap, not calibrated data"
+    }
+  ],
+  "supported_needs": [
+    {
+      "template": "figure_callout@1",
+      "use": "S1 Fig and published maps as original figures",
+      "inputs": [
+        "paper-041:pone.0338302.s001"
+      ]
+    },
+    {
+      "template": "bar_compare@1",
+      "use": "Table 1-2 summary statistics once transcribed and checked against the PDF"
+    }
+  ],
+  "gaps": [
+    {
+      "gap_key": "calibrated_imaging_map",
+      "reason": "raw Brillouin maps are legally restricted",
+      "smallest_reusable_capability": "calibrated scalar map with declared colour scale and units",
+      "supported": "native calibrated maps with colour-scale metadata",
+      "unsupported": "values read back from RGB heatmap colours",
+      "missing_inputs": [
+        "raw Brillouin maps (legally restricted; not obtainable)"
+      ]
+    }
+  ],
+  "missing_inputs": [
+    "Raw data legally restricted"
+  ],
+  "fallback": "S1 Fig and published figures as original figures; table statistics via bar_compare@1 after transcription review.",
+  "unsupported": [
+    "Recovering stiffness values from heatmap colours"
+  ]
+}

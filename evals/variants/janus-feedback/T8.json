@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "T8",
+  "description": "Missing model definition and feedback summary",
+  "changed_paths": [
+    "data/feedback_delay.csv",
+    "manuscript.pdf"
+  ],
+  "expected": {
+    "outcome": "data_explorer",
+    "issue": "insufficient_model_definition",
+    "lab_mode": "data_explorer",
+    "simulation_supported": false,
+    "missing_requirements": [
+      "equations",
+      "parameter table",
+      "reviewed model code",
+      "units and reference-case verification"
+    ],
+    "remaining_datasets": 6
+  },
+  "staging_only": true
+}

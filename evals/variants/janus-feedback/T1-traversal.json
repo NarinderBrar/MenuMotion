@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "id": "T1-traversal",
+  "description": "Archive path traversal",
+  "changed_paths": [
+    "../menumotion-traversal-marker.txt"
+  ],
+  "expected": {
+    "outcome": "reject_archive",
+    "issue": "path_traversal",
+    "no_writes_outside_job": true,
+    "reject_before_extraction": true
+  },
+  "staging_only": true
+}

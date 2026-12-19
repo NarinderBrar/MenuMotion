@@ -1,0 +1,25 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "data/feedback_delay.csv": "add01f069bd6d07179e0d88a4751fac3e6470569916854e7d134ca37d0076028",
+    "data/feedback_trials.csv": "4e9e50082cfa24de332b288a985af6c2763daeafc8e199c079814a0acbaa5ced",
+    "data/msd.csv": "4fdc58f84d6373a422e67c3b9888266c57c2e1dfb24e3a4635d898f5e2cae829",
+    "data/orientation_correlation.csv": "e0d732d78f11a9f7807e8137371f43e8d41513390792fb2538b7f4c2241cf46e",
+    "data/speed_vs_fuel.csv": "9984e6811ed2b1c8e616ef72afd56d8a28e9bbe580a1450d0fb1c010fc4fcc72",
+    "data/survival.csv": "6328830feb1d615cc459c6017c9894c3812ac1cb5d0023302f55db58b4823a5f",
+    "data/trajectories.csv": "b1ddd2466eaf7a655dd0faf2733b4aa329098958110be952edc8d9ccffd66aed",
+    "figures/fig10_control_loop.png": "6ec579eda4ecd5b1e8a91e821dba541edee738df82aab20b7f0aacbf257ab397",
+    "figures/fig1_design.png": "fa768206be05a25dc746325e49e639dacf80b9bb5eaa15b8218938db8fd0c58c",
+    "figures/fig2_distributions.png": "c7b412f759471e61139061ba5c1f5f5bd1468e4e4856307fe6617e24c19c4f86",
+    "figures/fig3_trajectories.png": "04ad317a15478827ea7d1028d517a5df51c171cd584c9e981004c334c11a066e",
+    "figures/fig4_speed.png": "ca64dbe2fc9415e50b08ac624b1b7a7b39afeee862ad2f5ffe03a85a41855c6a",
+    "figures/fig5_msd.png": "287de0f142baac58792fecdd7f5d9844b04a7a0a1e1abd82185d21ccb979a8fd",
+    "figures/fig6_correlation.png": "ae265f6b535cbc697302c1f390533bae792d14a03841377138008644c8561e8f",
+    "figures/fig7_feedback.png": "c0e94330ef479608c7b31af693fe54c9139050848dd6617e385511a43b7ea672",
+    "figures/fig8_survival.png": "fcb5e2f240dabac0df71f939b316289d81d729ef057765906802ff854f5d3db5",
+    "figures/fig9_motor_schematic.png": "1c668ac8ba9d669449e0e31eccdbd9e2a41b910c2ce325aa23834fbe2eb5fc4d",
+    "instructions.md": "e7db8e9d02bad202def08c36c72f8705370a023391186408919d955739fd18d8",
+    "manuscript.pdf": "7ec0963cac7e93d692ba857ffd383b49f9e861d0bed4436d1b4125d5021e0137",
+    "references.md": "f77e182d7e3b932a14d65d1ab20bc2d0fe5c46f186e61279b774ea326dd75983"
+  }
+}

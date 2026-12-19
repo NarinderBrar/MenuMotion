@@ -1,0 +1,68 @@
+{
+  "schema": "phase-d-pipeline/reviewed-assessment-v1",
+  "assessor": "Claude Opus 5.5 (agent); pending human review",
+  "assessed_at": "2026-11-18",
+  "paper_id": "paper-040",
+  "outcome": "covered_by_existing",
+  "claims": [
+    "Simplified linear battery (BESS) models can admit infeasible simultaneous charge/discharge; a valid inequality (3c) restores accuracy."
+  ],
+  "candidate_visuals": [
+    "Feasible (pc, pd) regions of the exact and simplified models (Figs. 1-2)",
+    "Daily PV and wind profiles used in the case study"
+  ],
+  "evidence": [
+    {
+      "kind": "text",
+      "path": "text/Engineering/2204_08240__Linear_Battery_Models_for_Power_Systems_Analysis.txt",
+      "sha256": "908bafc4cc1e7d6147797abc8ab5b59e746eb03725f25b0a6f4cbfdd8d401c49",
+      "locator": "lines 113-124",
+      "description": "Exact-MILP model (1) and feasible regions in Figs. 1-2"
+    },
+    {
+      "kind": "text",
+      "path": "text/Engineering/2204_08240__Linear_Battery_Models_for_Power_Systems_Analysis.txt",
+      "sha256": "908bafc4cc1e7d6147797abc8ab5b59e746eb03725f25b0a6f4cbfdd8d401c49",
+      "locator": "lines 655-659",
+      "description": "Dataset reference to the author repository"
+    },
+    {
+      "kind": "source",
+      "source_id": "paper-040:BESS_data_illustrative",
+      "locator": "single row",
+      "description": "Illustrative BESS parameters"
+    },
+    {
+      "kind": "source",
+      "source_id": "paper-040:PV_data_TEP",
+      "locator": "725 rows x 24 hours",
+      "description": "Daily PV profiles"
+    }
+  ],
+  "supported_needs": [
+    {
+      "template": "line_reveal@1",
+      "use": "daily PV/wind profiles from the repository CSVs",
+      "inputs": [
+        "paper-040:PV_data_TEP",
+        "paper-040:WG_data_TEP"
+      ]
+    },
+    {
+      "template": "equation_build@1",
+      "use": "BESS model constraints (1)-(4)"
+    }
+  ],
+  "gaps": [],
+  "missing_inputs": [],
+  "assumptions": [
+    "Profile units are per-unit by paper context; not verified against the PDF yet."
+  ],
+  "blockers": [
+    "Repository has no licence: fine for an internal benchmark, but reuse in published output is not cleared."
+  ],
+  "fallback": "Original Figs. 1-2 via figure_callout@1.",
+  "unsupported": [
+    "Feasible-region polygons from linear inequalities (no template; candidate future gap 'linear_constraint_region')"
+  ]
+}

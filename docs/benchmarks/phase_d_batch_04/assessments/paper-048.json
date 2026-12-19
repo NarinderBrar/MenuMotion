@@ -1,0 +1,59 @@
+{
+  "schema": "phase-d-pipeline/reviewed-assessment-v1",
+  "assessor": "Claude Opus 5.5 (agent); pending human review",
+  "assessed_at": "2026-11-18",
+  "paper_id": "paper-048",
+  "outcome": "covered_by_existing",
+  "claims": [
+    "Network pharmacology and docking identify anti-inflammatory candidate compounds in Amaranth."
+  ],
+  "candidate_visuals": [
+    "KEGG enrichment bars (Fig. 3)",
+    "Compound-target network (Fig. 2)",
+    "Docking scores (Table 4)"
+  ],
+  "evidence": [
+    {
+      "kind": "text",
+      "path": "text/Biomedical_Life_Sciences/PMC12742726__A_screening_strategy_for_bioactive_components_from_Amaranth_An_integrated_approach_of_network_pharma.txt",
+      "sha256": "9485be408ba42e92022394e1ee6b0298a78290f239b18a6e3103d3ffe1921028",
+      "locator": "line 52",
+      "description": "Data availability: all data in manuscript and supporting files"
+    },
+    {
+      "kind": "text",
+      "path": "text/Biomedical_Life_Sciences/PMC12742726__A_screening_strategy_for_bioactive_components_from_Amaranth_An_integrated_approach_of_network_pharma.txt",
+      "sha256": "9485be408ba42e92022394e1ee6b0298a78290f239b18a6e3103d3ffe1921028",
+      "locator": "line 477",
+      "description": "Fig. 3 GO and KEGG enrichment"
+    },
+    {
+      "kind": "source",
+      "source_id": "paper-048:pone.0338443.s007",
+      "locator": "Sheet1",
+      "description": "KEGG enrichment table"
+    }
+  ],
+  "supported_needs": [
+    {
+      "template": "bar_compare@1",
+      "use": "fold enrichment or counts for up to six cited KEGG terms",
+      "inputs": [
+        "paper-048:pone.0338443.s007"
+      ]
+    },
+    {
+      "template": "network_graph@1",
+      "use": "compound-target links from the supplement lists"
+    }
+  ],
+  "gaps": [],
+  "missing_inputs": [],
+  "assumptions": [
+    "Selecting six terms must follow a stated rule (e.g. lowest FDR) recorded as a row filter."
+  ],
+  "fallback": "Original Figs. 2-3.",
+  "unsupported": [
+    "Docking poses (no structures supplied)"
+  ]
+}

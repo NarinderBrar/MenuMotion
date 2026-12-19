@@ -1,0 +1,82 @@
+{
+  "schema": "phase-d-benchmark-v1",
+  "benchmark_id": "Phase_D_Volcano_046_v1",
+  "template": "volcano_plot@1",
+  "ladder_target": "verified",
+  "paper": {
+    "collection_id": "paper-046",
+    "doi": "10.1371/journal.pone.0324689",
+    "licence": "CC BY 4.0"
+  },
+  "source": {
+    "registered_source_id": "paper-046:pone.0324689.s011",
+    "doi": "10.1371/journal.pone.0324689.s011",
+    "licence": "CC BY 4.0",
+    "xlsx_sha256": "87534740da7f2bf316c33587bcd47f9fca928a77baa14381c8975e8ff35ba491",
+    "sheet": "F2_degPAC",
+    "header_row": 2
+  },
+  "dataset": {
+    "csv": "docs/benchmarks/phase_d_batch_04/paper-046_glutamatergic_volcano.csv",
+    "csv_sha256": "c5313af0dca8427ac3f35928ced663f13ab13e9fb24debefb06f7ed3ee27c282",
+    "rows": 455,
+    "selection": "cell == 'Glutamatergic neuron' (declared row filter; no other change)",
+    "units": {
+      "genename": "1",
+      "avg_log2FC": "log2",
+      "p_val_adj": "1"
+    },
+    "builder": "python -m scripts.phase_d_xlsx_subset --header-row 2 --columns genename avg_log2FC p_val_adj --where 'cell=Glutamatergic neuron'"
+  },
+  "params": {
+    "version": "field-actions-v1",
+    "dataset_id": "paper-046-s011-glutamatergic",
+    "x": "avg_log2FC",
+    "p": "p_val_adj",
+    "label": "genename",
+    "fc_threshold": 0.25,
+    "p_threshold": 0.05,
+    "p_floor": 1e-300,
+    "top_labels": 5,
+    "actions": [
+      {
+        "id": "reveal",
+        "kind": "reveal",
+        "start": 0.08,
+        "end": 0.55,
+        "after": [],
+        "targets": [],
+        "narration_anchor": "Each point is one poly(A) site in glutamatergic neurons."
+      },
+      {
+        "id": "emphasize",
+        "kind": "emphasize",
+        "start": 0.62,
+        "end": 0.9,
+        "after": [
+          "reveal"
+        ],
+        "targets": [
+          "down"
+        ],
+        "narration_anchor": "Sites used less after infection are marked."
+      }
+    ]
+  },
+  "source_binding": {
+    "thresholds": "Methods lines 178-179: significance is adjusted P < 0.05 and |avg log2FC| > 0.25 (FindMarkers, Wilcoxon)."
+  },
+  "acceptance": {
+    "numeric": "Plotted points equal (avg_log2FC, -log10 max(p_val_adj, floor)) for every source row; categories follow the cited strict thresholds.",
+    "observed_2026_11_18": {
+      "rows": 455,
+      "significant": 455,
+      "p_zero_rows": 17
+    },
+    "not_claimed": [
+      "biological interpretation of APA changes",
+      "agreement with the published figure's styling"
+    ]
+  },
+  "review_state": "pending"
+}

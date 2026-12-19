@@ -1,0 +1,47 @@
+{
+  "schema": "phase-d-pipeline/reviewed-assessment-v1",
+  "assessor": "Claude Opus 5.5 (agent); pending human review",
+  "assessed_at": "2026-11-18",
+  "paper_id": "paper-017",
+  "outcome": "gap_proposed",
+  "claims": [
+    "Optimisation curves of gradient descent on convex functions need not be convex; behaviour depends on the step size."
+  ],
+  "candidate_visuals": [
+    "Gradient-descent iterates and objective values for f(x) = x^2 (Fig. 1)"
+  ],
+  "evidence": [
+    {
+      "kind": "text",
+      "path": "text/Mathematics/2503_10138__Are_Convex_Optimization_Curves_Convex.txt",
+      "sha256": "d6fcaab9349dac241f71e1e5ec738db6cd73685da4e82a005456f50fed0fa858",
+      "locator": "line 92",
+      "description": "Fig. 1: gradient descent on f(x) = x^2, step size 0.1, x0 = 3"
+    }
+  ],
+  "supported_needs": [
+    {
+      "template": "equation_build@1",
+      "use": "the update rule x_{n+1} = x_n - eta f'(x_n)"
+    }
+  ],
+  "gaps": [
+    {
+      "gap_key": "iterated_map_trace",
+      "reason": "curves come from a discrete update rule, not an ODE",
+      "smallest_reusable_capability": "ode_trace@1 method 'map' (extension 2026-11-18): iterate a cited polynomial update rule",
+      "supported": "declared update rule, parameters and initial state; whole iterations",
+      "unsupported": "non-polynomial objectives; stochastic gradients",
+      "required_sources": [],
+      "missing_inputs": []
+    }
+  ],
+  "missing_inputs": [],
+  "fallback": "Original Fig. 1.",
+  "assumptions": [
+    "Benchmark docs/benchmarks/Phase_D_Gradient_Descent_017_v1.json reproduces Fig. 1 exactly (f_n = 9 * 0.64^n)."
+  ],
+  "unsupported": [
+    "The paper's general theorems"
+  ]
+}

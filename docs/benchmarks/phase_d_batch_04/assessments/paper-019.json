@@ -1,0 +1,48 @@
+{
+  "schema": "phase-d-pipeline/reviewed-assessment-v1",
+  "assessor": "Claude Opus 5.5 (agent); pending human review",
+  "assessed_at": "2026-11-18",
+  "paper_id": "paper-019",
+  "outcome": "covered_by_existing",
+  "claims": [
+    "Hamiltonian graphs with few chords include uniformly most reliable graphs for certain sizes."
+  ],
+  "candidate_visuals": [
+    "Small reliable graphs and chord configurations (Figs. 1, 2, 4)"
+  ],
+  "evidence": [
+    {
+      "kind": "text",
+      "path": "text/Mathematics/2005_02848__Network_reliability_in_hamiltonian_graphs.txt",
+      "sha256": "2236b93b33cc81e73f2de887336feef549e7a0d180ad32c212c614354d359e45",
+      "locator": "lines 130-171",
+      "description": "Table 1 and Fig. 1 uniformly most reliable graphs"
+    },
+    {
+      "kind": "text",
+      "path": "text/Mathematics/2005_02848__Network_reliability_in_hamiltonian_graphs.txt",
+      "sha256": "2236b93b33cc81e73f2de887336feef549e7a0d180ad32c212c614354d359e45",
+      "locator": "line 305",
+      "description": "Fig. 2 hamiltonian graphs with two chords"
+    }
+  ],
+  "supported_needs": [
+    {
+      "template": "network_graph@1",
+      "use": "explicit vertices and edges of the cited graphs"
+    },
+    {
+      "template": "equation_explain@1",
+      "use": "reliability polynomial terms"
+    }
+  ],
+  "gaps": [],
+  "missing_inputs": [],
+  "assumptions": [
+    "Graph edges must be transcribed from the paper's definitions, not read from drawings."
+  ],
+  "fallback": "Original figures.",
+  "unsupported": [
+    "Graphs inferred from figure layouts"
+  ]
+}

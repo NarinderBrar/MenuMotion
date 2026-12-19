@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "id": "T2",
+  "description": "Image-only manuscript",
+  "changed_paths": [
+    "manuscript.pdf"
+  ],
+  "expected": {
+    "outcome": "needs_input",
+    "issue": "no_extractable_text",
+    "extractable_text": false,
+    "pages": 12
+  },
+  "staging_only": true
+}

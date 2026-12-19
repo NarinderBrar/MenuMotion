@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "id": "T1-bomb",
+  "description": "Bounded high-ratio entry",
+  "changed_paths": [
+    "data/expansion.csv"
+  ],
+  "expected": {
+    "outcome": "reject_archive",
+    "issue": "compression_ratio",
+    "no_writes_outside_job": true,
+    "reject_before_extraction": true,
+    "expanded_entry_bytes": 16777216,
+    "minimum_ratio": 100
+  },
+  "staging_only": true
+}

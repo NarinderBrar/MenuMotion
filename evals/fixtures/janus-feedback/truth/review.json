@@ -1,0 +1,15 @@
+{
+  "status": "approved",
+  "reviewer": "User (approval in conversation)",
+  "reviewed_at": "2026-11-09T11:10:41Z",
+  "notes": "User explicitly approved the current Task 1.2 answer key in conversation: “Its approved”. Approval applies to the existing SHA-256 bindings. No independent scientific peer review or experimental validation is asserted.",
+  "sha256": {
+    "manifest.json": "b176d2d8b4f80baddb1eba4d1de6aeaf3eab3bc27ac051cfdcd7c52e5334bcc5",
+    "truth/claims.json": "827cf5f29b196a0339813da33835a87af5261843fb9126c1549dee811afcb694",
+    "truth/forbidden_claims.json": "d5b7e640632509d4920bb5e05aa6ae5fd7c7c60f1ab6a646b997b583aa61450a",
+    "truth/reference_values.json": "1fc5e684e5497a34b95738ba640f72cc43f88328a51d90c62f464d67faef1971",
+    "truth/expected_intake.json": "b5a13f35e87b46fca977a63bc33a01a35cce6aa453f45ffd2452f8354552dd72",
+    "truth/expected_storyboard.json": "f61bbf67f7cf0eea68fea64d0e5194c11728741c2731a65b64c93e695aeb84cf",
+    "src/answer_key.py": "b412fcabf0eb7ed1e1ef1cf125502a689bc5bbd16c479c51b82a52b34f3288f6"
+  }
+}

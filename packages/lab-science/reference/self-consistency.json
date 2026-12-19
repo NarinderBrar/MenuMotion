@@ -1,0 +1,19 @@
+{
+  "status": "self-consistency data only — never validation evidence",
+  "source": "example/Information Horizon Lab.html",
+  "sha256": "e7879c7bf741c14a4519c0fd44e31f003761678cd1e86b2aab5ff949356a6db8",
+  "arrays": [
+    {
+      "name": "CAL",
+      "line": 532,
+      "meaning": "Same-page synthetic estimator calibration; used only to specify position noise at 10 degrees."
+    },
+    {
+      "name": "REF",
+      "line": 533,
+      "meaning": "Offline sweep computed with the same page engine; 4096 pairs per point per page caption."
+    }
+  ],
+  "storage": "Arrays remain in the ignored local source; no executable HTML or arrays copied into validation fixtures.",
+  "summary": "Line 284 is also a same-model summary. Comparing its G and half-decays measures port self-consistency, not independent scientific validation."
+}

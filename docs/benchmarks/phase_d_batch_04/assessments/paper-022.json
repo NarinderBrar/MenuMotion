@@ -1,0 +1,48 @@
+{
+  "schema": "phase-d-pipeline/reviewed-assessment-v1",
+  "assessor": "Claude Opus 5.5 (agent); pending human review",
+  "assessed_at": "2026-11-18",
+  "paper_id": "paper-022",
+  "outcome": "blocked_missing_input",
+  "claims": [
+    "Infalling galaxy groups are disrupted within a few gigayears in IllustrisTNG clusters."
+  ],
+  "candidate_visuals": [
+    "Group orbits versus time (Figs. 2, 9)",
+    "Projected stellar map (Fig. 1)"
+  ],
+  "evidence": [
+    {
+      "kind": "text",
+      "path": "text/Physics/2005_05344__Accretion_of_Galaxy_Groups_into_Galaxy_Clusters.txt",
+      "sha256": "323039255a7f27a3f56cd491fd22d2b963536a0deb313492a1163d0807eea6a9",
+      "locator": "lines 677-683",
+      "description": "IllustrisTNG data public; derived products on request"
+    },
+    {
+      "kind": "text",
+      "path": "text/Physics/2005_05344__Accretion_of_Galaxy_Groups_into_Galaxy_Clusters.txt",
+      "sha256": "323039255a7f27a3f56cd491fd22d2b963536a0deb313492a1163d0807eea6a9",
+      "locator": "line 238",
+      "description": "Fig. 2 orbit versus time"
+    }
+  ],
+  "supported_needs": [
+    {
+      "template": "trajectory_playback@1",
+      "use": "group positions over snapshots in a cluster-centred frame"
+    },
+    {
+      "template": "line_reveal@1",
+      "use": "distance versus time"
+    }
+  ],
+  "gaps": [],
+  "missing_inputs": [
+    "Group trajectories (derived products on request; raw IllustrisTNG access needs registration and large downloads)"
+  ],
+  "fallback": "Original figures.",
+  "unsupported": [
+    "Orbits digitised from figures"
+  ]
+}

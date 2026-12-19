@@ -1,0 +1,42 @@
+{
+  "version": "cargo-actions-v1",
+  "title": "Illustrative cargo transport",
+  "viewer_goal": "See attachment, shared transport and release as distinct actions.",
+  "source_ids": ["claim"],
+  "objects": {
+    "carrier": "Carrier",
+    "cargo": "Cargo",
+    "destination": "Destination"
+  },
+  "initial_state": "separate_at_origin",
+  "ending_state": "released_at_destination",
+  "actions": [
+    {
+      "id": "capture",
+      "kind": "attach",
+      "target": "cargo",
+      "start": 0.1,
+      "end": 0.3,
+      "after": [],
+      "narration_anchor": "Cargo attaches"
+    },
+    {
+      "id": "carry",
+      "kind": "transport",
+      "target": "carrier",
+      "start": 0.4,
+      "end": 0.65,
+      "after": ["capture"],
+      "narration_anchor": "travels with the carrier"
+    },
+    {
+      "id": "deliver",
+      "kind": "release",
+      "target": "cargo",
+      "start": 0.75,
+      "end": 0.9,
+      "after": ["carry"],
+      "narration_anchor": "releases at the destination"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "parameters": {
+    "tau_R_s": 2.58,
+    "D_t_um2_per_s": 0.29,
+    "v_um_per_s": 10.0,
+    "v_max_um_per_s": 14.0,
+    "K_wt_pct": 2.0,
+    "start_um": 30.0,
+    "capture_um": 5.0,
+    "horizon_s": 60.0,
+    "dt_s": 0.02,
+    "control_interval_s": 0.2,
+    "heading_noise_deg": 10.0,
+    "gain_per_s": 2.0,
+    "max_turn_rad_per_s": 4.0,
+    "trials_per_arm": 512,
+    "bootstrap_replicates": 400
+  },
+  "delays_tau_R": [
+    0.0,
+    0.125,
+    0.25,
+    0.5,
+    0.75,
+    1.0,
+    1.5,
+    2.0,
+    3.0
+  ],
+  "conditions": [
+    "heading_age",
+    "position_age",
+    "both_age"
+  ],
+  "speed_fit_vmax": 14.105823717558062,
+  "speed_fit_K": 2.0132530579433277,
+  "speed_fit_standard_errors": [
+    0.17106506888244657,
+    0.06931743029304634
+  ],
+  "msd_at_tau_R_um2": 492.74334244271773,
+  "msd_fit_tau_R_s": 2.5783798504969413,
+  "n_speed_rows": 180,
+  "n_feedback_rows": 27,
+  "n_feedback_trial_pairs": 13824,
+  "synthetic": true,
+  "peer_reviewed": false,
+  "data_seeds": {
+    "speed": 20261109,
+    "free_motion": 20261110
+  },
+  "versions": {
+    "python": "3.12.3",
+    "numpy": "1.26.4",
+    "scipy": "1.11.4"
+  }
+}

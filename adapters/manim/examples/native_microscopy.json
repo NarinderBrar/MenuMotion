@@ -1,0 +1,37 @@
+{
+  "version": "native-microscopy-v1",
+  "figure_id": "microscopy-d09-l1",
+  "source_artifact_id": "unbound",
+  "source_owner": "project-private",
+  "source_label": "mCherry Double Em L1",
+  "repository_file_id": 11885912,
+  "repository_md5": "8d773f021afa3c994c6dbc47f7b328c9",
+  "dataset_doi": "10.7910/DVN/EQ27DS",
+  "dataset_version": "1.1",
+  "paper_sha256": "sha256:6e283ed6d1d74760159be20db15352841b5780a7f65e2b059b6c451a30631552",
+  "source_sha256": "sha256:5e41f9bb64b3f63126da2d1520abe6c3fe9ebc6a9f732d74a6ac996dcd360f25",
+  "source_dimensions": [652, 492],
+  "native_pixel_sha256_le_uint16": "sha256:88c2bef78a5e67ec43ced79ba78704cdc82c0b34aba246e6689fc9f3ece505cf",
+  "native_value_range": [4295, 22981],
+  "display_png_sha256": "sha256:95bbfcf33c7807512d6ef6cb17e5e3ce0234b256f53c3237f941f907cf8ccdb9",
+  "window": {
+    "low": 4096,
+    "high": 24576
+  },
+  "clipped_below": 0,
+  "clipped_above": 0,
+  "source_kind": "original_image",
+  "display_kind": "derived_display_preview",
+  "physical_pixel_size": null,
+  "calibration_status": "not reviewed; no physical scale is asserted",
+  "actions": ["reveal_whole_source", "guided_focus", "return_whole_source"],
+  "focus": {
+    "region": [0.3, 0.25, 0.4, 0.4],
+    "start": 0.12,
+    "end": 0.35,
+    "return_start": 0.65,
+    "return_end": 0.88,
+    "narration_anchor": "the Double Em mCherry cells field at L1"
+  },
+  "ending_state": "whole_source_with_context"
+}

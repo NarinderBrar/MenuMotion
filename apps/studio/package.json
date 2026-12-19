@@ -1,0 +1,33 @@
+{
+  "name": "@menumotion/studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@menumotion/ui": "workspace:*",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router": "7.18.5",
+    "three": "0.179.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "@types/react": "18.3.31",
+    "@types/react-dom": "18.3.7",
+    "@types/three": "0.179.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "tailwindcss": "4.3.5",
+    "vite": "8.3.7"
+  },
+  "scripts": {
+    "build:css": "node scripts/compile-css.mjs",
+    "dev:app": "vite --config vite.app.mjs",
+    "build:app": "node scripts/compile-css.mjs && tsc --noEmit -p tsconfig.json && vite build --config vite.app.mjs",
+    "test:app": "tsc --noEmit -p tsconfig.json && node --experimental-strip-types --test --test-isolation=none tests/app/*.test.ts",
+    "test:workspace": "tsc --noEmit -p tsconfig.json && node --experimental-strip-types --test --test-isolation=none tests/workspace.test.ts",
+    "build:lab": "tsc --noEmit -p lab/tsconfig.json && vite build --config vite.lab.mjs",
+    "test:lab": "tsc --noEmit -p lab/tsconfig.json && node --experimental-strip-types --test --test-isolation=none tests/lab.test.ts",
+    "test:lab-thumbnails": "node --experimental-strip-types --test --test-isolation=none tests/lab-thumbnails.test.ts",
+    "test:lab-storyboard": "tsc --noEmit -p tsconfig.json && node --experimental-strip-types --test --test-isolation=none tests/lab-storyboard.test.ts"
+  }
+}

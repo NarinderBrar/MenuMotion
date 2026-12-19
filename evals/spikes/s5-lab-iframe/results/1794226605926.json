@@ -1,0 +1,95 @@
+{
+  "note": "Safari requires macOS manual run",
+  "reports": [
+    {
+      "spike": "S5",
+      "from": "lab",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+      "timestamp": "2026-11-09T12:16:27.323Z",
+      "checks": [
+        {
+          "name": "has window.parent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "built worker file loads",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "worker computes",
+          "pass": true,
+          "detail": "{\"type\":\"pong\",\"value\":42}"
+        }
+      ]
+    },
+    {
+      "spike": "S5",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+      "timestamp": "2026-11-09T12:16:27.333Z",
+      "checks": [
+        {
+          "name": "has window.parent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "built worker file loads",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "worker computes",
+          "pass": true,
+          "detail": "{\"type\":\"pong\",\"value\":42}"
+        }
+      ]
+    },
+    {
+      "spike": "S5",
+      "from": "lab",
+      "userAgent": "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0",
+      "timestamp": "2026-11-09T12:16:30.095Z",
+      "checks": [
+        {
+          "name": "has window.parent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "built worker file loads",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "worker computes",
+          "pass": true,
+          "detail": "{\"type\":\"pong\",\"value\":42}"
+        }
+      ]
+    },
+    {
+      "spike": "S5",
+      "userAgent": "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0",
+      "timestamp": "2026-11-09T12:16:30.102Z",
+      "checks": [
+        {
+          "name": "has window.parent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "built worker file loads",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "worker computes",
+          "pass": true,
+          "detail": "{\"type\":\"pong\",\"value\":42}"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# One local node: grow a single volume per collection, including filer metadata.
+[master.volume_growth]
+copy_1 = 1
+copy_2 = 1
+copy_3 = 1
+copy_other = 1
+threshold = 0.9

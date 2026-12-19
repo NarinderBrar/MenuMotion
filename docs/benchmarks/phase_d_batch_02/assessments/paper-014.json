@@ -1,0 +1,71 @@
+{
+  "schema": "phase-d-pipeline/reviewed-assessment-v1",
+  "assessor": "Claude Opus 5.5 (agent); pending human review",
+  "assessed_at": "2026-11-18",
+  "paper_id": "paper-014",
+  "outcome": "gap_proposed",
+  "claims": [
+    "A small parameter ε turns a centre of a resonate-and-fire model into an asymptotically stable discontinuous limit cycle (grazing bifurcation); stable for 0.9156 < vth < 1.035 with parameters (17)."
+  ],
+  "candidate_visuals": [
+    "Phase-plane trajectories with the reset threshold",
+    "Voltage time series showing one spike per oscillation at vth = 1",
+    "Change of impacts per period as ε increases (Fig. 6)"
+  ],
+  "evidence": [
+    {
+      "kind": "text",
+      "path": "text/Mathematics/2510_13156__Bifurcation_of_spiking_oscillations_from_a_center_in_resonate_and_fire_neurons.txt",
+      "sha256": "998f1060e715037ea539e2370c8e64612ffebf62242321264900649aa30b657c",
+      "locator": "lines 153-171",
+      "description": "Equations (1)-(3): v' = εm1 v + k1 h + εm v^2, h' = k2 v + εm2 h; reset at v = vth"
+    },
+    {
+      "kind": "text",
+      "path": "text/Mathematics/2510_13156__Bifurcation_of_spiking_oscillations_from_a_center_in_resonate_and_fire_neurons.txt",
+      "sha256": "998f1060e715037ea539e2370c8e64612ffebf62242321264900649aa30b657c",
+      "locator": "lines 470-500",
+      "description": "Parameters (17): k1=0.18, k2=-1, m1=0.645, m2=-0.35, m=0.3, h̄=-1, v̄=-2; vth=1; stability interval (18)"
+    },
+    {
+      "kind": "pdf_render",
+      "path": "Mathematics/2510_13156__Bifurcation_of_spiking_oscillations_from_a_center_in_resonate_and_fire_neurons.pdf",
+      "sha256": "8de7b9b665767223be86619e28c6242a855968192c65c0f78b7867ababf9ebf0",
+      "locator": "page 3, right column, equations (1)-(2)",
+      "description": "Rendered PDF confirms the reset is v -> v + ε v̄ and h -> h + ε h̄"
+    }
+  ],
+  "supported_needs": [
+    {
+      "template": "equation_build@1",
+      "use": "build equations (1)-(2)"
+    },
+    {
+      "template": "equation_explain@1",
+      "use": "explain terms ε, k1, k2, reset"
+    }
+  ],
+  "gaps": [
+    {
+      "gap_key": "equation_simulated_trace",
+      "reason": "traces must be computed from the paper's declared equations and parameters; existing chart templates only plot supplied data",
+      "smallest_reusable_capability": "deterministic simulation of a declared ODE system with reset events from source-bound equations and parameters, rendered as labelled model output",
+      "supported": "declared equations, parameters, initial state, integration method and step recorded; output labelled 'computed from equations', never 'measured'",
+      "unsupported": "stochastic threshold runs (eq. 16) without a declared seed; claims of chaos; matching Mathematica figures pixel-for-pixel",
+      "required_sources": [],
+      "missing_inputs": []
+    }
+  ],
+  "missing_inputs": [],
+  "extraction_corrections": [
+    "Extracted text shows the reset as 'v -> v + ε√v̄'; the rendered PDF shows 'v -> v + ε v̄'. The square root is an extraction artefact."
+  ],
+  "assumptions": [
+    "Initial conditions for Fig. 6 are not stated; the benchmark must declare its own and say so."
+  ],
+  "fallback": "Equation templates plus original Fig. 6 via figure_callout@1.",
+  "unsupported": [
+    "Stochastic threshold simulations without a declared seed",
+    "Calling simulated traces experimental data"
+  ]
+}

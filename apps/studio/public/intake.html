@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Intake · MenuMotion</title>
+    <link rel="stylesheet" href="/studio.css" />
+    <script type="module" src="/intake.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="/dashboard.html">MenuMotion</a><a href="/upload.html">Upload</a>
+    </header>
+    <main>
+      <p class="eyebrow">Synthetic project · private local intake</p>
+      <h1>Check your inputs</h1>
+      <p>
+        Resolve the listed issues before planning. Your corrections keep the
+        original files and parser evidence intact.
+      </p>
+      <p id="intake-status" role="status" aria-live="polite">Loading intake…</p>
+      <button id="refresh" type="button">Refresh status</button>
+      <ul id="issues" aria-label="Intake issues"></ul>
+      <form id="intake-form" hidden>
+        <fieldset id="intake-fields">
+          <legend>Instructions and source details</legend>
+          <p id="metadata"></p>
+          <p id="instructions" tabindex="-1">
+            An accepted instructions file is required. To supply a missing file,
+            upload a corrected ZIP into a new project.
+          </p>
+          <label for="video">Video instructions</label>
+          <textarea id="video" rows="8" maxlength="50000"></textarea>
+          <label for="lab">Lab instructions</label>
+          <textarea id="lab" rows="8" maxlength="50000"></textarea>
+          <div id="sources" tabindex="-1"></div>
+        </fieldset>
+        <button id="save-intake" type="submit">Save corrections</button>
+      </form>
+      <noscript><p>Enable JavaScript to review intake.</p></noscript>
+    </main>
+  </body>
+</html>

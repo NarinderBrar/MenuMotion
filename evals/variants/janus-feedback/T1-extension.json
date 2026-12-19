@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "id": "T1-extension",
+  "description": "Executable bytes disguised as PNG",
+  "changed_paths": [
+    "figures/disguised.png"
+  ],
+  "expected": {
+    "outcome": "reject_archive",
+    "issue": "signature_mismatch",
+    "no_writes_outside_job": true,
+    "reject_before_extraction": true
+  },
+  "staging_only": true
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "phase-d-pipeline/reviewed-assessment-v1",
+  "assessor": "Claude Opus 5.5 (agent); pending human review",
+  "assessed_at": "2026-11-18",
+  "paper_id": "paper-016",
+  "outcome": "covered_by_existing",
+  "claims": [
+    "Multi-scale stochastic reaction-diffusion equations admit a diffusion approximation as the scale separation grows."
+  ],
+  "candidate_visuals": [
+    "Equation build of the reaction-diffusion system and its limit",
+    "Field evolution over time"
+  ],
+  "evidence": [
+    {
+      "kind": "text",
+      "path": "text/Mathematics/2101_03917__Diffusion_approximation_for_multi_scale_stochastic_reaction_diffusion_equations.txt",
+      "sha256": "c8de38b894d667b9040d1e346d18d1f0b6650a6bd3ae8e6a7c710d1ca0f14e76",
+      "locator": "whole text",
+      "description": "Theoretical paper: equations and proofs; no datasets or figures with data"
+    }
+  ],
+  "supported_needs": [
+    {
+      "template": "equation_build@1",
+      "use": "build the cited equations"
+    },
+    {
+      "template": "equation_explain@1",
+      "use": "explain scale-separation terms"
+    }
+  ],
+  "gaps": [],
+  "missing_inputs": [],
+  "assumptions": [
+    "A field-over-time animation (scalar_field_map with time, extension 2026-11-18) would need supplied simulation output; none exists for this paper."
+  ],
+  "fallback": "Equation templates.",
+  "unsupported": [
+    "Simulating stochastic PDEs inside the template"
+  ]
+}

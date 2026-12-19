@@ -1,0 +1,87 @@
+[
+  {
+    "name": "object-order",
+    "input": {
+      "b": 1,
+      "a": 2
+    },
+    "canonical": "{\"a\":2,\"b\":1}",
+    "sha256": "sha256:d3626ac30a87e6f7a6428233b3c68299976865fa5508e4267c5415c76af7a772"
+  },
+  {
+    "name": "nested",
+    "input": {
+      "z": [
+        true,
+        null,
+        {
+          "b": 2,
+          "a": "μ"
+        }
+      ],
+      "a": "x"
+    },
+    "canonical": "{\"a\":\"x\",\"z\":[true,null,{\"a\":\"μ\",\"b\":2}]}",
+    "sha256": "sha256:ad46f78b9a28bfb88c850eacc2c5277c16c463892b5c0d80ad85d8a64e6a85a7"
+  },
+  {
+    "name": "number-format",
+    "input": {
+      "small": 1e-7,
+      "decimal": 1e-6,
+      "negative_zero": -0.0,
+      "value": 333333333.3333333
+    },
+    "canonical": "{\"decimal\":0.000001,\"negative_zero\":0,\"small\":1e-7,\"value\":333333333.3333333}",
+    "sha256": "sha256:c09998cdfaf305ce5a846f30f1be81432ddc627cc5dfabd6cbd5b6ca4d9785b6"
+  },
+  {
+    "name": "safe-integer",
+    "input": [9007199254740991, -9007199254740991],
+    "canonical": "[9007199254740991,-9007199254740991]",
+    "sha256": "sha256:84bad60c1793654a7cdca854230af90af531ecc8f7656e2c7b2bd91890017b37"
+  },
+  {
+    "name": "unicode-values",
+    "input": {
+      "μ": "μm/s",
+      "label": "Synthetic 🧪"
+    },
+    "canonical": "{\"label\":\"Synthetic 🧪\",\"μ\":\"μm/s\"}",
+    "sha256": "sha256:4eeedc2324cc0432eb4516395f30762a1921ba3ebdcd9f6bd8162abe5bc2b034"
+  },
+  {
+    "name": "null",
+    "input": null,
+    "canonical": "null",
+    "sha256": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+  },
+  {
+    "name": "escape",
+    "input": {
+      "text": "line\n\"slash\\\t"
+    },
+    "canonical": "{\"text\":\"line\\n\\\"slash\\\\\\t\"}",
+    "sha256": "sha256:0ebff944a36946dcae75ccb5f742dc0ef0830a01c15453c3e7836989fa0e7f71"
+  },
+  {
+    "name": "no-normalization",
+    "input": ["é", "é"],
+    "canonical": "[\"é\",\"é\"]",
+    "sha256": "sha256:4f9aefe2a56dde33aa0522021cb5e8692f35b700043dbee664b3611e2b92f724"
+  },
+  {
+    "name": "utf16-key-order",
+    "input": {
+      "דּ": "hebrew",
+      "😀": "emoji",
+      "€": "euro",
+      "ö": "latin",
+      "": "control",
+      "1": "one",
+      "\r": "CR"
+    },
+    "canonical": "{\"\\r\":\"CR\",\"1\":\"one\",\"\":\"control\",\"ö\":\"latin\",\"€\":\"euro\",\"😀\":\"emoji\",\"דּ\":\"hebrew\"}",
+    "sha256": "sha256:feca21c288c5adefd744c7d6e785ec6343076a8da1f99be1988d5f19bf445624"
+  }
+]

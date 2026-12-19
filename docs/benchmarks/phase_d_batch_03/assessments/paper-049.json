@@ -1,0 +1,64 @@
+{
+  "schema": "phase-d-pipeline/reviewed-assessment-v1",
+  "assessor": "Claude Opus 5.5 (agent); pending human review",
+  "assessed_at": "2026-11-18",
+  "paper_id": "paper-049",
+  "outcome": "covered_by_existing",
+  "claims": [
+    "Land-use change on Kilimanjaro since 1911 reduced natural vegetation as population grew."
+  ],
+  "candidate_visuals": [
+    "Land-cover maps 1911-2022 (Fig. 5)",
+    "Population and land-cover trends (Fig. 4)",
+    "Tree positions in inventory plots"
+  ],
+  "evidence": [
+    {
+      "kind": "text",
+      "path": "text/Biomedical_Life_Sciences/PMC12571284__Gain_and_loss_Human_and_environmental_wellbeing_drivers_of_Kilimanjaro_s_decreasing_biodiversity.txt",
+      "sha256": "5fb7861a227047275d4c3bd632062ca919f52b20da1f922752d361a1b2f37fdf",
+      "locator": "lines 51-57",
+      "description": "Data deposited on PANGAEA and Zenodo"
+    },
+    {
+      "kind": "text",
+      "path": "text/Biomedical_Life_Sciences/PMC12571284__Gain_and_loss_Human_and_environmental_wellbeing_drivers_of_Kilimanjaro_s_decreasing_biodiversity.txt",
+      "sha256": "5fb7861a227047275d4c3bd632062ca919f52b20da1f922752d361a1b2f37fdf",
+      "locator": "line 413",
+      "description": "Fig. 5 LULC maps 1911-2022"
+    },
+    {
+      "kind": "source",
+      "source_id": "paper-049:zenodo-13929084",
+      "locator": "12460.txt",
+      "description": "Tree inventory with plot positions"
+    }
+  ],
+  "supported_needs": [
+    {
+      "template": "scatter_fit@1",
+      "use": "tree positions within a plot (fit none)",
+      "inputs": [
+        "paper-049:zenodo-13929084"
+      ]
+    },
+    {
+      "template": "line_reveal@1",
+      "use": "climate station series once the PANGAEA archive is retrieved"
+    },
+    {
+      "template": "scalar_field_map@1",
+      "use": "categorical land-cover maps (value_kind categorical, extension 2026-11-18) if rasters are supplied"
+    }
+  ],
+  "gaps": [],
+  "missing_inputs": [],
+  "assumptions": [
+    "PANGAEA 942806 returned HTTP 503 on 2026-11-18; climate series not yet retrieved.",
+    "The LULC map rasters themselves are not among the deposits; the categorical map template needs them supplied."
+  ],
+  "fallback": "Original Fig. 5 maps.",
+  "unsupported": [
+    "Land-cover classes read from map colours"
+  ]
+}

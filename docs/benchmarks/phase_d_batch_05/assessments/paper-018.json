@@ -1,0 +1,49 @@
+{
+  "schema": "phase-d-pipeline/reviewed-assessment-v1",
+  "assessor": "Claude Opus 5.5 (agent); pending human review",
+  "assessed_at": "2026-11-18",
+  "paper_id": "paper-018",
+  "outcome": "covered_by_existing",
+  "claims": [
+    "Convex projection and multi-objective optimisation are equivalent up to computable multipliers."
+  ],
+  "candidate_visuals": [
+    "Multiplier tables (Tables 1-3)",
+    "Projected ellipse intersections (Figs. 1-2)"
+  ],
+  "evidence": [
+    {
+      "kind": "text",
+      "path": "text/Mathematics/2103_04076__Convex_Projection_and_Convex_Multi_Objective_Optimization.txt",
+      "sha256": "4f33983103eae202f44a1ece1c8c9f8de1b706f5ac9728e7c72d696b27ee4393",
+      "locator": "line 709",
+      "description": "Table 1 multipliers"
+    },
+    {
+      "kind": "text",
+      "path": "text/Mathematics/2103_04076__Convex_Projection_and_Convex_Multi_Objective_Optimization.txt",
+      "sha256": "4f33983103eae202f44a1ece1c8c9f8de1b706f5ac9728e7c72d696b27ee4393",
+      "locator": "line 966",
+      "description": "Fig. 1 projected intersection of ellipses"
+    }
+  ],
+  "supported_needs": [
+    {
+      "template": "equation_explain@1",
+      "use": "projection and multiplier definitions"
+    },
+    {
+      "template": "benchmark_compare@1",
+      "use": "multiplier values across p = 1, 2, infinity"
+    }
+  ],
+  "gaps": [],
+  "missing_inputs": [],
+  "assumptions": [
+    "Convex-set geometry (Figs. 1-2) has no template; those stay original figures."
+  ],
+  "fallback": "Original figures.",
+  "unsupported": [
+    "Computing convex projections inside a template"
+  ]
+}

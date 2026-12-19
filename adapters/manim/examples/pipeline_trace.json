@@ -1,0 +1,40 @@
+{
+  "version": "pipeline-actions-v1",
+  "title": "Synthetic tracking pipeline",
+  "source_ids": ["claim"],
+  "stages": [
+    { "id": "record", "label": "Record video", "output": "frames" },
+    { "id": "detect", "label": "Detect particles", "output": "positions" },
+    { "id": "link", "label": "Link tracks", "output": "trajectories" },
+    { "id": "measure", "label": "Measure speed", "output": "" }
+  ],
+  "actions": [
+    {
+      "id": "show",
+      "kind": "reveal",
+      "targets": [],
+      "start": 0.08,
+      "end": 0.3,
+      "after": [],
+      "narration_anchor": "The analysis has four steps"
+    },
+    {
+      "id": "follow",
+      "kind": "trace",
+      "targets": ["record", "measure"],
+      "start": 0.36,
+      "end": 0.66,
+      "after": ["show"],
+      "narration_anchor": "Each recording passes through every step"
+    },
+    {
+      "id": "focus",
+      "kind": "highlight",
+      "targets": ["link"],
+      "start": 0.72,
+      "end": 0.9,
+      "after": ["follow"],
+      "narration_anchor": "Linking turns positions into trajectories"
+    }
+  ]
+}

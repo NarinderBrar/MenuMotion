@@ -1,0 +1,557 @@
+{
+  "profile": "long",
+  "modelVersion": "information-horizon-gaussian@1",
+  "nodeVersion": "v24.15.0",
+  "trialsPerGainPoint": 4096,
+  "freeTrials": 2048,
+  "toleranceStatus": "provisional — awaiting domain reviewer",
+  "acceptance": "engineering checks only; domain acceptance pending",
+  "results": [
+    {
+      "id": "msd-rounded",
+      "status": "provisional — awaiting domain reviewer",
+      "evidence": "closed_form",
+      "reference": {
+        "params": {
+          "memoryTimeS": 2.58,
+          "speedUmPerS": 10,
+          "translationalDiffusionUm2PerS": 0.29,
+          "timeS": 2.58
+        },
+        "metric": "MSD_um2",
+        "expected": 492.7,
+        "tolerance": 0.05,
+        "source": "evals/fixtures/janus-feedback/src/manuscript.md, Equation 3 and free-heading correlation; derivation in docs/Local_Reference_Cases.md"
+      },
+      "actual": 492.7433424427178,
+      "standardError": 0,
+      "runtimeMs": 0,
+      "passed": true
+    },
+    {
+      "id": "msd-exact",
+      "status": "provisional — awaiting domain reviewer",
+      "evidence": "closed_form",
+      "reference": {
+        "params": {
+          "memoryTimeS": 2.58,
+          "speedUmPerS": 10,
+          "translationalDiffusionUm2PerS": 0.29,
+          "timeS": 2.58
+        },
+        "metric": "MSD_um2",
+        "expected": 492.74334244271785,
+        "tolerance": 1e-9,
+        "source": "evals/fixtures/janus-feedback/src/manuscript.md, Equation 3 and free-heading correlation; derivation in docs/Local_Reference_Cases.md"
+      },
+      "actual": 492.7433424427178,
+      "standardError": 0,
+      "runtimeMs": 0,
+      "passed": true
+    },
+    {
+      "id": "msd-zero",
+      "status": "provisional — awaiting domain reviewer",
+      "evidence": "closed_form",
+      "reference": {
+        "params": {
+          "memoryTimeS": 2.58,
+          "speedUmPerS": 10,
+          "translationalDiffusionUm2PerS": 0.29,
+          "timeS": 0
+        },
+        "metric": "MSD_um2",
+        "expected": 0,
+        "tolerance": 1e-9,
+        "source": "evals/fixtures/janus-feedback/src/manuscript.md, Equation 3 and free-heading correlation; derivation in docs/Local_Reference_Cases.md"
+      },
+      "actual": 0,
+      "standardError": 0,
+      "runtimeMs": 0,
+      "passed": true
+    },
+    {
+      "id": "msd-short",
+      "status": "provisional — awaiting domain reviewer",
+      "evidence": "closed_form",
+      "reference": {
+        "params": {
+          "memoryTimeS": 2.58,
+          "speedUmPerS": 10,
+          "translationalDiffusionUm2PerS": 0,
+          "timeS": 0.00000258
+        },
+        "metric": "active_MSD_over_v2t2",
+        "expected": 1,
+        "tolerance": 0.000001,
+        "source": "evals/fixtures/janus-feedback/src/manuscript.md, Equation 3 and free-heading correlation; derivation in docs/Local_Reference_Cases.md"
+      },
+      "actual": 0.9999996666667503,
+      "standardError": 0,
+      "runtimeMs": 0,
+      "passed": true
+    },
+    {
+      "id": "msd-long",
+      "status": "provisional — awaiting domain reviewer",
+      "evidence": "closed_form",
+      "reference": {
+        "params": {
+          "memoryTimeS": 0.5,
+          "speedUmPerS": 10,
+          "translationalDiffusionUm2PerS": 0.29,
+          "timeS": 500000
+        },
+        "metric": "MSD_over_4Deff_t",
+        "expected": 1,
+        "tolerance": 0.000001,
+        "source": "evals/fixtures/janus-feedback/src/manuscript.md, Equation 3 and free-heading correlation; derivation in docs/Local_Reference_Cases.md"
+      },
+      "actual": 0.999999011466983,
+      "standardError": 0,
+      "runtimeMs": 0,
+      "passed": true
+    },
+    {
+      "id": "passive",
+      "status": "provisional — awaiting domain reviewer",
+      "evidence": "closed_form",
+      "reference": {
+        "params": {
+          "memoryTimeS": 2.58,
+          "speedUmPerS": 0,
+          "translationalDiffusionUm2PerS": 0.29,
+          "timeS": 2.58
+        },
+        "metric": "MSD_um2",
+        "expected": 2.9928,
+        "tolerance": 1e-9,
+        "source": "evals/fixtures/janus-feedback/src/manuscript.md, Equation 3 and free-heading correlation; derivation in docs/Local_Reference_Cases.md"
+      },
+      "actual": 2.9928,
+      "standardError": 0,
+      "runtimeMs": 0,
+      "passed": true
+    },
+    {
+      "id": "sampled-free-msd",
+      "status": "provisional — awaiting domain reviewer",
+      "evidence": "closed_form",
+      "reference": {
+        "params": {
+          "memoryTimeS": 2.58,
+          "speedUmPerS": 10,
+          "targetDistanceUm": 10000,
+          "captureRadiusUm": 0.000001,
+          "durationS": 2.58,
+          "tickS": 0.01,
+          "maxTurnRadPerTick": 0,
+          "substeps": 4,
+          "translationalDiffusionUm2PerS": 0.29,
+          "positionDelayTicks": 0,
+          "headingDelayTicks": 0,
+          "headingNoiseRad": 0.08203047484373349,
+          "positionNoiseUm": 0.0343,
+          "efferenceCopy": 0,
+          "seed": 1234,
+          "trials": 2048
+        },
+        "metric": "MSD_um2",
+        "expected": 492.7433424427178,
+        "tolerance": 11.440815482054674,
+        "source": "evals/fixtures/janus-feedback/src/manuscript.md, Equation 3 and free-heading correlation; derivation in docs/Local_Reference_Cases.md"
+      },
+      "actual": 494.7795104608147,
+      "standardError": 2.8352038705136686,
+      "runtimeMs": 825.628061,
+      "passed": true
+    },
+    {
+      "id": "sampled-heading",
+      "status": "provisional — awaiting domain reviewer",
+      "evidence": "closed_form",
+      "reference": {
+        "params": {
+          "memoryTimeS": 2.58,
+          "speedUmPerS": 10,
+          "targetDistanceUm": 10000,
+          "captureRadiusUm": 0.000001,
+          "durationS": 2.58,
+          "tickS": 0.01,
+          "maxTurnRadPerTick": 0,
+          "substeps": 4,
+          "translationalDiffusionUm2PerS": 0.29,
+          "positionDelayTicks": 0,
+          "headingDelayTicks": 0,
+          "headingNoiseRad": 0.08203047484373349,
+          "positionNoiseUm": 0.0343,
+          "efferenceCopy": 0,
+          "seed": 1234,
+          "trials": 2048
+        },
+        "metric": "heading_autocorrelation",
+        "expected": 0.36787944117144233,
+        "tolerance": 0.05296760629292297,
+        "source": "evals/fixtures/janus-feedback/src/manuscript.md, Equation 3 and free-heading correlation; derivation in docs/Local_Reference_Cases.md"
+      },
+      "actual": 0.378507590278027,
+      "standardError": 0.013241651573230743,
+      "runtimeMs": 825.628061,
+      "passed": true
+    },
+    {
+      "id": "summary-zero",
+      "status": "provisional — awaiting domain reviewer",
+      "evidence": "model_self_consistency",
+      "reference": {
+        "params": {
+          "memoryTimeS": 2.58,
+          "speedUmPerS": 10,
+          "targetDistanceUm": 30,
+          "captureRadiusUm": 5,
+          "durationS": 60,
+          "tickS": 0.1,
+          "maxTurnRadPerTick": 0.03490658503988659,
+          "substeps": 4,
+          "translationalDiffusionUm2PerS": 0.29,
+          "positionDelayTicks": 0,
+          "headingDelayTicks": 0,
+          "headingNoiseRad": 0.17453292519943295,
+          "positionNoiseUm": 0.035596618357487925,
+          "efferenceCopy": 0,
+          "seed": 42,
+          "trials": 4096
+        },
+        "metric": "G",
+        "expected": 0.45,
+        "tolerance": 0.03915895950812739,
+        "source": "Information Horizon Lab.html, line 284 (local source SHA-256 e7879c7bf741c14a4519c0fd44e31f003761678cd1e86b2aab5ff949356a6db8); page-model summary, not independent validation"
+      },
+      "actual": 0.4452448838585168,
+      "standardError": 0.007289739877031847,
+      "runtimeMs": 2641.7191350000003,
+      "passed": true
+    },
+    {
+      "id": "default-zero",
+      "status": "provisional — awaiting domain reviewer",
+      "evidence": "model_self_consistency",
+      "reference": {
+        "params": {
+          "memoryTimeS": 2.58,
+          "speedUmPerS": 10,
+          "targetDistanceUm": 30,
+          "captureRadiusUm": 5,
+          "durationS": 60,
+          "tickS": 0.1,
+          "maxTurnRadPerTick": 0.03490658503988659,
+          "substeps": 4,
+          "translationalDiffusionUm2PerS": 0.29,
+          "positionDelayTicks": 0,
+          "headingDelayTicks": 0,
+          "headingNoiseRad": 0.08203047484373349,
+          "positionNoiseUm": 0.0343,
+          "efferenceCopy": 0,
+          "seed": 43,
+          "trials": 4096
+        },
+        "metric": "G",
+        "expected": 0.45,
+        "tolerance": 0.03874851260547643,
+        "source": "Information Horizon Lab.html, line 284 (local source SHA-256 e7879c7bf741c14a4519c0fd44e31f003761678cd1e86b2aab5ff949356a6db8); page-model summary, not independent validation; approximate low-noise range 5–30°, core uses 4.7°"
+      },
+      "actual": 0.45701599496432643,
+      "standardError": 0.0071871281513691074,
+      "runtimeMs": 2603.1821879999998,
+      "passed": true
+    },
+    {
+      "id": "half-heading",
+      "status": "provisional — awaiting domain reviewer",
+      "evidence": "model_self_consistency",
+      "reference": {
+        "params": {
+          "memoryTimeS": 2.58,
+          "speedUmPerS": 10,
+          "targetDistanceUm": 30,
+          "captureRadiusUm": 5,
+          "durationS": 60,
+          "tickS": 0.1,
+          "maxTurnRadPerTick": 0.03490658503988659,
+          "substeps": 4,
+          "translationalDiffusionUm2PerS": 0.29,
+          "positionDelayTicks": 0,
+          "headingDelayTicks": 0,
+          "headingNoiseRad": 0.17453292519943295,
+          "positionNoiseUm": 0.035596618357487925,
+          "efferenceCopy": 0,
+          "trials": 4096,
+          "modeIndex": 0,
+          "zeroSeed": 42,
+          "positionAged": 0,
+          "headingAged": 1,
+          "delayTicks0": 8,
+          "seed0": 1000,
+          "delayTicks1": 13,
+          "seed1": 1001,
+          "delayTicks2": 21,
+          "seed2": 1002
+        },
+        "metric": "half_decay_tauR",
+        "expected": 0.46,
+        "tolerance": 0.21469342835835448,
+        "source": "Information Horizon Lab.html, line 284 (local source SHA-256 e7879c7bf741c14a4519c0fd44e31f003761678cd1e86b2aab5ff949356a6db8); page-model summary, not independent validation"
+      },
+      "actual": 0.46879738583121094,
+      "standardError": 0.028673357089588614,
+      "runtimeMs": 9205.652911,
+      "passed": true
+    },
+    {
+      "id": "half-efference",
+      "status": "provisional — awaiting domain reviewer",
+      "evidence": "model_self_consistency",
+      "reference": {
+        "params": {
+          "memoryTimeS": 2.58,
+          "speedUmPerS": 10,
+          "targetDistanceUm": 30,
+          "captureRadiusUm": 5,
+          "durationS": 60,
+          "tickS": 0.1,
+          "maxTurnRadPerTick": 0.03490658503988659,
+          "substeps": 4,
+          "translationalDiffusionUm2PerS": 0.29,
+          "positionDelayTicks": 0,
+          "headingDelayTicks": 0,
+          "headingNoiseRad": 0.17453292519943295,
+          "positionNoiseUm": 0.035596618357487925,
+          "efferenceCopy": 1,
+          "trials": 4096,
+          "modeIndex": 1,
+          "zeroSeed": 42,
+          "positionAged": 0,
+          "headingAged": 1,
+          "delayTicks0": 10,
+          "seed0": 1100,
+          "delayTicks1": 17,
+          "seed1": 1101,
+          "delayTicks2": 26,
+          "seed2": 1102
+        },
+        "metric": "half_decay_tauR",
+        "expected": 0.59,
+        "tolerance": 0.23965241831750037,
+        "source": "Information Horizon Lab.html, line 284 (local source SHA-256 e7879c7bf741c14a4519c0fd44e31f003761678cd1e86b2aab5ff949356a6db8); page-model summary, not independent validation"
+      },
+      "actual": 0.6673104600720478,
+      "standardError": 0.03491310457937509,
+      "runtimeMs": 9992.751041,
+      "passed": true
+    },
+    {
+      "id": "half-position",
+      "status": "provisional — awaiting domain reviewer",
+      "evidence": "model_self_consistency",
+      "reference": {
+        "params": {
+          "memoryTimeS": 2.58,
+          "speedUmPerS": 10,
+          "targetDistanceUm": 30,
+          "captureRadiusUm": 5,
+          "durationS": 60,
+          "tickS": 0.1,
+          "maxTurnRadPerTick": 0.03490658503988659,
+          "substeps": 4,
+          "translationalDiffusionUm2PerS": 0.29,
+          "positionDelayTicks": 0,
+          "headingDelayTicks": 0,
+          "headingNoiseRad": 0.17453292519943295,
+          "positionNoiseUm": 0.035596618357487925,
+          "efferenceCopy": 0,
+          "trials": 4096,
+          "modeIndex": 2,
+          "zeroSeed": 42,
+          "positionAged": 1,
+          "headingAged": 0,
+          "delayTicks0": 21,
+          "seed0": 1200,
+          "delayTicks1": 34,
+          "seed1": 1201,
+          "delayTicks2": 52,
+          "seed2": 1202
+        },
+        "metric": "half_decay_tauR",
+        "expected": 1.26,
+        "tolerance": 0.29780534470996933,
+        "source": "Information Horizon Lab.html, line 284 (local source SHA-256 e7879c7bf741c14a4519c0fd44e31f003761678cd1e86b2aab5ff949356a6db8); page-model summary, not independent validation"
+      },
+      "actual": 1.2502851265231094,
+      "standardError": 0.04945133617749233,
+      "runtimeMs": 9487.878694000003,
+      "passed": true
+    },
+    {
+      "id": "half-both",
+      "status": "provisional — awaiting domain reviewer",
+      "evidence": "model_self_consistency",
+      "reference": {
+        "params": {
+          "memoryTimeS": 2.58,
+          "speedUmPerS": 10,
+          "targetDistanceUm": 30,
+          "captureRadiusUm": 5,
+          "durationS": 60,
+          "tickS": 0.1,
+          "maxTurnRadPerTick": 0.03490658503988659,
+          "substeps": 4,
+          "translationalDiffusionUm2PerS": 0.29,
+          "positionDelayTicks": 0,
+          "headingDelayTicks": 0,
+          "headingNoiseRad": 0.17453292519943295,
+          "positionNoiseUm": 0.035596618357487925,
+          "efferenceCopy": 0,
+          "trials": 4096,
+          "modeIndex": 3,
+          "zeroSeed": 42,
+          "positionAged": 1,
+          "headingAged": 1,
+          "delayTicks0": 5,
+          "seed0": 1300,
+          "delayTicks1": 13,
+          "seed1": 1301,
+          "delayTicks2": 21,
+          "seed2": 1302
+        },
+        "metric": "half_decay_tauR",
+        "expected": 0.43,
+        "tolerance": 0.17897632406088426,
+        "source": "Information Horizon Lab.html, line 284 (local source SHA-256 e7879c7bf741c14a4519c0fd44e31f003761678cd1e86b2aab5ff949356a6db8); page-model summary, not independent validation"
+      },
+      "actual": 0.3980332226875367,
+      "standardError": 0.01974408101522106,
+      "runtimeMs": 9407.069922999995,
+      "passed": true
+    }
+  ],
+  "points": [
+    {
+      "mode": "heading",
+      "requestedDelay": 0.3,
+      "actualDelay": 0.31007751937984496,
+      "gain": 0.2769886122424666,
+      "se": 0.008271239490379941,
+      "runtimeMs": 2857.46044,
+      "seed": 1000
+    },
+    {
+      "mode": "heading",
+      "requestedDelay": 0.5,
+      "actualDelay": 0.5038759689922481,
+      "gain": 0.21313157332342791,
+      "se": 0.008298813712067057,
+      "runtimeMs": 3091.7392259999997,
+      "seed": 1001
+    },
+    {
+      "mode": "heading",
+      "requestedDelay": 0.8,
+      "actualDelay": 0.813953488372093,
+      "gain": 0.13152368761628652,
+      "se": 0.008219827241569718,
+      "runtimeMs": 3256.0942350000005,
+      "seed": 1002
+    },
+    {
+      "mode": "efference",
+      "requestedDelay": 0.4,
+      "actualDelay": 0.38759689922480617,
+      "gain": 0.2870981575459509,
+      "se": 0.007986862384537224,
+      "runtimeMs": 3278.0933619999996,
+      "seed": 1100
+    },
+    {
+      "mode": "efference",
+      "requestedDelay": 0.65,
+      "actualDelay": 0.6589147286821706,
+      "gain": 0.22475476466618727,
+      "se": 0.008264420892774267,
+      "runtimeMs": 3378.7300289999985,
+      "seed": 1101
+    },
+    {
+      "mode": "efference",
+      "requestedDelay": 1,
+      "actualDelay": 1.0077519379844961,
+      "gain": 0.15319886766250268,
+      "se": 0.008354852027605738,
+      "runtimeMs": 3335.798232000001,
+      "seed": 1102
+    },
+    {
+      "mode": "position",
+      "requestedDelay": 0.8,
+      "actualDelay": 0.813953488372093,
+      "gain": 0.3127171248208285,
+      "se": 0.00808622549040392,
+      "runtimeMs": 2954.0846469999997,
+      "seed": 1200
+    },
+    {
+      "mode": "position",
+      "requestedDelay": 1.3,
+      "actualDelay": 1.3178294573643412,
+      "gain": 0.2115786005663326,
+      "se": 0.00831460260067063,
+      "runtimeMs": 3198.0226409999996,
+      "seed": 1201
+    },
+    {
+      "mode": "position",
+      "requestedDelay": 2,
+      "actualDelay": 2.0155038759689923,
+      "gain": 0.13390554737601312,
+      "se": 0.008130440131669008,
+      "runtimeMs": 3335.6434640000007,
+      "seed": 1202
+    },
+    {
+      "mode": "both",
+      "requestedDelay": 0.2,
+      "actualDelay": 0.19379844961240308,
+      "gain": 0.3307354387093785,
+      "se": 0.00782766767940588,
+      "runtimeMs": 2848.844627999999,
+      "seed": 1300
+    },
+    {
+      "mode": "both",
+      "requestedDelay": 0.5,
+      "actualDelay": 0.5038759689922481,
+      "gain": 0.1872023029442892,
+      "se": 0.008238311822786793,
+      "runtimeMs": 3125.002876999999,
+      "seed": 1301
+    },
+    {
+      "mode": "both",
+      "requestedDelay": 0.8,
+      "actualDelay": 0.813953488372093,
+      "gain": 0.12568329641931053,
+      "se": 0.008315635714765407,
+      "runtimeMs": 3433.095752000001,
+      "seed": 1302
+    }
+  ],
+  "pending": [
+    {
+      "id": "proposal",
+      "status": "pending: proposal values not available/authorised",
+      "source": "Original proposal unavailable/unauthorised; page's second-hand claims are not an authorised source.",
+      "reference": null
+    }
+  ],
+  "passed": true,
+  "runtimeMs": 44164.485602
+}

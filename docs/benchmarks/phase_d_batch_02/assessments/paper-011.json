@@ -1,0 +1,48 @@
+{
+  "schema": "phase-d-pipeline/reviewed-assessment-v1",
+  "assessor": "Claude Opus 5.5 (agent); pending human review",
+  "assessed_at": "2026-11-18",
+  "paper_id": "paper-011",
+  "outcome": "blocked_missing_input",
+  "claims": [
+    "A periodic finite-element micromagnetic method handles periodic boundary conditions efficiently."
+  ],
+  "candidate_visuals": [
+    "Mesh with periodic boundaries",
+    "Magnetisation vector fields over the mesh"
+  ],
+  "evidence": [
+    {
+      "kind": "text",
+      "path": "text/Mathematics/2409_13958__Periodic_micromagnetic_finite_element_method.txt",
+      "sha256": "e3b0770816934af0ea4366cd1a2e8381c57ac69996560efdfe6ef937f8aa9f69",
+      "locator": "lines 667-668",
+      "description": "Data availability: data will be made available on request"
+    }
+  ],
+  "supported_needs": [
+    {
+      "template": "figure_callout@1",
+      "use": "original mesh/field figures"
+    }
+  ],
+  "gaps": [
+    {
+      "gap_key": "mesh_vector_field_rendering",
+      "reason": "no template renders mesh-bound scalar/vector fields",
+      "smallest_reusable_capability": "mesh plus per-node scalar/vector field rendering with units and boundary labels",
+      "supported": "supplied mesh files and field arrays with units",
+      "unsupported": "fields reconstructed from figure colours",
+      "missing_inputs": [
+        "mesh files, field arrays, units and boundary definitions (data only on request)"
+      ]
+    }
+  ],
+  "missing_inputs": [
+    "Data available on request only"
+  ],
+  "fallback": "Original figures via figure_callout@1.",
+  "unsupported": [
+    "Inferring vector fields from rendered figures"
+  ]
+}

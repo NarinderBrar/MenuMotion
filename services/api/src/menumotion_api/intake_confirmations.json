@@ -1,0 +1,112 @@
+{
+  "scope": "synthetic_T0_intake",
+  "confirmed": true,
+  "decision_basis": "Project owner confirmed intended unit meanings and figure labels in this conversation; no scientific or publication approval is claimed.",
+  "archive_sha256": "sha256:ad048510bac251fe1a01a89ccb6958081e009838d28575ae145f8817e4f70ef0",
+  "sources": {
+    "data/speed_vs_fuel.csv": {
+      "sha256": "sha256:9984e6811ed2b1c8e616ef72afd56d8a28e9bbe580a1450d0fb1c010fc4fcc72",
+      "correction": {
+        "units": {
+          "temperature_C": "°C"
+        }
+      }
+    },
+    "data/feedback_delay.csv": {
+      "sha256": "sha256:add01f069bd6d07179e0d88a4751fac3e6470569916854e7d134ca37d0076028",
+      "correction": {
+        "units": {
+          "delay_tau_R": "1",
+          "ci_low": "1",
+          "ci_high": "1"
+        }
+      }
+    },
+    "data/feedback_trials.csv": {
+      "sha256": "sha256:4e9e50082cfa24de332b288a985af6c2763daeafc8e199c079814a0acbaa5ced",
+      "correction": {
+        "units": {
+          "delay_tau_R": "1"
+        }
+      }
+    },
+    "data/orientation_correlation.csv": {
+      "sha256": "sha256:e0d732d78f11a9f7807e8137371f43e8d41513390792fb2538b7f4c2241cf46e",
+      "correction": {
+        "units": {
+          "correlation": "1",
+          "standard_error": "1",
+          "theory": "1"
+        }
+      }
+    },
+    "data/survival.csv": {
+      "sha256": "sha256:6328830feb1d615cc459c6017c9894c3812ac1cb5d0023302f55db58b4823a5f",
+      "correction": {
+        "units": {
+          "delay_tau_R": "1"
+        }
+      }
+    },
+    "figures/fig10_control_loop.png": {
+      "sha256": "sha256:6ec579eda4ecd5b1e8a91e821dba541edee738df82aab20b7f0aacbf257ab397",
+      "correction": {
+        "evidence_label": "illustration"
+      }
+    },
+    "figures/fig1_design.png": {
+      "sha256": "sha256:fa768206be05a25dc746325e49e639dacf80b9bb5eaa15b8218938db8fd0c58c",
+      "correction": {
+        "evidence_label": "model_output"
+      }
+    },
+    "figures/fig2_distributions.png": {
+      "sha256": "sha256:c7b412f759471e61139061ba5c1f5f5bd1468e4e4856307fe6617e24c19c4f86",
+      "correction": {
+        "evidence_label": "model_output"
+      }
+    },
+    "figures/fig3_trajectories.png": {
+      "sha256": "sha256:04ad317a15478827ea7d1028d517a5df51c171cd584c9e981004c334c11a066e",
+      "correction": {
+        "evidence_label": "model_output"
+      }
+    },
+    "figures/fig4_speed.png": {
+      "sha256": "sha256:ca64dbe2fc9415e50b08ac624b1b7a7b39afeee862ad2f5ffe03a85a41855c6a",
+      "correction": {
+        "evidence_label": "model_output"
+      }
+    },
+    "figures/fig5_msd.png": {
+      "sha256": "sha256:287de0f142baac58792fecdd7f5d9844b04a7a0a1e1abd82185d21ccb979a8fd",
+      "correction": {
+        "evidence_label": "model_output"
+      }
+    },
+    "figures/fig6_correlation.png": {
+      "sha256": "sha256:ae265f6b535cbc697302c1f390533bae792d14a03841377138008644c8561e8f",
+      "correction": {
+        "evidence_label": "model_output"
+      }
+    },
+    "figures/fig7_feedback.png": {
+      "sha256": "sha256:c0e94330ef479608c7b31af693fe54c9139050848dd6617e385511a43b7ea672",
+      "correction": {
+        "evidence_label": "model_output"
+      }
+    },
+    "figures/fig8_survival.png": {
+      "sha256": "sha256:fcb5e2f240dabac0df71f939b316289d81d729ef057765906802ff854f5d3db5",
+      "correction": {
+        "evidence_label": "model_output"
+      }
+    },
+    "figures/fig9_motor_schematic.png": {
+      "sha256": "sha256:1c668ac8ba9d669449e0e31eccdbd9e2a41b910c2ce325aa23834fbe2eb5fc4d",
+      "correction": {
+        "evidence_label": "illustration"
+      }
+    }
+  }
+}

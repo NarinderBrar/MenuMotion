@@ -1,0 +1,25 @@
+.operation-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 22rem;
+}
+.operation-control-button {
+  font: inherit;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border-strong, #475569);
+  border-radius: 0.5rem;
+  background: var(--color-panel, #111827);
+  color: var(--color-ink, #f8fafc);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.operation-control-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.operation-control-message {
+  font-size: 0.8rem;
+  color: var(--color-ink-muted, #94a3b8);
+}

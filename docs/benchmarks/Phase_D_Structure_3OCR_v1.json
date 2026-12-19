@@ -1,0 +1,92 @@
+{
+  "schema": "phase-d-benchmark-v1",
+  "benchmark_id": "Phase_D_Structure_3OCR_v1",
+  "template": "structure_trace@1",
+  "ladder_target": "verified",
+  "paper": {
+    "collection_id": "paper-047",
+    "doi": "10.1371/journal.pone.0316787",
+    "licence": "CC BY 4.0",
+    "binding": "The paper used PDB 3OCR (Pseudomonas syringae aldolase II) as the homology-model template (text lines 186-194)."
+  },
+  "source": {
+    "pdb_id": "3OCR",
+    "doi": "10.2210/pdb3OCR/pdb",
+    "licence": "CC0 1.0 (wwPDB data policy)",
+    "url": "https://files.rcsb.org/download/3OCR.cif",
+    "registered_source_id": "paper-047:pdb-3OCR",
+    "mmcif_sha256": "e4956a1ee37ae0095deb7f9a84ac0df532a9bdc147090d33c8c2e73fee394eb9",
+    "model": 1
+  },
+  "dataset": {
+    "csv": "docs/benchmarks/phase_d_batch_02/3OCR_ca.csv",
+    "csv_sha256": "11279bfc05ab2bc5864b398e7257f8275075282b18fe3cc9a4906231420e477e",
+    "rows": 497,
+    "chains": [
+      "A",
+      "B"
+    ],
+    "units": {
+      "chain": "1",
+      "residue": "1",
+      "x": "Å",
+      "y": "Å",
+      "z": "Å"
+    },
+    "builder": "python -m scripts.phase_d_structure_dataset (first model, altloc . or A, one C-alpha per residue)"
+  },
+  "params": {
+    "version": "field-actions-v1",
+    "dataset_id": "pdb-3OCR-ca",
+    "pdb_id": "3OCR",
+    "chain": "chain",
+    "residue": "residue",
+    "x": "x",
+    "y": "y",
+    "z": "z",
+    "rotation_degrees": 180,
+    "highlights": [
+      {
+        "id": "A HELX_P12",
+        "chain": "A",
+        "start": 248,
+        "end": 264
+      }
+    ],
+    "actions": [
+      {
+        "id": "reveal",
+        "kind": "reveal",
+        "start": 0.08,
+        "end": 0.55,
+        "after": [],
+        "targets": [],
+        "narration_anchor": "The deposited aldolase backbone is traced."
+      },
+      {
+        "id": "emphasize",
+        "kind": "emphasize",
+        "start": 0.62,
+        "end": 0.9,
+        "after": [
+          "reveal"
+        ],
+        "targets": [
+          "A HELX_P12"
+        ],
+        "narration_anchor": "Its C-terminal helix region is marked."
+      }
+    ]
+  },
+  "acceptance": {
+    "numeric": "Plotted projections equal the rotated source C-alpha coordinates exactly (adapter plotted_values check).",
+    "structural": "Residue-numbering gaps are drawn as separate segments, never bridged.",
+    "highlight": "HELX_P12 (chain A, 248-264) is the deposited _struct_conf helix annotation; it is not claimed to be the paper's CThelix deletion boundary.",
+    "not_claimed": [
+      "the paper's AlphaFold 3 Hts models (not deposited)",
+      "binding interfaces",
+      "side chains or secondary-structure cartoons"
+    ]
+  },
+  "review_state": "pending"
+}

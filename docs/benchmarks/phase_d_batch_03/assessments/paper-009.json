@@ -1,0 +1,48 @@
+{
+  "schema": "phase-d-pipeline/reviewed-assessment-v1",
+  "assessor": "Claude Opus 5.5 (agent); pending human review",
+  "assessed_at": "2026-11-18",
+  "paper_id": "paper-009",
+  "outcome": "blocked_missing_input",
+  "claims": [
+    "A conditional diffusion model generates diffusion-MRI features (RISH, FA) closer to references than baselines."
+  ],
+  "candidate_visuals": [
+    "Generated versus reference FA maps (Fig. 2)",
+    "Difference maps (Fig. 3)"
+  ],
+  "evidence": [
+    {
+      "kind": "text",
+      "path": "text/AI/2408_12897__When_Diffusion_MRI_Meets_Diffusion_Model_A_Novel_Deep_Generative_Model_for_Diffusion_MRI_Generation.txt",
+      "sha256": "e53abce3e7970f92f6d29a27b2c1fb83f6cd4fbfe3b22d296b32a831bc4e3459",
+      "locator": "lines 306-325",
+      "description": "Fig. 2 generated RISH/FA; Fig. 3 FA difference maps"
+    },
+    {
+      "kind": "text",
+      "path": "text/AI/2408_12897__When_Diffusion_MRI_Meets_Diffusion_Model_A_Novel_Deep_Generative_Model_for_Diffusion_MRI_Generation.txt",
+      "sha256": "e53abce3e7970f92f6d29a27b2c1fb83f6cd4fbfe3b22d296b32a831bc4e3459",
+      "locator": "whole text",
+      "description": "No data or code availability statement found by full-text search"
+    }
+  ],
+  "supported_needs": [
+    {
+      "template": "masked_field_compare@1",
+      "use": "reference versus generated maps on one grid; mask now optional (extension 2026-11-18)"
+    },
+    {
+      "template": "figure_callout@1",
+      "use": "original figures"
+    }
+  ],
+  "gaps": [],
+  "missing_inputs": [
+    "Generated and reference diffusion-MRI maps (not released)"
+  ],
+  "fallback": "Original Figs. 2-3 via figure_callout@1.",
+  "unsupported": [
+    "Maps recovered from figure pixels"
+  ]
+}

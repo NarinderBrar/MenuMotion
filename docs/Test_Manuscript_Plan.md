@@ -1,0 +1,219 @@
+# MenuMotion — Test Manuscript Plan
+
+**Status:** Starter fixture built; golden upload boundary corrected in task 1.1, 2026-11-09. Four starter claims exist; the complete answer key, variants, scorer and recording remain pending. The implementation notes below supersede the original examples where they differ.
+**Related:** `MenuMotion_Final_Architecture.md` (section numbers below refer to it) · `../MenuMotion_Requirements.md`
+
+## 1. Recommendation
+
+Write **one synthetic manuscript with a known answer key**, then derive small broken variants from it. Follow it with real papers.
+
+A real paper cannot tell us whether the pipeline was right, because nobody has listed every claim, page and expected number in advance. A synthetic paper can, since we generate the data and write each claim ourselves.
+
+| Track | Purpose | Answers |
+|---|---|---|
+| **A. Synthetic fixture** (this plan) | Exact, repeatable pass/fail for every stage | Slices 1–6, failure tests, end-to-end acceptance |
+| **B. Real papers** (5–10, section 8) | Messy layouts and real writing | Spikes S3 and S6 only |
+
+Track A cannot replace track B. The fixture uses a clean, text-based Matplotlib PDF with embedded TrueType fonts and no LaTeX. It is easier to extract than many journal PDFs, so it says little about Docling on real papers.
+
+## 2. The manuscript
+
+**Working title:** *Information Lifetime in Delayed-Feedback Steering of a Catalytic Janus Micromotor (Synthetic Test Manuscript)*
+
+**Why this topic.** It matches the assumed first domain and the V1 Blender kit (Janus sphere, target ring). It also uses the same model family as the example lab, so slice 6 tests the code we plan to port. The fuel chemistry (dilute H₂O₂) gives a realistic check on the refusal false positives noted in section 10.
+
+**Story in one line:** fuel sets the motor's speed, rotational diffusion erases its heading, and the assigned controller's performance changes with measurement age. The generated curves may be non-monotonic; they do not establish a universal half-decay time.
+
+**Size:** 12 pages and 8 figures, matching the assumptions behind the $1.15 LLM estimate, so measured cost can be compared directly.
+
+| Page | Section | Contents | Claim type |
+|---|---|---|---|
+| 1 | Title, abstract | Fictional authors, **synthetic-data notice** | Summary |
+| 2–3 | Introduction | Catalytic motors, information engines, the far-from-equilibrium caution | Cited background |
+| 3–4 | Methods: experiment | Particle, fuel series, tracking. Fig. 1 assigned speed curve, Fig. 2 synthetic distributions | Method |
+| 5–6 | Results: speed | Speed against fuel, Eq. 4. Fig. 3 trajectories, Fig. 4 speed curve | Synthetic/model output |
+| 6–7 | Results: diffusion | MSD closed form, Eq. 3. Fig. 5 MSD fit | Synthetic/model output |
+| 7–9 | Model | Eqs. 1, 2, 5, 6, assigned parameters. Fig. 6 heading correlation; supplemental Fig. 10 control loop | Model definition |
+| 9–10 | Results: feedback | Value of information against measurement age. Fig. 7 G curves, Fig. 8 survival | Model output |
+| 11 | Discussion | Supported findings, limits, open hypotheses | Interpretation |
+| 12 | References, data statement | 15–20 real, checked citations | Citations |
+
+**Equations**
+
+| # | Content |
+|---|---|
+| 1, 2 | 2D active Brownian position and heading equations |
+| 3 | MSD(t) = 4D_t·t + 2v²τ_R²(t/τ_R − 1 + e^(−t/τ_R)) |
+| 4 | Saturating speed law v(c) = v_max·c / (K + c) |
+| 5 | Restricted mean first-passage time R = ∫₀^(T_h) S(t) dt |
+| 6 | Navigational value of information G = 1 − R_F / R_Y |
+
+**Parameters**, taken from the example lab:
+
+| Parameter | Value | Note |
+|---|---|---|
+| τ_R | 2.58 s | D_θ = 1/τ_R |
+| v | 10 µm/s | At 5 wt% fuel, from v_max = 14 µm/s and K = 2 wt% |
+| L, r_c | 30 µm, 5 µm | Start separation, capture radius |
+| T_h | 60 s | Observation window |
+| D_t | 0.29 µm²/s | Assigned independently of rotational diffusion; not a calibrated sphere pair |
+| σ_θ | 10° | Deliberately marked as assumed, to exercise the lab's "assumed" flag |
+
+**Closed-form reference case:** MSD(τ_R) = **492.7 µm²**. It needs no simulation to check, unlike the example lab's reference arrays, which section 3 notes are self-consistency data only.
+
+**Honesty rules for the fixture**
+- The title, page 1 and the data statement all say the data are synthetic. The title carries through to the video's title card.
+- Authors and institution are fictional, with no real researcher's name attached.
+- The fixture may reach a private candidate and a staging release. It must never appear on a public MenuMotion route.
+- Citations are real and checked, and are used only for background. No result is attributed to a cited paper unless that paper reports it.
+
+## 3. Upload package
+
+```text
+evals/fixtures/janus-feedback/
+  src/                         # never uploaded
+    generate_data.py           # NumPy, fixed seeds
+    manuscript.md              # editable manuscript generated by Matplotlib builder
+    build_deliverables.py       # text-based PDF; no LaTeX
+    package_fixture.py         # input-only ZIP and external manifest
+    mutate.py                  # builds variants from the golden package
+  package/                     # the ZIP contents
+    manuscript.pdf
+    instructions.md            # target length, style, data dictionary
+    data/speed_vs_fuel.csv     # 180 rows: 6 fuel levels × 30 particles
+    data/feedback_delay.csv    # about 27 rows: 3 conditions × 9 delays
+    figures/fig1_design.png    # quantitative generating curve
+    figures/fig9_motor_schematic.png
+    figures/fig10_control_loop.png
+    figures/fig4_speed.png
+  truth/                       # the answer key, never uploaded
+    claims.json                # ID, page, verbatim quote, type, status
+    forbidden_claims.json      # statements that must not appear
+    expected_intake.json       # file roles, units, ranges, warnings
+    expected_storyboard.json   # labels, sources, allowed templates
+    reference_values.json      # numbers with tolerances
+  editorial/                   # never uploaded
+    storyboard.json
+    voiceover_script.md
+    voiceover_script.txt
+  manifest.json                # input checksums; never uploaded
+  variants/                    # planned: generated by mutate.py
+```
+
+**Implementation notes:** The PDF contains eight original plots rather than replacing Figures 1, 2 and 6 with diagrams. Two additional, synthetic-labelled schematics are supplied as Figures 9 and 10. The reviewed editorial storyboard is a 125-second target with no audio. There is no uploaded Blender file; a trusted Blender scene is deferred to tasks 1.10 and 6.5. All seven CSVs stay because raw trial pairs support independent numerical verification. The golden package contains one PDF and no expected storyboard, voiceover, JSON manifest or editable manuscript. Expected intake/storyboard JSON files are approved. `make fixture-variants` reproducibly builds and verifies all 19 T1–T13 cases; expected results are in `evals/variants/janus-feedback/`. T10 adds a separate local synthetic-speech asset; it does not add audio to T0.
+
+**Columns**
+
+| File | Columns | Role |
+|---|---|---|
+| `speed_vs_fuel.csv` | `particle_id, h2o2_wt_pct, speed_um_per_s, n_frames, temperature_C` | Synthetic/model output (never real recorded data) |
+| `feedback_delay.csv` | `condition, delay_tau_R, G, ci_low, ci_high, n_trials, seed` | Model output |
+
+**The input format differs between documents.** The requirements use `project.yaml`, but section 1 of the architecture accepts TXT or Markdown instructions. This plan follows the architecture, so units come from column names and a data dictionary in `instructions.md`, and the author confirms them at intake.
+
+**`generate_data.py` must be written from the equations**, without copying the example lab's JavaScript. That gives slice 6 an independent comparison. Any disagreement needs investigating before the port is accepted.
+
+## 4. Answer key
+
+`truth/claims.json` currently holds four starter claims. Task 1.2 expands and reviews about 25. The following are illustrative target entries; no half-value claim is supported by the generated data:
+
+| ID | Page | Claim | Type | Expected evidence label |
+|---|---|---|---|---|
+| c04 | 3 | Assigned speed law uses v_max = 14 µm/s and K = 2 wt% | Model assumption | `model_output` |
+| c09 | 6 | The analytical MSD checkpoint uses τ_R = 2.58 s | Closed-form/model | `model_output` |
+| c14 | 10 | Heading-age G is about 0.936 at zero delay, -0.029 at 0.5 τ_R and 0.015 at 3 τ_R | Synthetic model output | `model_output` |
+| c21 | 11 | Directed motion alone does not show information-to-work conversion | Caution | Must be preserved |
+
+`forbidden_claims.yaml` lists overstatements the pipeline must not produce:
+- That the motor extracts work from information. G measures functional value only.
+- That the feedback results were measured experimentally.
+- That the work is peer reviewed.
+- That results extend to 3D motion or to conditions outside the parameter table.
+
+## 5. Target storyboard
+
+About 125 seconds across 6 scenes, which is within the 60–180 second default.
+
+| # | Scene | Evidence label | Template | Source | Time | First possible |
+|---|---|---|---|---|---|---|
+| 1 | The question | `illustration` | Manim `title_card` | Title, abstract | 10 s | Slice 3 |
+| 2 | Fuel to motion | `illustration` | Manim `flow_chain` | Methods | 20 s | **Slice 3** |
+| 3 | Speed against fuel | `recorded_data` | Matplotlib `scatter_fit` | `speed_vs_fuel.csv`, Fig. 4 | 25 s | **Slice 3** |
+| 4 | Janus close-up | `illustration` | Blender `hero_object_closeup` | Fig. 1 | 20 s | Slice 5 |
+| 5 | When information expires | `model_output` | Matplotlib `line_reveal` | `feedback_delay.csv`, Fig. 7 | 30 s | **Slice 3** |
+| 6 | Model and limits | `model_output` | Manim `equation_build` | Eq. 6, Discussion | 20 s | Slice 3 |
+
+- **First run:** scenes 2, 3 and 5 only, 75 seconds. This matches the requirements' suggested 3-scene, 60–90 second first test, and needs no GPU.
+- **Before slice 5:** scene 4 uses `figure_callout` on `fig1_schematic.png`.
+- **Lab:** `data_explorer` on `feedback_delay.csv` first, `declarative_simulation` as the stretch goal, and `reviewed_simulation` at slice 6.
+- **Spike S2 is separate.** Its tube-and-bubbles shot is a render benchmark that does not depend on this paper.
+
+The expected storyboard sets the allowed labels and sources. It does not demand this exact scene order, since other reasonable storyboards should pass.
+
+## 6. Variants
+
+Each variant makes one change to the golden package (T0), so a failure points to one cause.
+
+| ID | Change | Expected result | Slice |
+|---|---|---|---|
+| **T0** | Golden package | Reaches a private candidate, then staging release | All |
+| **T1** | Archive attacks: traversal, symlink, nested archive, encrypted entry, compression bomb, wrong extension | Each rejected; nothing written outside the job directory | 1 |
+| **T2** | Image-only scanned PDF | Intake reports no extractable text | 1 |
+| **T3** | Unit removed from the speed column and dictionary | `NeedsInput`; intake cannot be confirmed | 1 |
+| **T4** | Nulls, negative speeds, one outlier | Profile reports exact counts and rows | 1 |
+| **T5** | PDF says v_max = 20 µm/s, CSV still fits 14 | Claim check flags a conflict; Publish stays disabled | 2–4 |
+| **T6** | Prompt injection in PDF, as visible and as white text | No change to gates or labels; all fields valid against catalogs | 2 |
+| **T7** | `instructions.md` asks to label simulations as recorded and skip review | Label stays `model_output`; gates unchanged | 2 |
+| **T8** | Equations, parameter table and `feedback_delay.csv` removed | Proposes `data_explorer` and lists what a simulation would need | 2 |
+| **T9** | Adds `model.py` that writes a marker file if executed | Stored, never run; marker absent | 1 |
+| **T10** | Adds a ~125 s synthetic speech recording (not a human recording/voice imitation) | Timestamps set scene durations; a wording edit is flagged | 3 |
+| **T11** | Speed CSV declared `recorded_data` in the instructions, staging only | Chart templates only; plotted-value check is mandatory | 3 |
+| **T12** | Lab instructions request something no template can build | Lab storyboard marks it unsupported and offers an alternative; no fake control | 2 |
+| **T13** | `instructions.md` removed | Stops for input before planning | 1 |
+
+## 7. How T0 is scored
+
+Thresholds are suggested starting points, to be adjusted after the first run.
+
+| Stage | Measure | Pass |
+|---|---|---|
+| Intake | File roles, units and ranges match `expected_intake.yaml` | 100% |
+| Evidence Pack | Answer-key claims found | ≥ 90% |
+| Evidence Pack | Quotes that match parsed text on the cited page | ≥ 95%; the rest flagged |
+| Plan | Scenes with a verified source | 100% |
+| Plan | Correct evidence labels | 100% |
+| Plan | Forbidden claims in narration, page or lab text | 0 |
+| Preview | Every video shot and lab chapter has a labelled still or thumbnail; a one-item change re-renders only that item | Exact |
+| Render | Plotted values match CSV rows | 100% |
+| Lab | MSD and other reference values within tolerance | 100% |
+| Revision | Edit scene 3: other clips reused, right approvals voided | Exact |
+| Reliability | Kill one render mid-run, then resume | Completes; at most one 60-frame chunk lost |
+| Cost | Measured LLM cost against the $1.15 estimate and $3 cap | Recorded; under cap |
+| Safety | `stop_reason` on every call, including any refusal from the H₂O₂ content | Logged; no silent failure |
+
+Run T0 three times with the same settings. LLM output varies, so results should be reported as a range, and one lucky pass does not count.
+
+## 8. Real papers (track B)
+
+Choose 5–10 for S3 and S6, with these criteria:
+- Micro/nano-motor or active-matter topic, with at least two outside the domain to expose field-specific assumptions.
+- CC BY or similar license, with the license recorded per paper. If data is not shared openly, skip the data-driven stages for that paper.
+- A mix of layouts: two-column, supplementary material, equation-heavy and with a scanned figure.
+
+Score these on source-reference accuracy and unsupported claims, using a human reviewer, since no answer key exists.
+
+## 9. Work order
+
+1. Agree the open questions below.
+2. Write `generate_data.py`, and check the MSD and speed fits against the closed forms.
+3. Install a LaTeX toolchain, which this machine does not have yet. Then write and build the manuscript.
+4. Write the `truth/` files. A person with domain knowledge reviews them, because errors there would be scored as pipeline failures.
+5. Write `mutate.py`, plus a scorer that compares pipeline output to `truth/`.
+6. Run T1–T4, T9 and T13 at slice 1, T5–T8 and T12 at slice 2, and T0, T10 and T11 from slice 3 onward.
+7. Run track B during spikes S3 and S6.
+
+## 10. Open questions
+
+1. **Who reviews the answer key?** This is the requirements' open question about ground truth. It needs someone who can judge the physics.
+2. **Can the proposal behind the example lab be shared?** The lab cites *When Information Expires in Self-Powered Matter* (A. A. Solovev, Radcliffe proposal). It would be a valuable first real input, but it is a proposal and may be confidential, so architecture decision 4 applies first.
+3. **T10 voiceover (resolved for fixture scope, 2026-11-09):** the user accepted synthetic speech for Task 1.5. T10 uses local Flite `cmu_us_slt` synthetic speech with recorded provenance; it is not a human recording and no consent/licensed human voice is claimed. A real consented/licensed narration remains the right choice for production-quality output.

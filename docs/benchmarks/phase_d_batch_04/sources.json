@@ -1,0 +1,35 @@
+{
+  "schema": "phase-d-pipeline/registered-sources-v1",
+  "description": "Downloaded inputs for Phase D batch 04. Local copies live under .cache/ (git-ignored) and are re-hashed on every inventory.",
+  "registered_at": "2026-11-18",
+  "sources": [
+    {
+      "source_id": "paper-046:pone.0324689.s011",
+      "paper_id": "paper-046",
+      "kind": "supplement dataset",
+      "format": "xlsx (sheet F2_degPAC: avg_log2FC, p_val_adj per poly(A) site and cell type)",
+      "local_path": ".cache/phase-d/sources/paper-046/pone.0324689.s011.xlsx",
+      "sha256": "87534740da7f2bf316c33587bcd47f9fca928a77baa14381c8975e8ff35ba491",
+      "bytes": 181305,
+      "url": "https://ndownloader.figshare.com/files/60639463",
+      "version": "figshare file 60639463 (md5 a7d193673af8121d21322d86dad56b66 verified)",
+      "licence": "CC BY 4.0",
+      "provenance": "PLOS ONE S11 via the figshare API; md5 matched",
+      "doi": "10.1371/journal.pone.0324689.s011"
+    },
+    {
+      "source_id": "paper-048:pone.0338443.s007",
+      "paper_id": "paper-048",
+      "kind": "supplement dataset",
+      "format": "xlsx (KEGG enrichment: term, count, p, fold enrichment, FDR)",
+      "local_path": ".cache/phase-d/sources/paper-048/pone.0338443.s007.xlsx",
+      "sha256": "48a6c1676690364d1baf135607b0a1f438d642d6c9d8a8f23b7e99f2343f794e",
+      "bytes": 24026,
+      "url": "https://ndownloader.figshare.com/files/60641078",
+      "version": "figshare file 60641078 (md5 f7c4f951218c9fbe62227e24fdd49889 verified)",
+      "licence": "CC BY 4.0",
+      "provenance": "PLOS ONE S7 via the figshare API; md5 matched",
+      "doi": "10.1371/journal.pone.0338443.s007"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "schema": "phase-d-pipeline/reviewed-assessment-v1",
+  "assessor": "Claude Opus 5.5 (agent); pending human review",
+  "assessed_at": "2026-11-18",
+  "paper_id": "paper-010",
+  "outcome": "blocked_missing_input",
+  "claims": [
+    "Latent diffusion generates controllable driving scenarios matching Argoverse statistics."
+  ],
+  "candidate_visuals": [
+    "Generated agent trajectories on a map (Figs. 1, 3, 4)",
+    "Quality and token-matching metrics (Tables 1-3)"
+  ],
+  "evidence": [
+    {
+      "kind": "text",
+      "path": "text/AI/2311_02738__Scenario_Diffusion_Controllable_Driving_Scenario_Generation_With_Diffusion.txt",
+      "sha256": "3cc1a1bedaf12d45cfd3f75fafe8acec251196585a0a14b309d43ccab34a254c",
+      "locator": "line 62",
+      "description": "Fig. 1 generated driving scenarios"
+    },
+    {
+      "kind": "text",
+      "path": "text/AI/2311_02738__Scenario_Diffusion_Controllable_Driving_Scenario_Generation_With_Diffusion.txt",
+      "sha256": "3cc1a1bedaf12d45cfd3f75fafe8acec251196585a0a14b309d43ccab34a254c",
+      "locator": "line 286",
+      "description": "Table 1 quality metrics"
+    }
+  ],
+  "supported_needs": [
+    {
+      "template": "trajectory_playback@1",
+      "use": "agent tracks in a bird's-eye map frame"
+    },
+    {
+      "template": "benchmark_compare@1",
+      "use": "metric tables"
+    }
+  ],
+  "gaps": [],
+  "missing_inputs": [
+    "Generated scenarios (not released)"
+  ],
+  "assumptions": [
+    "Generalisation check (validation split, unseen during template building): full fit for trajectories; map rasters underneath tracks are unsupported."
+  ],
+  "fallback": "Original figures.",
+  "unsupported": [
+    "Map raster backgrounds behind trajectories"
+  ]
+}

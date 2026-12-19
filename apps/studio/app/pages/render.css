@@ -1,0 +1,55 @@
+.render-screen {
+  min-height: 100vh;
+  background: #17191a;
+  color: #f8fafc;
+  --color-canvas: #17191a;
+  --color-panel: #0b0f17;
+  --color-ink: #f8fafc;
+  --color-ink-muted: #94a3b8;
+  --color-border: #334155;
+  --color-primary: #38bdf8;
+}
+.render-page {
+  margin: 0 auto;
+  width: 100%;
+}
+.render-page #render-status {
+  padding: 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background: var(--color-panel);
+}
+.render-page video {
+  width: 100%;
+  border-radius: 0.5rem;
+}
+.render-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 1rem;
+}
+.render-actions a {
+  color: #38bdf8;
+}
+.render-review-link {
+  margin-left: auto;
+}
+.render-page progress {
+  appearance: none;
+  height: 0.5rem;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #1e293b;
+}
+.render-page progress::-webkit-progress-bar {
+  background: #1e293b;
+}
+.render-page progress::-webkit-progress-value {
+  background: #38bdf8;
+}
+.render-page progress::-moz-progress-bar {
+  background: #38bdf8;
+}

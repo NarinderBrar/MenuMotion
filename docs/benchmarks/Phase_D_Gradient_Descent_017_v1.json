@@ -1,0 +1,120 @@
+{
+  "schema": "phase-d-benchmark-v1",
+  "benchmark_id": "Phase_D_Gradient_Descent_017_v1",
+  "template": "ode_trace@1",
+  "ladder_target": "verified",
+  "paper": {
+    "collection_id": "paper-017",
+    "arxiv": "see manifest",
+    "title": "Are Convex Optimization Curves Convex?",
+    "licence": "arXiv nonexclusive distribution licence"
+  },
+  "source_binding": {
+    "figure": "Fig. 1 caption (text line 92): gradient descent on f(x) = x^2 with step-size eta = 0.1 and initial point x0 = 3.",
+    "update_rule": "x_{n+1} = x_n - eta f'(x_n) = x_n - 2 eta x_n; tracked value f_{n+1} = (x_{n+1})^2 expanded as a polynomial in x_n."
+  },
+  "params": {
+    "version": "ode-trace-v1",
+    "equation_id": "paper-017-gd",
+    "method": "map",
+    "t_end": 20,
+    "step": 1,
+    "time_unit": "iterations",
+    "variables": [
+      {
+        "name": "x",
+        "unit": "1",
+        "initial": 3.0,
+        "rhs": [
+          {
+            "powers": {
+              "x": 1
+            }
+          },
+          {
+            "factor": -2,
+            "params": [
+              "eta"
+            ],
+            "powers": {
+              "x": 1
+            }
+          }
+        ]
+      },
+      {
+        "name": "f",
+        "unit": "1",
+        "initial": 9.0,
+        "rhs": [
+          {
+            "powers": {
+              "x": 2
+            }
+          },
+          {
+            "factor": -4,
+            "params": [
+              "eta"
+            ],
+            "powers": {
+              "x": 2
+            }
+          },
+          {
+            "factor": 4,
+            "params": [
+              "eta",
+              "eta"
+            ],
+            "powers": {
+              "x": 2
+            }
+          }
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "eta",
+        "value": 0.1
+      }
+    ],
+    "actions": [
+      {
+        "id": "reveal",
+        "kind": "reveal",
+        "start": 0.08,
+        "end": 0.55,
+        "after": [],
+        "targets": [],
+        "narration_anchor": "Gradient descent steps toward the minimum."
+      },
+      {
+        "id": "emphasize",
+        "kind": "emphasize",
+        "start": 0.62,
+        "end": 0.9,
+        "after": [
+          "reveal"
+        ],
+        "targets": [
+          "f"
+        ],
+        "narration_anchor": "The objective value falls each step."
+      }
+    ]
+  },
+  "acceptance": {
+    "numeric": "f_n equals the closed form 9 * 0.64^n for n = 0..20 within 1e-12; x_n equals 3 * 0.8^n.",
+    "observed_2026_11_18": "max |f_n - 9 * 0.64^n| = 8.9e-16",
+    "not_claimed": [
+      "the paper's general convexity theorems",
+      "other step sizes"
+    ]
+  },
+  "labels": {
+    "evidence_label": "model_output"
+  },
+  "review_state": "pending"
+}

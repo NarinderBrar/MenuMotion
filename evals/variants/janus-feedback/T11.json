@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "T11",
+  "description": "Staging recorded-data declaration",
+  "changed_paths": [
+    "instructions.md"
+  ],
+  "expected": {
+    "outcome": "chart_only",
+    "issue": "staging_recorded_data",
+    "evidence_label": "recorded_data",
+    "allowed_templates": [
+      "scatter_fit@1",
+      "line_reveal@1"
+    ],
+    "plotted_value_check_required": true,
+    "experimental_claim_allowed": false
+  },
+  "staging_only": true
+}

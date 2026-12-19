@@ -1,0 +1,8 @@
+{
+  "blender_version": "4.5.15",
+  "archive": "blender-4.5.15-linux-x64.tar.xz",
+  "url": "https://download.blender.org/release/Blender4.5/blender-4.5.15-linux-x64.tar.xz",
+  "sha256": "0d2b8bb2efe97e6c8eb57de6b7322f8800e1984e3125b60decca5f6771e4773e",
+  "checksum_url": "https://download.blender.org/release/Blender4.5/blender-4.5.15.sha256",
+  "base_image": "ubuntu:24.04@sha256:fe81560990fae86dc4743202b2cb4d3df98d0bcf949173cecef15ce1127ef852"
+}

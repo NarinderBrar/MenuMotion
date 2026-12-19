@@ -1,0 +1,59 @@
+{
+  "schema": "phase-d-pipeline/reviewed-assessment-v1",
+  "assessor": "Claude Opus 5.5 (agent); pending human review",
+  "assessed_at": "2026-11-18",
+  "paper_id": "paper-030",
+  "outcome": "blocked_missing_input",
+  "claims": [
+    "Electron beams in weakly magnetised plasmas excite waves that convert into plasma emission (PIC simulations)."
+  ],
+  "candidate_visuals": [
+    "Field energy over time (Fig. 1)",
+    "Intensity maps in k-space (Fig. 2)",
+    "Dispersion and omega-k spectra (Figs. 3, 5)"
+  ],
+  "evidence": [
+    {
+      "kind": "text",
+      "path": "text/Physics/2201_03937__Plasma_Emission_Induced_By_Electron_Beam_in_Weakly_Magnetized_Plasmas.txt",
+      "sha256": "b459b1eb1b126c8ea171fb1487782512c246c38490ec24e26ce85c5cdea1ea70",
+      "locator": "line 492",
+      "description": "Fig. 1 energy variations"
+    },
+    {
+      "kind": "text",
+      "path": "text/Physics/2201_03937__Plasma_Emission_Induced_By_Electron_Beam_in_Weakly_Magnetized_Plasmas.txt",
+      "sha256": "b459b1eb1b126c8ea171fb1487782512c246c38490ec24e26ce85c5cdea1ea70",
+      "locator": "line 506",
+      "description": "Fig. 2 k-space intensity maps"
+    },
+    {
+      "kind": "text",
+      "path": "text/Physics/2201_03937__Plasma_Emission_Induced_By_Electron_Beam_in_Weakly_Magnetized_Plasmas.txt",
+      "sha256": "b459b1eb1b126c8ea171fb1487782512c246c38490ec24e26ce85c5cdea1ea70",
+      "locator": "whole text",
+      "description": "No data availability statement found"
+    }
+  ],
+  "supported_needs": [
+    {
+      "template": "scalar_field_map@1",
+      "use": "k-space and omega-k maps on regular grids"
+    },
+    {
+      "template": "line_reveal@1",
+      "use": "energy curves"
+    }
+  ],
+  "gaps": [],
+  "missing_inputs": [
+    "PIC simulation outputs (not released)"
+  ],
+  "assumptions": [
+    "Generalisation check (validation split, unseen during template building): full fit."
+  ],
+  "fallback": "Original figures.",
+  "unsupported": [
+    "Values from figure colours"
+  ]
+}

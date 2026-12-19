@@ -1,0 +1,141 @@
+.upload-page {
+  max-width: 48rem;
+}
+.upload-page h1,
+.upload-page p {
+  margin: 0;
+}
+.upload-page .eyebrow {
+  color: var(--color-ink-muted);
+}
+.upload-page form,
+.upload-page li {
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background: var(--color-panel);
+}
+.upload-page input,
+.upload-page select,
+.upload-page button {
+  font: inherit;
+  color: var(--color-ink);
+}
+.upload-page input:not([type="checkbox"]):not([type="radio"]),
+.upload-page select,
+.upload-page button {
+  max-width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.25rem;
+  background: var(--color-canvas);
+}
+.upload-page button {
+  width: fit-content;
+  cursor: pointer;
+}
+.upload-page :disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+.upload-page .check {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.upload-page ul {
+  padding: 0;
+  list-style: none;
+}
+.upload-page strong {
+  overflow-wrap: anywhere;
+}
+.upload-page progress {
+  width: 100%;
+  accent-color: var(--color-primary);
+}
+.upload-page .dropzone {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  padding: 3rem 1.5rem;
+  border: 2px dashed var(--color-border-strong);
+  border-radius: 1rem;
+  background: var(--color-panel);
+  color: var(--color-ink-muted);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color 120ms,
+    background 120ms;
+}
+.upload-page .dropzone strong {
+  color: var(--color-ink);
+  font-size: 1.25rem;
+}
+.upload-page .dropzone:hover,
+.upload-page .dropzone.dragging {
+  border-color: var(--color-primary);
+  background: var(--color-primary-light);
+}
+.upload-page input:focus-visible + .dropzone,
+.upload-page .dropzone:has(+ input:focus-visible) {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.upload-page .dropzone.disabled {
+  opacity: 0.65;
+  cursor: progress;
+}
+.upload-page .dropzone-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.research-preferences h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+.research-preferences fieldset {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  border: 0;
+}
+.research-preferences legend {
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+}
+.research-preferences .preference-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 1rem;
+}
+.research-preferences input {
+  accent-color: var(--color-primary);
+}
+.research-preferences button[type="submit"] {
+  width: 100%;
+  background: var(--color-primary);
+  color: var(--color-on-primary, #fff);
+  border-radius: 2rem;
+}
+@media (max-width: 540px) {
+  .research-preferences .preference-columns {
+    grid-template-columns: 1fr;
+  }
+}
